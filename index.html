@@ -3,698 +3,730 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>星屑游戏收藏馆 ✦ xujiaderider 的小游戏合集</title>
-<meta name="description" content="xujiaderider 的 34 款单文件网页小游戏合集：动作、射击、策略、模拟经营、解谜、节奏、街机、治愈……打开浏览器就能玩，无需安装。">
-<meta property="og:title" content="星屑游戏收藏馆 ✦ xujiaderider 的小游戏合集">
-<meta property="og:description" content="34 款单文件网页小游戏，打开即玩，无需安装。">
+<title>天依的游戏匣 ♪ xujiaderider 的小游戏合集</title>
+<meta name="description" content="xujiaderider 的 34 款单文件网页小游戏合集：动作、射击、策略、模拟经营、解谜、节奏、街机、治愈与实验，打开浏览器就能玩，断网也能玩。">
+<meta property="og:title" content="天依的游戏匣 ♪ xujiaderider 的小游戏合集">
+<meta property="og:description" content="晴空与镜水之间，藏着 34 个可以玩的小世界。单文件网页小游戏，打开即玩。">
 <meta property="og:image" content="https://xujiaderider.github.io/mini-games/assets/og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#150b35">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#03101f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23061833'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%2366ccff' font-family='Segoe UI Symbol,serif'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
-<div class="bg-sky"></div>
+<div class="sky-bg"></div>
 <div class="bg-grid"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
-<div class="moon" aria-hidden="true"></div>
-<div id="petals" aria-hidden="true"></div>
 
-<header class="nav">
+<header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="logo" href="#top"><span class="spark">✦</span><span>星屑游戏收藏馆<small>MINI GAMES COLLECTION</small></span></a>
+    <a class="brand" href="#top"><span class="note">♪</span><b>天依的游戏匣</b><small>TIANYI'S GAME CASE</small></a>
     <nav class="nav-links" aria-label="主导航">
-      <a href="#games">🎮 全部游戏</a>
-      <a href="#howto">🧭 怎么玩</a>
-      <a href="https://github.com/xujiaderider/mini-games" target="_blank" rel="noopener">📂 源码仓库</a>
-      <a class="nav-cta" href="https://github.com/xujiaderider" target="_blank" rel="noopener">⭐ @xujiaderider</a>
+      <a href="#tracks">曲目单</a>
+      <a href="#howto">使用说明</a>
+      <a class="ext" href="https://github.com/xujiaderider/mini-games" target="_blank" rel="noopener">GitHub</a>
+      <a class="ext hide-sm" href="https://github.com/xujiaderider" target="_blank" rel="noopener">个人主页</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
-    <div class="hero-copy">
-      <span class="pill">MINI GAMES COLLECTION · VOL.01</span>
-      <h1>把 <span class="grad">34 个小世界</span><br>装进你的浏览器</h1>
-      <p class="sub">这里是 <b>@xujiaderider</b> 的小游戏收藏馆：<b>动作、射击、策略、经营、解谜、音游、治愈</b>……每一款都整理成独立文件夹、附带简介，点开就能玩，不需要安装任何东西。</p>
-      <div class="type-line" id="typeLine" data-lines="OPEN &amp; PLAY · NO INSTALL · 100% OFFLINE|打开即玩 · 无需安装 · 全部单文件离线可玩|34 GAMES · 9 CATEGORIES · ∞ FUN"></div>
-      <div class="hero-stats">
-        <div class="stat">🎮 <b>34</b> 款游戏</div>
-        <div class="stat">🗂 <b>9</b> 大分类</div>
-        <div class="stat">📦 <b>1</b> 个 HTML 即开即玩</div>
-        <div class="stat">🌙 <b>100%</b> 离线可玩</div>
-      </div>
+    <img class="hero-bg" src="./assets/hero.jpg" alt="" aria-hidden="true" width="1920" height="1080">
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="hero-kicker"><i>♪</i> 66CCFF · TIANYI BLUE · MINI GAMES</p>
+      <h1 class="hero-title">天依的游戏匣</h1>
+      <div class="hero-orn" aria-hidden="true">♪</div>
+      <p class="hero-sub">晴空与镜水之间，藏着 34 个可以玩的小世界</p>
+      <p class="hero-desc">动作、射击、策略、经营、解谜、音游、治愈……每一款都是单文件网页小游戏，点开即玩，断网也能玩。</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#games">🎮 开始探索</a>
-        <button class="btn btn-ghost" id="randomBtn" type="button">🎲 随机玩一个</button>
-        <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games" target="_blank" rel="noopener">⭐ GitHub 仓库</a>
+        <a class="btn btn-ty" href="#tracks"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+        <button class="btn btn-gh" id="randomBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>随机一款</button>
+        <a class="btn btn-gh" href="https://github.com/xujiaderider/mini-games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
       </div>
     </div>
-    <div class="hero-art">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-ring" aria-hidden="true"></div>
-      <div class="mascot-card">
-        <img src="./assets/mascot.png" alt="看板娘：炼金术少女" width="616" height="900">
-      </div>
-      <span class="sticker s1" aria-hidden="true">🎮</span>
-      <span class="sticker s2" aria-hidden="true">✨</span>
-      <span class="sticker s3" aria-hidden="true">🌸</span>
-      <span class="sticker s4" aria-hidden="true">💫</span>
-    </div>
+    <div class="hero-foot" aria-hidden="true"><span>SCROLL</span></div>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span><b>INKFALL</b> <i>✦</i></span><span><b>PAPER MOON</b> <i>✦</i></span><span><b>LOTFALL</b> <i>✦</i></span><span><b>MOSS &amp; RUINS</b> <i>✦</i></span><span><b>OPUS</b> <i>✦</i></span><span><b>INKBOUND</b> <i>✦</i></span><span><b>EMBERFALL</b> <i>✦</i></span><span><b>NEON DIVA</b> <i>✦</i></span><span><b>CANDY MANOR</b> <i>✦</i></span><span><b>ASTRAL RING</b> <i>✦</i></span><span><b>SUDS &amp; SCRUB</b> <i>✦</i></span><span><b>LAST TRACE</b> <i>✦</i></span><span><b>HIVEFALL</b> <i>✦</i></span><span><b>HIT THE MARKS</b> <i>✦</i></span><span><b>MIRAGINE WAR</b> <i>✦</i></span><span><b>TASTY TRAVELS</b> <i>✦</i></span><span><b>IROGAMI</b> <i>✦</i></span><span><b>POCKET STRIKERS</b> <i>✦</i></span><span><b>THOUSAND FLOORS</b> <i>✦</i></span><span><b>UNEARTHED</b> <i>✦</i></span><span><b>MIRRORFALL</b> <i>✦</i></span><span><b>THE HOLLOW DAO</b> <i>✦</i></span><span><b>INKBLOOM</b> <i>✦</i></span><span><b>ALIGHT</b> <i>✦</i></span><span><b>MONDAY SPIRAL</b> <i>✦</i></span><span><b>WILLOW POND</b> <i>✦</i></span><span><b>CREASE</b> <i>✦</i></span><span><b>MIRAGE</b> <i>✦</i></span><span><b>THE TOP HAT</b> <i>✦</i></span><span><b>ASHES OF THE CROWN</b> <i>✦</i></span><span><b>MISTVALE</b> <i>✦</i></span><span><b>CAROUSEL</b> <i>✦</i></span><span><b>CUT BENCH</b> <i>✦</i></span><span><b>MOSS ISLE</b> <i>✦</i></span><span><b>INKFALL</b> <i>✦</i></span><span><b>PAPER MOON</b> <i>✦</i></span><span><b>LOTFALL</b> <i>✦</i></span><span><b>MOSS &amp; RUINS</b> <i>✦</i></span><span><b>OPUS</b> <i>✦</i></span><span><b>INKBOUND</b> <i>✦</i></span><span><b>EMBERFALL</b> <i>✦</i></span><span><b>NEON DIVA</b> <i>✦</i></span><span><b>CANDY MANOR</b> <i>✦</i></span><span><b>ASTRAL RING</b> <i>✦</i></span><span><b>SUDS &amp; SCRUB</b> <i>✦</i></span><span><b>LAST TRACE</b> <i>✦</i></span><span><b>HIVEFALL</b> <i>✦</i></span><span><b>HIT THE MARKS</b> <i>✦</i></span><span><b>MIRAGINE WAR</b> <i>✦</i></span><span><b>TASTY TRAVELS</b> <i>✦</i></span><span><b>IROGAMI</b> <i>✦</i></span><span><b>POCKET STRIKERS</b> <i>✦</i></span><span><b>THOUSAND FLOORS</b> <i>✦</i></span><span><b>UNEARTHED</b> <i>✦</i></span><span><b>MIRRORFALL</b> <i>✦</i></span><span><b>THE HOLLOW DAO</b> <i>✦</i></span><span><b>INKBLOOM</b> <i>✦</i></span><span><b>ALIGHT</b> <i>✦</i></span><span><b>MONDAY SPIRAL</b> <i>✦</i></span><span><b>WILLOW POND</b> <i>✦</i></span><span><b>CREASE</b> <i>✦</i></span><span><b>MIRAGE</b> <i>✦</i></span><span><b>THE TOP HAT</b> <i>✦</i></span><span><b>ASHES OF THE CROWN</b> <i>✦</i></span><span><b>MISTVALE</b> <i>✦</i></span><span><b>CAROUSEL</b> <i>✦</i></span><span><b>CUT BENCH</b> <i>✦</i></span><span><b>MOSS ISLE</b> <i>✦</i></span></div></div>
+  <div class="staff" aria-hidden="true"><i class="n1">♪</i><i class="n2">♫</i><i class="n3">♪</i><i class="n4">♩</i></div>
 
-  <section class="section" id="games">
-    <div class="sec-head">
-      <div>
-        <h2>🎮 游戏<em>图鉴</em></h2>
-        <p>按分类筛选，或直接搜索你想玩的关键词——每一张卡片都可以一键开玩。</p>
-      </div>
-      <span class="count-badge">TOTAL <b>34</b> GAMES</span>
-    </div>
+  <section class="section" id="tracks">
+    <header class="sec-head">
+      <p class="sec-kicker">01 / TRACKLIST</p>
+      <h2>曲目单 <small>TRACKLIST · 34 TRACKS</small></h2>
+      <p class="lead">点封面或「开始游戏」即可在新标签页开玩。每个游戏都是一个独立文件夹，附有封面、简介与玩法说明。</p>
+      <div class="sec-rule"></div>
+    </header>
 
     <div class="toolbar">
-      <div class="chips" role="group" aria-label="分类筛选">
-        <button class="chip active" data-filter="all" aria-pressed="true">✨ 全部 <span class="n">34</span></button><button class="chip" data-filter="act" aria-pressed="false" style="--c:#ff5f8f"><span class="dot"></span>动作 <span class="n">7</span></button><button class="chip" data-filter="shooter" aria-pressed="false" style="--c:#ffb03a"><span class="dot"></span>射击 <span class="n">3</span></button><button class="chip" data-filter="strategy" aria-pressed="false" style="--c:#7c6cff"><span class="dot"></span>策略 <span class="n">3</span></button><button class="chip" data-filter="sim" aria-pressed="false" style="--c:#3ec6ff"><span class="dot"></span>模拟经营 <span class="n">4</span></button><button class="chip" data-filter="puzzle" aria-pressed="false" style="--c:#35d0a5"><span class="dot"></span>解谜 <span class="n">4</span></button><button class="chip" data-filter="rhythm" aria-pressed="false" style="--c:#ff6ad5"><span class="dot"></span>节奏 <span class="n">2</span></button><button class="chip" data-filter="arcade" aria-pressed="false" style="--c:#ff8a4c"><span class="dot"></span>街机 <span class="n">5</span></button><button class="chip" data-filter="cozy" aria-pressed="false" style="--c:#8fd36b"><span class="dot"></span>治愈 <span class="n">4</span></button><button class="chip" data-filter="lab" aria-pressed="false" style="--c:#9aa7ff"><span class="dot"></span>实验 <span class="n">2</span></button>
-      </div>
+      <div class="chips" role="group" aria-label="分类筛选"><button class="chip active" data-filter="all" aria-pressed="true">全部 <span class="n">34</span></button><button class="chip" data-filter="act" aria-pressed="false">动作 <span class="n">7</span></button><button class="chip" data-filter="shooter" aria-pressed="false">射击 <span class="n">3</span></button><button class="chip" data-filter="strategy" aria-pressed="false">策略 <span class="n">3</span></button><button class="chip" data-filter="sim" aria-pressed="false">模拟经营 <span class="n">4</span></button><button class="chip" data-filter="puzzle" aria-pressed="false">解谜 <span class="n">4</span></button><button class="chip" data-filter="rhythm" aria-pressed="false">节奏 <span class="n">2</span></button><button class="chip" data-filter="arcade" aria-pressed="false">街机 <span class="n">5</span></button><button class="chip" data-filter="cozy" aria-pressed="false">治愈 <span class="n">4</span></button><button class="chip" data-filter="lab" aria-pressed="false">实验 <span class="n">2</span></button></div>
       <div class="toolbar-row">
-        <label class="search"><span class="ico">🔍</span><input id="searchInput" type="search" placeholder="搜索游戏名、标签或关键词，例如：弹幕 / 像素 / 治愈 / LOTFALL" autocomplete="off"></label>
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="searchInput" type="search" placeholder="搜索曲目 · 例如 弹幕 / 像素 / 治愈 / LOTFALL" autocomplete="off" aria-label="搜索游戏"></label>
+        <button class="btn-random" id="randomBtn2" type="button" title="随机打开一款游戏"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>随便来一首</button>
         <span class="result-note" id="resultNote"></span>
       </div>
     </div>
 
     <div class="grid" id="grid">
-      <article class="card" data-cat="act" data-href="./INKFALL/" data-search="inkfall 墨落 · 最后的铅印 a brutal comic in five issues 墨线漫画风横版跑射。记者里普·凯德在油墨怪物占领的阿尔西恩城出版社街区中杀出重围，清完一波波敌人才能推进章节；途中还能驾驶坦克与飞机、呼叫空中支援，并与招式多变、会定期释放招牌大招的 boss 对决。美漫分镜般的画面与印刷网点质感全部由代码绘制。 横版射击 漫画风 boss 战 单文件 动作 action inkfall" style="--accent:#ff4d4d">
-        <a class="card-cover" href="./INKFALL/" target="_blank" rel="noopener" aria-label="试玩 INKFALL">
+      <article class="card" data-cat="act" data-href="./INKFALL/" data-search="inkfall 墨落 · 最后的铅印 a brutal comic in five issues 墨线漫画风横版跑射。记者里普·凯德在油墨怪物占领的阿尔西恩城出版社街区中杀出重围，清完一波波敌人才能推进章节；途中还能驾驶坦克与飞机、呼叫空中支援，并与招式多变、会定期释放招牌大招的 boss 对决。美漫分镜般的画面与印刷网点质感全部由代码绘制。 横版射击 漫画风 boss 战 单文件 动作 action inkfall">
+        <a class="cover" href="./INKFALL/" target="_blank" rel="noopener" aria-label="开始游戏 INKFALL">
           <img src="./INKFALL/cover.jpg" alt="INKFALL 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">动作 · ACTION</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 01</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>INKFALL</h3><span class="cn">墨落 · 最后的铅印</span></div>
+        <div class="body">
+          <p class="meta">动作 <em>ACTION</em></p>
+          <h3 class="title"><a href="./INKFALL/" target="_blank" rel="noopener">INKFALL</a><span>墨落 · 最后的铅印</span></h3>
           <p class="tagline">A brutal comic in five issues</p>
           <p class="desc">墨线漫画风横版跑射。记者里普·凯德在油墨怪物占领的阿尔西恩城出版社街区中杀出重围，清完一波波敌人才能推进章节；途中还能驾驶坦克与飞机、呼叫空中支援，并与招式多变、会定期释放招牌大招的 Boss 对决。美漫分镜般的画面与印刷网点质感全部由代码绘制。</p>
-          <div class="tags"><span class="tag">横版射击</span><span class="tag">漫画风</span><span class="tag">Boss 战</span><span class="tag">单文件</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./INKFALL/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/INKFALL" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>横版射击</span><span>漫画风</span><span>Boss 战</span><span>单文件</span></div>
+          <div class="links">
+            <a class="play" href="./INKFALL/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/INKFALL" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="shooter" data-href="./PAPER-MOON/" data-search="paper moon 纸月 a hand-drawn bullet hell 单文件手绘纸艺风竖屏弹幕射击。操控一只系着围巾、戴着护目镜的纸艺熊蜂，在纸月与纸云之间迎战五个关卡与纸艺 boss：萤火虫、纸燕突袭机、月牙弹与星弹轮番登场。拾取能量让翅膀从 paper 一路进化到 twin、gold、moon、max，连击评级从 good 冲到 legend。 弹幕 手绘纸艺 竖屏 boss 战 射击 shooter paper-moon" style="--accent:#f6c453">
-        <a class="card-cover" href="./PAPER-MOON/" target="_blank" rel="noopener" aria-label="试玩 PAPER MOON">
+      <article class="card" data-cat="shooter" data-href="./PAPER-MOON/" data-search="paper moon 纸月 a hand-drawn bullet hell 单文件手绘纸艺风竖屏弹幕射击。操控一只系着围巾、戴着护目镜的纸艺熊蜂，在纸月与纸云之间迎战五个关卡与纸艺 boss：萤火虫、纸燕突袭机、月牙弹与星弹轮番登场。拾取能量让翅膀从 paper 一路进化到 twin、gold、moon、max，连击评级从 good 冲到 legend。 弹幕 手绘纸艺 竖屏 boss 战 射击 shooter paper-moon">
+        <a class="cover" href="./PAPER-MOON/" target="_blank" rel="noopener" aria-label="开始游戏 PAPER MOON">
           <img src="./PAPER-MOON/cover.jpg" alt="PAPER MOON 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">射击 · SHOOTER</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 02</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>PAPER MOON</h3><span class="cn">纸月</span></div>
+        <div class="body">
+          <p class="meta">射击 <em>SHOOTER</em></p>
+          <h3 class="title"><a href="./PAPER-MOON/" target="_blank" rel="noopener">PAPER MOON</a><span>纸月</span></h3>
           <p class="tagline">a hand-drawn bullet hell</p>
           <p class="desc">单文件手绘纸艺风竖屏弹幕射击。操控一只系着围巾、戴着护目镜的纸艺熊蜂，在纸月与纸云之间迎战五个关卡与纸艺 Boss：萤火虫、纸燕突袭机、月牙弹与星弹轮番登场。拾取能量让翅膀从 PAPER 一路进化到 TWIN、GOLD、MOON、MAX，连击评级从 GOOD 冲到 LEGEND。</p>
-          <div class="tags"><span class="tag">弹幕</span><span class="tag">手绘纸艺</span><span class="tag">竖屏</span><span class="tag">Boss 战</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./PAPER-MOON/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/PAPER-MOON" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>弹幕</span><span>手绘纸艺</span><span>竖屏</span><span>Boss 战</span></div>
+          <div class="links">
+            <a class="play" href="./PAPER-MOON/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/PAPER-MOON" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="sim" data-href="./LOTFALL/" data-search="lotfall 落槌 an auction house in ten days 低多边形拍卖行经营游戏：十天之内把资产做到 £100,000。拍卖前研究拍品、揣摩对手举牌节奏，在英式竞价中加价或设置隐藏最高价；成交后把战利品放进后厅展廊，等买家报价、还价或继续持有。十三位手办比例的小人全部由代码逐件捏出来，界面带着魂系游戏的味道。 经营 拍卖 低多边形 策略 模拟经营 simulation lotfall" style="--accent:#e0a84f">
-        <a class="card-cover" href="./LOTFALL/" target="_blank" rel="noopener" aria-label="试玩 LOTFALL">
+      <article class="card" data-cat="sim" data-href="./LOTFALL/" data-search="lotfall 落槌 an auction house in ten days 低多边形拍卖行经营游戏：十天之内把资产做到 £100,000。拍卖前研究拍品、揣摩对手举牌节奏，在英式竞价中加价或设置隐藏最高价；成交后把战利品放进后厅展廊，等买家报价、还价或继续持有。十三位手办比例的小人全部由代码逐件捏出来，界面带着魂系游戏的味道。 经营 拍卖 低多边形 策略 模拟经营 simulation lotfall">
+        <a class="cover" href="./LOTFALL/" target="_blank" rel="noopener" aria-label="开始游戏 LOTFALL">
           <img src="./LOTFALL/cover.jpg" alt="LOTFALL 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">模拟经营 · SIMULATION</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 03</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>LOTFALL</h3><span class="cn">落槌</span></div>
+        <div class="body">
+          <p class="meta">模拟经营 <em>SIMULATION</em></p>
+          <h3 class="title"><a href="./LOTFALL/" target="_blank" rel="noopener">LOTFALL</a><span>落槌</span></h3>
           <p class="tagline">An Auction House in Ten Days</p>
           <p class="desc">低多边形拍卖行经营游戏：十天之内把资产做到 £100,000。拍卖前研究拍品、揣摩对手举牌节奏，在英式竞价中加价或设置隐藏最高价；成交后把战利品放进后厅展廊，等买家报价、还价或继续持有。十三位手办比例的小人全部由代码逐件捏出来，界面带着魂系游戏的味道。</p>
-          <div class="tags"><span class="tag">经营</span><span class="tag">拍卖</span><span class="tag">低多边形</span><span class="tag">策略</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./LOTFALL/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/LOTFALL" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>经营</span><span>拍卖</span><span>低多边形</span><span>策略</span></div>
+          <div class="links">
+            <a class="play" href="./LOTFALL/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/LOTFALL" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="cozy" data-href="./MOSS-AND-RUINS/" data-search="moss &amp; ruins 苔与遗迹 a quiet restoration 安静的单机放置园艺游戏。在被森林遗忘的古老神庙里播下种子，让发光的苔藓、藤蔓与花朵慢慢覆盖冰冷的石头，吸引萤火虫与石灵回到庭院。柔和的 3d 几何美术与程序化音效，没有失败和倒计时，关闭页面后花园也会继续生长。 放置 园艺 治愈 离线收益 治愈 cozy moss-and-ruins" style="--accent:#7ed957">
-        <a class="card-cover" href="./MOSS-AND-RUINS/" target="_blank" rel="noopener" aria-label="试玩 MOSS &amp; RUINS">
+      <article class="card" data-cat="cozy" data-href="./MOSS-AND-RUINS/" data-search="moss &amp; ruins 苔与遗迹 a quiet restoration 安静的单机放置园艺游戏。在被森林遗忘的古老神庙里播下种子，让发光的苔藓、藤蔓与花朵慢慢覆盖冰冷的石头，吸引萤火虫与石灵回到庭院。柔和的 3d 几何美术与程序化音效，没有失败和倒计时，关闭页面后花园也会继续生长。 放置 园艺 治愈 离线收益 治愈 cozy moss-and-ruins">
+        <a class="cover" href="./MOSS-AND-RUINS/" target="_blank" rel="noopener" aria-label="开始游戏 MOSS &amp; RUINS">
           <img src="./MOSS-AND-RUINS/cover.jpg" alt="MOSS &amp; RUINS 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">治愈 · COZY</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 04</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>MOSS &amp; RUINS</h3><span class="cn">苔与遗迹</span></div>
+        <div class="body">
+          <p class="meta">治愈 <em>COZY</em></p>
+          <h3 class="title"><a href="./MOSS-AND-RUINS/" target="_blank" rel="noopener">MOSS &amp; RUINS</a><span>苔与遗迹</span></h3>
           <p class="tagline">A Quiet Restoration</p>
           <p class="desc">安静的单机放置园艺游戏。在被森林遗忘的古老神庙里播下种子，让发光的苔藓、藤蔓与花朵慢慢覆盖冰冷的石头，吸引萤火虫与石灵回到庭院。柔和的 3D 几何美术与程序化音效，没有失败和倒计时，关闭页面后花园也会继续生长。</p>
-          <div class="tags"><span class="tag">放置</span><span class="tag">园艺</span><span class="tag">治愈</span><span class="tag">离线收益</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./MOSS-AND-RUINS/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/MOSS-AND-RUINS" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>放置</span><span>园艺</span><span>治愈</span><span>离线收益</span></div>
+          <div class="links">
+            <a class="play" href="./MOSS-AND-RUINS/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/MOSS-AND-RUINS" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="puzzle" data-href="./OPUS/" data-search="opus 炼金术士之桌 the alchemist&#x27;s table 单文件炼金合成游戏。从水、火、土、风四种元素起步，不断把元素两两融合，组合出 250 种新元素，完成「伟大工作」。元素分为物质、自然、生命、技艺、心灵、神话、宇宙七类；卡关时可以随时点开「神谕」，无限次查看三条可行配方。 合成 炼金 图鉴收集 250 元素 解谜 puzzle opus" style="--accent:#e2553a">
-        <a class="card-cover" href="./OPUS/" target="_blank" rel="noopener" aria-label="试玩 OPUS">
+      <article class="card" data-cat="puzzle" data-href="./OPUS/" data-search="opus 炼金术士之桌 the alchemist&#x27;s table 单文件炼金合成游戏。从水、火、土、风四种元素起步，不断把元素两两融合，组合出 250 种新元素，完成「伟大工作」。元素分为物质、自然、生命、技艺、心灵、神话、宇宙七类；卡关时可以随时点开「神谕」，无限次查看三条可行配方。 合成 炼金 图鉴收集 250 元素 解谜 puzzle opus">
+        <a class="cover" href="./OPUS/" target="_blank" rel="noopener" aria-label="开始游戏 OPUS">
           <img src="./OPUS/cover.jpg" alt="OPUS 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">解谜 · PUZZLE</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 05</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>OPUS</h3><span class="cn">炼金术士之桌</span></div>
+        <div class="body">
+          <p class="meta">解谜 <em>PUZZLE</em></p>
+          <h3 class="title"><a href="./OPUS/" target="_blank" rel="noopener">OPUS</a><span>炼金术士之桌</span></h3>
           <p class="tagline">The Alchemist&#x27;s Table</p>
           <p class="desc">单文件炼金合成游戏。从水、火、土、风四种元素起步，不断把元素两两融合，组合出 250 种新元素，完成「伟大工作」。元素分为物质、自然、生命、技艺、心灵、神话、宇宙七类；卡关时可以随时点开「神谕」，无限次查看三条可行配方。</p>
-          <div class="tags"><span class="tag">合成</span><span class="tag">炼金</span><span class="tag">图鉴收集</span><span class="tag">250 元素</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./OPUS/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/OPUS" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>合成</span><span>炼金</span><span>图鉴收集</span><span>250 元素</span></div>
+          <div class="links">
+            <a class="play" href="./OPUS/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/OPUS" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="strategy" data-href="./INKBOUND/" data-search="inkbound 墨影山河 a wuxia tactics tale 水墨武侠风单文件战棋 rpg。四卷二十四关的战役，每卷六战并由一位守关名将收尾：排兵布阵、兵种克制、地形效果、反击与可选挑战目标；战间可在营地休整，战役之外还有持久的「legacy」传承成长。所有画面、立绘、特效与音乐均由 canvas、css 与 web audio 实时生成，没有任何外部素材。 战棋 武侠 水墨 24 关 策略 strategy inkbound" style="--accent:#8a9a5b">
-        <a class="card-cover" href="./INKBOUND/" target="_blank" rel="noopener" aria-label="试玩 INKBOUND">
+      <article class="card" data-cat="strategy" data-href="./INKBOUND/" data-search="inkbound 墨影山河 a wuxia tactics tale 水墨武侠风单文件战棋 rpg。四卷二十四关的战役，每卷六战并由一位守关名将收尾：排兵布阵、兵种克制、地形效果、反击与可选挑战目标；战间可在营地休整，战役之外还有持久的「legacy」传承成长。所有画面、立绘、特效与音乐均由 canvas、css 与 web audio 实时生成，没有任何外部素材。 战棋 武侠 水墨 24 关 策略 strategy inkbound">
+        <a class="cover" href="./INKBOUND/" target="_blank" rel="noopener" aria-label="开始游戏 INKBOUND">
           <img src="./INKBOUND/cover.jpg" alt="INKBOUND 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">策略 · STRATEGY</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 06</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>INKBOUND</h3><span class="cn">墨影山河</span></div>
+        <div class="body">
+          <p class="meta">策略 <em>STRATEGY</em></p>
+          <h3 class="title"><a href="./INKBOUND/" target="_blank" rel="noopener">INKBOUND</a><span>墨影山河</span></h3>
           <p class="tagline">A Wuxia Tactics Tale</p>
           <p class="desc">水墨武侠风单文件战棋 RPG。四卷二十四关的战役，每卷六战并由一位守关名将收尾：排兵布阵、兵种克制、地形效果、反击与可选挑战目标；战间可在营地休整，战役之外还有持久的「Legacy」传承成长。所有画面、立绘、特效与音乐均由 Canvas、CSS 与 Web Audio 实时生成，没有任何外部素材。</p>
-          <div class="tags"><span class="tag">战棋</span><span class="tag">武侠</span><span class="tag">水墨</span><span class="tag">24 关</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./INKBOUND/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/INKBOUND" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>战棋</span><span>武侠</span><span>水墨</span><span>24 关</span></div>
+          <div class="links">
+            <a class="play" href="./INKBOUND/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/INKBOUND" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="act" data-href="./EMBERFALL/" data-search="emberfall 余烬村 · 屠龙记 vanquish the evil dragon — luminati 2.5d engine 基于自研开源引擎 luminati 的 2.5d 像素动作冒险：hd-2d 风格的像素角色站在受光、带投影与移轴模糊的 3d 微缩场景中。四名 10 级英雄在正午守住被七群怪物围攻的桑霍洛村，随后沿龙脊山经历六波龙裔，最终在火山口王座迎战三阶段巨龙沃斯rax。引擎的贴图、角色、粒子、音效与音乐全部在运行时程序化生成。 hd-2d 像素 动作冒险 three.js 动作 action emberfall" style="--accent:#ff8c42">
-        <a class="card-cover" href="./EMBERFALL/" target="_blank" rel="noopener" aria-label="试玩 EMBERFALL">
+      <article class="card" data-cat="act" data-href="./EMBERFALL/" data-search="emberfall 余烬村 · 屠龙记 vanquish the evil dragon — luminati 2.5d engine 基于自研开源引擎 luminati 的 2.5d 像素动作冒险：hd-2d 风格的像素角色站在受光、带投影与移轴模糊的 3d 微缩场景中。四名 10 级英雄在正午守住被七群怪物围攻的桑霍洛村，随后沿龙脊山经历六波龙裔，最终在火山口王座迎战三阶段巨龙沃斯rax。引擎的贴图、角色、粒子、音效与音乐全部在运行时程序化生成。 hd-2d 像素 动作冒险 three.js 动作 action emberfall">
+        <a class="cover" href="./EMBERFALL/" target="_blank" rel="noopener" aria-label="开始游戏 EMBERFALL">
           <img src="./EMBERFALL/cover.jpg" alt="EMBERFALL 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">动作 · ACTION</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 07</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>EMBERFALL</h3><span class="cn">余烬村 · 屠龙记</span></div>
+        <div class="body">
+          <p class="meta">动作 <em>ACTION</em></p>
+          <h3 class="title"><a href="./EMBERFALL/" target="_blank" rel="noopener">EMBERFALL</a><span>余烬村 · 屠龙记</span></h3>
           <p class="tagline">Vanquish the Evil Dragon — Luminati 2.5D Engine</p>
           <p class="desc">基于自研开源引擎 Luminati 的 2.5D 像素动作冒险：HD-2D 风格的像素角色站在受光、带投影与移轴模糊的 3D 微缩场景中。四名 10 级英雄在正午守住被七群怪物围攻的桑霍洛村，随后沿龙脊山经历六波龙裔，最终在火山口王座迎战三阶段巨龙沃斯rax。引擎的贴图、角色、粒子、音效与音乐全部在运行时程序化生成。</p>
-          <div class="tags"><span class="tag">HD-2D</span><span class="tag">像素</span><span class="tag">动作冒险</span><span class="tag">Three.js</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./EMBERFALL/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/EMBERFALL" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>HD-2D</span><span>像素</span><span>动作冒险</span><span>Three.js</span></div>
+          <div class="links">
+            <a class="play" href="./EMBERFALL/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/EMBERFALL" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="shooter" data-href="./NEON-DIVA/" data-search="neon diva 霓虹歌姬 radio diva · bullet fantasia 东方 project 风格的弹幕射击：四位歌姬、一个失声的未来，在五段关卡里击败每关 boss 把声音夺回来。shift 低速精准移动并显示判定点，擦弹累积 sync 进入 overdrive，符卡清弹、决死保命、隐藏 ex 关，以及用 echo 购买的局外成长一应俱全。 弹幕 歌姬 boss 战 成长系统 射击 shooter neon-diva" style="--accent:#ff3ea5">
-        <a class="card-cover" href="./NEON-DIVA/" target="_blank" rel="noopener" aria-label="试玩 NEON DIVA">
+      <article class="card" data-cat="shooter" data-href="./NEON-DIVA/" data-search="neon diva 霓虹歌姬 radio diva · bullet fantasia 东方 project 风格的弹幕射击：四位歌姬、一个失声的未来，在五段关卡里击败每关 boss 把声音夺回来。shift 低速精准移动并显示判定点，擦弹累积 sync 进入 overdrive，符卡清弹、决死保命、隐藏 ex 关，以及用 echo 购买的局外成长一应俱全。 弹幕 歌姬 boss 战 成长系统 射击 shooter neon-diva">
+        <a class="cover" href="./NEON-DIVA/" target="_blank" rel="noopener" aria-label="开始游戏 NEON DIVA">
           <img src="./NEON-DIVA/cover.jpg" alt="NEON DIVA 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">射击 · SHOOTER</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 08</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>NEON DIVA</h3><span class="cn">霓虹歌姬</span></div>
+        <div class="body">
+          <p class="meta">射击 <em>SHOOTER</em></p>
+          <h3 class="title"><a href="./NEON-DIVA/" target="_blank" rel="noopener">NEON DIVA</a><span>霓虹歌姬</span></h3>
           <p class="tagline">Radio Diva · Bullet Fantasia</p>
           <p class="desc">东方 Project 风格的弹幕射击：四位歌姬、一个失声的未来，在五段关卡里击败每关 Boss 把声音夺回来。Shift 低速精准移动并显示判定点，擦弹累积 SYNC 进入 OVERDRIVE，符卡清弹、决死保命、隐藏 EX 关，以及用 ECHO 购买的局外成长一应俱全。</p>
-          <div class="tags"><span class="tag">弹幕</span><span class="tag">歌姬</span><span class="tag">Boss 战</span><span class="tag">成长系统</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./NEON-DIVA/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/NEON-DIVA" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>弹幕</span><span>歌姬</span><span>Boss 战</span><span>成长系统</span></div>
+          <div class="links">
+            <a class="play" href="./NEON-DIVA/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/NEON-DIVA" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="sim" data-href="./CANDY-MANOR/" data-search="candy manor 糖果庄园 rogue landlord 肉鸽房东经营游戏：把烘焙师、花艺师、咖啡师、艺术家、观星者等小租客请进糖果庄园，相同租客并排会合成升级，相邻组合触发租金加成；每 3 天一件遗物、每 4 天一次商店，还有邻居来访与神秘包裹。每局随机、越住越富，是「可爱版包租婆」的房东梦。 肉鸽 经营 合成 萌系 模拟经营 simulation candy-manor" style="--accent:#ff77b5">
-        <a class="card-cover" href="./CANDY-MANOR/" target="_blank" rel="noopener" aria-label="试玩 CANDY MANOR">
+      <article class="card" data-cat="sim" data-href="./CANDY-MANOR/" data-search="candy manor 糖果庄园 rogue landlord 肉鸽房东经营游戏：把烘焙师、花艺师、咖啡师、艺术家、观星者等小租客请进糖果庄园，相同租客并排会合成升级，相邻组合触发租金加成；每 3 天一件遗物、每 4 天一次商店，还有邻居来访与神秘包裹。每局随机、越住越富，是「可爱版包租婆」的房东梦。 肉鸽 经营 合成 萌系 模拟经营 simulation candy-manor">
+        <a class="cover" href="./CANDY-MANOR/" target="_blank" rel="noopener" aria-label="开始游戏 CANDY MANOR">
           <img src="./CANDY-MANOR/cover.jpg" alt="CANDY MANOR 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">模拟经营 · SIMULATION</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 09</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>CANDY MANOR</h3><span class="cn">糖果庄园</span></div>
+        <div class="body">
+          <p class="meta">模拟经营 <em>SIMULATION</em></p>
+          <h3 class="title"><a href="./CANDY-MANOR/" target="_blank" rel="noopener">CANDY MANOR</a><span>糖果庄园</span></h3>
           <p class="tagline">Rogue Landlord</p>
           <p class="desc">肉鸽房东经营游戏：把烘焙师、花艺师、咖啡师、艺术家、观星者等小租客请进糖果庄园，相同租客并排会合成升级，相邻组合触发租金加成；每 3 天一件遗物、每 4 天一次商店，还有邻居来访与神秘包裹。每局随机、越住越富，是「可爱版包租婆」的房东梦。</p>
-          <div class="tags"><span class="tag">肉鸽</span><span class="tag">经营</span><span class="tag">合成</span><span class="tag">萌系</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./CANDY-MANOR/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/CANDY-MANOR" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>肉鸽</span><span>经营</span><span>合成</span><span>萌系</span></div>
+          <div class="links">
+            <a class="play" href="./CANDY-MANOR/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/CANDY-MANOR" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="rhythm" data-href="./ASTRAL-RING/" data-search="astral ring 星环节奏 make your heartbeat the beat. lumina project 出品的八方向下落式音游。tap、hold、slide、touch、touch hold、break、each/pair 音符一应俱全，准确击打会填充 star gauge，蓄满即可进入 star rush；收录 15 场巡演舞台、每首歌 2–3 个难度（3–15 级），结算获得的 stardust 可购买 timing assist、combo shield 等永久强化。 音游 八方向 巡演 成长系统 节奏 rhythm astral-ring" style="--accent:#ff5fa2">
-        <a class="card-cover" href="./ASTRAL-RING/" target="_blank" rel="noopener" aria-label="试玩 ASTRAL RING">
+      <article class="card" data-cat="rhythm" data-href="./ASTRAL-RING/" data-search="astral ring 星环节奏 make your heartbeat the beat. lumina project 出品的八方向下落式音游。tap、hold、slide、touch、touch hold、break、each/pair 音符一应俱全，准确击打会填充 star gauge，蓄满即可进入 star rush；收录 15 场巡演舞台、每首歌 2–3 个难度（3–15 级），结算获得的 stardust 可购买 timing assist、combo shield 等永久强化。 音游 八方向 巡演 成长系统 节奏 rhythm astral-ring">
+        <a class="cover" href="./ASTRAL-RING/" target="_blank" rel="noopener" aria-label="开始游戏 ASTRAL RING">
           <img src="./ASTRAL-RING/cover.jpg" alt="ASTRAL RING 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">节奏 · RHYTHM</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 10</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>ASTRAL RING</h3><span class="cn">星环节奏</span></div>
+        <div class="body">
+          <p class="meta">节奏 <em>RHYTHM</em></p>
+          <h3 class="title"><a href="./ASTRAL-RING/" target="_blank" rel="noopener">ASTRAL RING</a><span>星环节奏</span></h3>
           <p class="tagline">Make your heartbeat the beat.</p>
           <p class="desc">Lumina Project 出品的八方向下落式音游。TAP、HOLD、SLIDE、TOUCH、TOUCH HOLD、BREAK、EACH/PAIR 音符一应俱全，准确击打会填充 STAR GAUGE，蓄满即可进入 STAR RUSH；收录 15 场巡演舞台、每首歌 2–3 个难度（3–15 级），结算获得的 STARDUST 可购买 Timing Assist、Combo Shield 等永久强化。</p>
-          <div class="tags"><span class="tag">音游</span><span class="tag">八方向</span><span class="tag">巡演</span><span class="tag">成长系统</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./ASTRAL-RING/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/ASTRAL-RING" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>音游</span><span>八方向</span><span>巡演</span><span>成长系统</span></div>
+          <div class="links">
+            <a class="play" href="./ASTRAL-RING/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/ASTRAL-RING" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="cozy" data-href="./SUDS-AND-SCRUB/" data-search="suds &amp; scrub 泡沫与刷洗 power wash &amp; restoration co. 单文件 3d 高压清洗 / 表面修复游戏：接单、冲洗、刷洗、验收、拿钱、买升级。模型、贴图、音乐与音效全部由代码生成，16 份脏兮兮的委托——迎宾垫、午夜跑车、历史煎锅、传说中的「不可能地毯」——等着你把它们洗得发亮。 3d 清洗 解压 16 关 治愈 cozy suds-and-scrub" style="--accent:#4fc3f7">
-        <a class="card-cover" href="./SUDS-AND-SCRUB/" target="_blank" rel="noopener" aria-label="试玩 SUDS &amp; SCRUB">
+      <article class="card" data-cat="cozy" data-href="./SUDS-AND-SCRUB/" data-search="suds &amp; scrub 泡沫与刷洗 power wash &amp; restoration co. 单文件 3d 高压清洗 / 表面修复游戏：接单、冲洗、刷洗、验收、拿钱、买升级。模型、贴图、音乐与音效全部由代码生成，16 份脏兮兮的委托——迎宾垫、午夜跑车、历史煎锅、传说中的「不可能地毯」——等着你把它们洗得发亮。 3d 清洗 解压 16 关 治愈 cozy suds-and-scrub">
+        <a class="cover" href="./SUDS-AND-SCRUB/" target="_blank" rel="noopener" aria-label="开始游戏 SUDS &amp; SCRUB">
           <img src="./SUDS-AND-SCRUB/cover.jpg" alt="SUDS &amp; SCRUB 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">治愈 · COZY</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 11</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>SUDS &amp; SCRUB</h3><span class="cn">泡沫与刷洗</span></div>
+        <div class="body">
+          <p class="meta">治愈 <em>COZY</em></p>
+          <h3 class="title"><a href="./SUDS-AND-SCRUB/" target="_blank" rel="noopener">SUDS &amp; SCRUB</a><span>泡沫与刷洗</span></h3>
           <p class="tagline">Power Wash &amp; Restoration Co.</p>
           <p class="desc">单文件 3D 高压清洗 / 表面修复游戏：接单、冲洗、刷洗、验收、拿钱、买升级。模型、贴图、音乐与音效全部由代码生成，16 份脏兮兮的委托——迎宾垫、午夜跑车、历史煎锅、传说中的「不可能地毯」——等着你把它们洗得发亮。</p>
-          <div class="tags"><span class="tag">3D</span><span class="tag">清洗</span><span class="tag">解压</span><span class="tag">16 关</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./SUDS-AND-SCRUB/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/SUDS-AND-SCRUB" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>3D</span><span>清洗</span><span>解压</span><span>16 关</span></div>
+          <div class="links">
+            <a class="play" href="./SUDS-AND-SCRUB/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/SUDS-AND-SCRUB" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="act" data-href="./LAST-TRACE/" data-search="last trace 地铁滑轨 subway game · one hoverboard. two laps. 一块悬浮滑板、两圈赛道。第一圈你用车身在路面上「画」出轨道；第二圈路面崩塌，你画下的线成了唯一的轨道。这是基于开源游戏 avenoxai/subway-game（mit）的改版：加入互动式 22 步新手引导、非常宽容的默认难度、暂停系统、触屏支持与画面润色，three.js、游戏代码、40 秒配乐与字体全部内嵌在单个 html 里。 3d 跑酷 滑轨 触屏 动作 action last-trace" style="--accent:#ff9a3c">
-        <a class="card-cover" href="./LAST-TRACE/" target="_blank" rel="noopener" aria-label="试玩 LAST TRACE">
+      <article class="card" data-cat="act" data-href="./LAST-TRACE/" data-search="last trace 地铁滑轨 subway game · one hoverboard. two laps. 一块悬浮滑板、两圈赛道。第一圈你用车身在路面上「画」出轨道；第二圈路面崩塌，你画下的线成了唯一的轨道。这是基于开源游戏 avenoxai/subway-game（mit）的改版：加入互动式 22 步新手引导、非常宽容的默认难度、暂停系统、触屏支持与画面润色，three.js、游戏代码、40 秒配乐与字体全部内嵌在单个 html 里。 3d 跑酷 滑轨 触屏 动作 action last-trace">
+        <a class="cover" href="./LAST-TRACE/" target="_blank" rel="noopener" aria-label="开始游戏 LAST TRACE">
           <img src="./LAST-TRACE/cover.jpg" alt="LAST TRACE 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">动作 · ACTION</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 12</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>LAST TRACE</h3><span class="cn">地铁滑轨</span></div>
+        <div class="body">
+          <p class="meta">动作 <em>ACTION</em></p>
+          <h3 class="title"><a href="./LAST-TRACE/" target="_blank" rel="noopener">LAST TRACE</a><span>地铁滑轨</span></h3>
           <p class="tagline">Subway Game · One hoverboard. Two laps.</p>
           <p class="desc">一块悬浮滑板、两圈赛道。第一圈你用车身在路面上「画」出轨道；第二圈路面崩塌，你画下的线成了唯一的轨道。这是基于开源游戏 avenoxai/subway-game（MIT）的改版：加入互动式 22 步新手引导、非常宽容的默认难度、暂停系统、触屏支持与画面润色，Three.js、游戏代码、40 秒配乐与字体全部内嵌在单个 HTML 里。</p>
-          <div class="tags"><span class="tag">3D</span><span class="tag">跑酷</span><span class="tag">滑轨</span><span class="tag">触屏</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./LAST-TRACE/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/LAST-TRACE" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>3D</span><span>跑酷</span><span>滑轨</span><span>触屏</span></div>
+          <div class="links">
+            <a class="play" href="./LAST-TRACE/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/LAST-TRACE" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="act" data-href="./HIVEFALL/" data-search="hivefall 蜂巢陷落 the swarm wears people 复古像素横版跑射。种子船坠入科莱岛，九天后驻军开始「排着整齐而沉默的队伍」行走——蜂群披着人的躯壳。一路杀到巢穴深处，面对融合金属与血肉的船体核心；支持单人离线，也可以把同一个文件在第二个浏览器打开来双人合作。 像素 横版射击 合作 boss 战 动作 action hivefall" style="--accent:#b6e33d">
-        <a class="card-cover" href="./HIVEFALL/" target="_blank" rel="noopener" aria-label="试玩 HIVEFALL">
+      <article class="card" data-cat="act" data-href="./HIVEFALL/" data-search="hivefall 蜂巢陷落 the swarm wears people 复古像素横版跑射。种子船坠入科莱岛，九天后驻军开始「排着整齐而沉默的队伍」行走——蜂群披着人的躯壳。一路杀到巢穴深处，面对融合金属与血肉的船体核心；支持单人离线，也可以把同一个文件在第二个浏览器打开来双人合作。 像素 横版射击 合作 boss 战 动作 action hivefall">
+        <a class="cover" href="./HIVEFALL/" target="_blank" rel="noopener" aria-label="开始游戏 HIVEFALL">
           <img src="./HIVEFALL/cover.jpg" alt="HIVEFALL 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">动作 · ACTION</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 13</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>HIVEFALL</h3><span class="cn">蜂巢陷落</span></div>
+        <div class="body">
+          <p class="meta">动作 <em>ACTION</em></p>
+          <h3 class="title"><a href="./HIVEFALL/" target="_blank" rel="noopener">HIVEFALL</a><span>蜂巢陷落</span></h3>
           <p class="tagline">The swarm wears people</p>
           <p class="desc">复古像素横版跑射。种子船坠入科莱岛，九天后驻军开始「排着整齐而沉默的队伍」行走——蜂群披着人的躯壳。一路杀到巢穴深处，面对融合金属与血肉的船体核心；支持单人离线，也可以把同一个文件在第二个浏览器打开来双人合作。</p>
-          <div class="tags"><span class="tag">像素</span><span class="tag">横版射击</span><span class="tag">合作</span><span class="tag">Boss 战</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./HIVEFALL/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/HIVEFALL" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>像素</span><span>横版射击</span><span>合作</span><span>Boss 战</span></div>
+          <div class="links">
+            <a class="play" href="./HIVEFALL/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/HIVEFALL" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="shooter" data-href="./HIT-THE-MARKS/" data-search="hit the marks 靶场神枪手 pinewood gallery / orbital range cf 风格的 68 秒限时靶场训练：可选三层横轨或透视远距靶（three tiers / deep range），easy 会降速并把评级封顶 a，expert 保持原难度可拿 s。每匣 6 发，打空只会空枪、必须手动换匣；连击倍率 ×1 → ×3，命中会弹出白色步枪击杀图标与 mark down 提示。收录林间木棚与环轨气态巨行星两套主题。 射击 靶场 连击 双主题 射击 shooter hit-the-marks" style="--accent:#ffc857">
-        <a class="card-cover" href="./HIT-THE-MARKS/" target="_blank" rel="noopener" aria-label="试玩 HIT THE MARKS">
+      <article class="card" data-cat="shooter" data-href="./HIT-THE-MARKS/" data-search="hit the marks 靶场神枪手 pinewood gallery / orbital range cf 风格的 68 秒限时靶场训练：可选三层横轨或透视远距靶（three tiers / deep range），easy 会降速并把评级封顶 a，expert 保持原难度可拿 s。每匣 6 发，打空只会空枪、必须手动换匣；连击倍率 ×1 → ×3，命中会弹出白色步枪击杀图标与 mark down 提示。收录林间木棚与环轨气态巨行星两套主题。 射击 靶场 连击 双主题 射击 shooter hit-the-marks">
+        <a class="cover" href="./HIT-THE-MARKS/" target="_blank" rel="noopener" aria-label="开始游戏 HIT THE MARKS">
           <img src="./HIT-THE-MARKS/cover.jpg" alt="HIT THE MARKS 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">射击 · SHOOTER</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 14</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>HIT THE MARKS</h3><span class="cn">靶场神枪手</span></div>
+        <div class="body">
+          <p class="meta">射击 <em>SHOOTER</em></p>
+          <h3 class="title"><a href="./HIT-THE-MARKS/" target="_blank" rel="noopener">HIT THE MARKS</a><span>靶场神枪手</span></h3>
           <p class="tagline">Pinewood Gallery / Orbital Range</p>
           <p class="desc">CF 风格的 68 秒限时靶场训练：可选三层横轨或透视远距靶（THREE TIERS / DEEP RANGE），EASY 会降速并把评级封顶 A，EXPERT 保持原难度可拿 S。每匣 6 发，打空只会空枪、必须手动换匣；连击倍率 ×1 → ×3，命中会弹出白色步枪击杀图标与 MARK DOWN 提示。收录林间木棚与环轨气态巨行星两套主题。</p>
-          <div class="tags"><span class="tag">射击</span><span class="tag">靶场</span><span class="tag">连击</span><span class="tag">双主题</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./HIT-THE-MARKS/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/HIT-THE-MARKS" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>射击</span><span>靶场</span><span>连击</span><span>双主题</span></div>
+          <div class="links">
+            <a class="play" href="./HIT-THE-MARKS/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/HIT-THE-MARKS" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="strategy" data-href="./MIRAGINE-WAR/" data-search="miragine war 幻晶战争 pixel battle 横版拉锯式自动战斗。点击底部兵种卡持续自动招募，摧毁敌方水晶同时守住己方水晶；每招募一名新兵都会永久提高收入，金币在回合倒计时结束时结算，所以越早成军、收入涨得越快。兵种分轻甲与重甲并互相克制，约四分钟后双方水晶开始崩解，不能只守不攻——一局大约八分钟。 像素 自动战斗 拉锯 兵种克制 策略 strategy miragine-war" style="--accent:#58c4ff">
-        <a class="card-cover" href="./MIRAGINE-WAR/" target="_blank" rel="noopener" aria-label="试玩 MIRAGINE WAR">
+      <article class="card" data-cat="strategy" data-href="./MIRAGINE-WAR/" data-search="miragine war 幻晶战争 pixel battle 横版拉锯式自动战斗。点击底部兵种卡持续自动招募，摧毁敌方水晶同时守住己方水晶；每招募一名新兵都会永久提高收入，金币在回合倒计时结束时结算，所以越早成军、收入涨得越快。兵种分轻甲与重甲并互相克制，约四分钟后双方水晶开始崩解，不能只守不攻——一局大约八分钟。 像素 自动战斗 拉锯 兵种克制 策略 strategy miragine-war">
+        <a class="cover" href="./MIRAGINE-WAR/" target="_blank" rel="noopener" aria-label="开始游戏 MIRAGINE WAR">
           <img src="./MIRAGINE-WAR/cover.jpg" alt="MIRAGINE WAR 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">策略 · STRATEGY</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 15</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>MIRAGINE WAR</h3><span class="cn">幻晶战争</span></div>
+        <div class="body">
+          <p class="meta">策略 <em>STRATEGY</em></p>
+          <h3 class="title"><a href="./MIRAGINE-WAR/" target="_blank" rel="noopener">MIRAGINE WAR</a><span>幻晶战争</span></h3>
           <p class="tagline">Pixel Battle</p>
           <p class="desc">横版拉锯式自动战斗。点击底部兵种卡持续自动招募，摧毁敌方水晶同时守住己方水晶；每招募一名新兵都会永久提高收入，金币在回合倒计时结束时结算，所以越早成军、收入涨得越快。兵种分轻甲与重甲并互相克制，约四分钟后双方水晶开始崩解，不能只守不攻——一局大约八分钟。</p>
-          <div class="tags"><span class="tag">像素</span><span class="tag">自动战斗</span><span class="tag">拉锯</span><span class="tag">兵种克制</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./MIRAGINE-WAR/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/MIRAGINE-WAR" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>像素</span><span>自动战斗</span><span>拉锯</span><span>兵种克制</span></div>
+          <div class="links">
+            <a class="play" href="./MIRAGINE-WAR/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/MIRAGINE-WAR" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="sim" data-href="./TASTY-TRAVELS/" data-search="tasty travels 食光专列 · 环球盛宴 feast express — around the world in 24 bites 竖屏可玩广告式的点击小品：每点一下，一班「食光专列」就从当前城市出发，车头后面挂着载菜车厢，沿画在天空里的 s 形轨道开往「上菜口」，到站后菜从车厢飞出来落到宴会桌上。巴黎、那不勒斯、东京各 8 道菜，集满一城盖一枚邮戳、换一次天色、升起一层桌子；三枚邮戳集齐，整张三层宴会桌摆满 24 道菜。 点击 美食 环球 可玩广告风 模拟经营 simulation tasty-travels" style="--accent:#ffb347">
-        <a class="card-cover" href="./TASTY-TRAVELS/" target="_blank" rel="noopener" aria-label="试玩 TASTY TRAVELS">
+      <article class="card" data-cat="sim" data-href="./TASTY-TRAVELS/" data-search="tasty travels 食光专列 · 环球盛宴 feast express — around the world in 24 bites 竖屏可玩广告式的点击小品：每点一下，一班「食光专列」就从当前城市出发，车头后面挂着载菜车厢，沿画在天空里的 s 形轨道开往「上菜口」，到站后菜从车厢飞出来落到宴会桌上。巴黎、那不勒斯、东京各 8 道菜，集满一城盖一枚邮戳、换一次天色、升起一层桌子；三枚邮戳集齐，整张三层宴会桌摆满 24 道菜。 点击 美食 环球 可玩广告风 模拟经营 simulation tasty-travels">
+        <a class="cover" href="./TASTY-TRAVELS/" target="_blank" rel="noopener" aria-label="开始游戏 TASTY TRAVELS">
           <img src="./TASTY-TRAVELS/cover.jpg" alt="TASTY TRAVELS 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">模拟经营 · SIMULATION</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 16</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>TASTY TRAVELS</h3><span class="cn">食光专列 · 环球盛宴</span></div>
+        <div class="body">
+          <p class="meta">模拟经营 <em>SIMULATION</em></p>
+          <h3 class="title"><a href="./TASTY-TRAVELS/" target="_blank" rel="noopener">TASTY TRAVELS</a><span>食光专列 · 环球盛宴</span></h3>
           <p class="tagline">Feast Express — Around the World in 24 Bites</p>
           <p class="desc">竖屏可玩广告式的点击小品：每点一下，一班「食光专列」就从当前城市出发，车头后面挂着载菜车厢，沿画在天空里的 S 形轨道开往「上菜口」，到站后菜从车厢飞出来落到宴会桌上。巴黎、那不勒斯、东京各 8 道菜，集满一城盖一枚邮戳、换一次天色、升起一层桌子；三枚邮戳集齐，整张三层宴会桌摆满 24 道菜。</p>
-          <div class="tags"><span class="tag">点击</span><span class="tag">美食</span><span class="tag">环球</span><span class="tag">可玩广告风</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./TASTY-TRAVELS/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/TASTY-TRAVELS" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>点击</span><span>美食</span><span>环球</span><span>可玩广告风</span></div>
+          <div class="links">
+            <a class="play" href="./TASTY-TRAVELS/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/TASTY-TRAVELS" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="puzzle" data-href="./IROGAMI/" data-search="irogami 浮世绘 · 染绘 ukiyo-e flood in washi 和纸上的浮世绘「染色」解谜：一支笔、六种矿物颜料，把纸片染成目标画作的颜色。每一卷都是一幅等待上色的浮世绘——选一种颜料、点触纸面，同色区域便会如墨般晕开。限步数内有解，附提示、撤销与重来，适合慢慢读一卷画。 解谜 浮世绘 和纸 染色 解谜 puzzle irogami" style="--accent:#f26b4e">
-        <a class="card-cover" href="./IROGAMI/" target="_blank" rel="noopener" aria-label="试玩 IROGAMI">
+      <article class="card" data-cat="puzzle" data-href="./IROGAMI/" data-search="irogami 浮世绘 · 染绘 ukiyo-e flood in washi 和纸上的浮世绘「染色」解谜：一支笔、六种矿物颜料，把纸片染成目标画作的颜色。每一卷都是一幅等待上色的浮世绘——选一种颜料、点触纸面，同色区域便会如墨般晕开。限步数内有解，附提示、撤销与重来，适合慢慢读一卷画。 解谜 浮世绘 和纸 染色 解谜 puzzle irogami">
+        <a class="cover" href="./IROGAMI/" target="_blank" rel="noopener" aria-label="开始游戏 IROGAMI">
           <img src="./IROGAMI/cover.jpg" alt="IROGAMI 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">解谜 · PUZZLE</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 17</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>IROGAMI</h3><span class="cn">浮世绘 · 染绘</span></div>
+        <div class="body">
+          <p class="meta">解谜 <em>PUZZLE</em></p>
+          <h3 class="title"><a href="./IROGAMI/" target="_blank" rel="noopener">IROGAMI</a><span>浮世绘 · 染绘</span></h3>
           <p class="tagline">Ukiyo-e Flood in Washi</p>
           <p class="desc">和纸上的浮世绘「染色」解谜：一支笔、六种矿物颜料，把纸片染成目标画作的颜色。每一卷都是一幅等待上色的浮世绘——选一种颜料、点触纸面，同色区域便会如墨般晕开。限步数内有解，附提示、撤销与重来，适合慢慢读一卷画。</p>
-          <div class="tags"><span class="tag">解谜</span><span class="tag">浮世绘</span><span class="tag">和纸</span><span class="tag">染色</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./IROGAMI/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/IROGAMI" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>解谜</span><span>浮世绘</span><span>和纸</span><span>染色</span></div>
+          <div class="links">
+            <a class="play" href="./IROGAMI/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/IROGAMI" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="arcade" data-href="./POCKET-STRIKERS/" data-search="pocket strikers 口袋足球 3v3 arcade football 任天堂 ds 时代低多边形质感的 3v3 街机足球（含门将），three.js 打造、单文件离线可玩：三档难度，先入 3 球或 2 分钟计时；自动切换到最近的无球队员，金色光环与虚线提示最佳传球路线，接到球立刻接管接球者。还有四页赛前简报把操作讲得明明白白。 体育 3v3 低多边形 three.js 街机 arcade pocket-strikers" style="--accent:#3d8bff">
-        <a class="card-cover" href="./POCKET-STRIKERS/" target="_blank" rel="noopener" aria-label="试玩 POCKET STRIKERS">
+      <article class="card" data-cat="arcade" data-href="./POCKET-STRIKERS/" data-search="pocket strikers 口袋足球 3v3 arcade football 任天堂 ds 时代低多边形质感的 3v3 街机足球（含门将），three.js 打造、单文件离线可玩：三档难度，先入 3 球或 2 分钟计时；自动切换到最近的无球队员，金色光环与虚线提示最佳传球路线，接到球立刻接管接球者。还有四页赛前简报把操作讲得明明白白。 体育 3v3 低多边形 three.js 街机 arcade pocket-strikers">
+        <a class="cover" href="./POCKET-STRIKERS/" target="_blank" rel="noopener" aria-label="开始游戏 POCKET STRIKERS">
           <img src="./POCKET-STRIKERS/cover.jpg" alt="POCKET STRIKERS 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">街机 · ARCADE</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 18</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>POCKET STRIKERS</h3><span class="cn">口袋足球</span></div>
+        <div class="body">
+          <p class="meta">街机 <em>ARCADE</em></p>
+          <h3 class="title"><a href="./POCKET-STRIKERS/" target="_blank" rel="noopener">POCKET STRIKERS</a><span>口袋足球</span></h3>
           <p class="tagline">3v3 Arcade Football</p>
           <p class="desc">任天堂 DS 时代低多边形质感的 3v3 街机足球（含门将），Three.js 打造、单文件离线可玩：三档难度，先入 3 球或 2 分钟计时；自动切换到最近的无球队员，金色光环与虚线提示最佳传球路线，接到球立刻接管接球者。还有四页赛前简报把操作讲得明明白白。</p>
-          <div class="tags"><span class="tag">体育</span><span class="tag">3v3</span><span class="tag">低多边形</span><span class="tag">Three.js</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./POCKET-STRIKERS/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/POCKET-STRIKERS" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>体育</span><span>3v3</span><span>低多边形</span><span>Three.js</span></div>
+          <div class="links">
+            <a class="play" href="./POCKET-STRIKERS/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/POCKET-STRIKERS" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="act" data-href="./THOUSAND-FLOORS/" data-search="thousand floors 千层之塔 the spire above · the abyss below 单文件 8-bit 哥特风塔攀爬动作游戏：塔在中殿之上与之下各有 1000 层。选择攀登尖塔或深入深渊，镜头会自行卷动并随深度加速，被追上就会死；每 100 层一位守护者，鞭子三连击、上挑下劈、蹬敌弹跳与副武器「圣物」，一路打到 f1000 / b1000 的最终 boss。 8-bit 动作平台 boss 战 1000 层 动作 action thousand-floors" style="--accent:#6f7bff">
-        <a class="card-cover" href="./THOUSAND-FLOORS/" target="_blank" rel="noopener" aria-label="试玩 THOUSAND FLOORS">
+      <article class="card" data-cat="act" data-href="./THOUSAND-FLOORS/" data-search="thousand floors 千层之塔 the spire above · the abyss below 单文件 8-bit 哥特风塔攀爬动作游戏：塔在中殿之上与之下各有 1000 层。选择攀登尖塔或深入深渊，镜头会自行卷动并随深度加速，被追上就会死；每 100 层一位守护者，鞭子三连击、上挑下劈、蹬敌弹跳与副武器「圣物」，一路打到 f1000 / b1000 的最终 boss。 8-bit 动作平台 boss 战 1000 层 动作 action thousand-floors">
+        <a class="cover" href="./THOUSAND-FLOORS/" target="_blank" rel="noopener" aria-label="开始游戏 THOUSAND FLOORS">
           <img src="./THOUSAND-FLOORS/cover.jpg" alt="THOUSAND FLOORS 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">动作 · ACTION</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 19</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>THOUSAND FLOORS</h3><span class="cn">千层之塔</span></div>
+        <div class="body">
+          <p class="meta">动作 <em>ACTION</em></p>
+          <h3 class="title"><a href="./THOUSAND-FLOORS/" target="_blank" rel="noopener">THOUSAND FLOORS</a><span>千层之塔</span></h3>
           <p class="tagline">The Spire Above · The Abyss Below</p>
           <p class="desc">单文件 8-bit 哥特风塔攀爬动作游戏：塔在中殿之上与之下各有 1000 层。选择攀登尖塔或深入深渊，镜头会自行卷动并随深度加速，被追上就会死；每 100 层一位守护者，鞭子三连击、上挑下劈、蹬敌弹跳与副武器「圣物」，一路打到 F1000 / B1000 的最终 Boss。</p>
-          <div class="tags"><span class="tag">8-bit</span><span class="tag">动作平台</span><span class="tag">Boss 战</span><span class="tag">1000 层</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./THOUSAND-FLOORS/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/THOUSAND-FLOORS" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>8-bit</span><span>动作平台</span><span>Boss 战</span><span>1000 层</span></div>
+          <div class="links">
+            <a class="play" href="./THOUSAND-FLOORS/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/THOUSAND-FLOORS" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="cozy" data-href="./UNEARTHED/" data-search="unearthed 出土 a quiet restoration-table game 安静的文物修复桌游戏。用软刷和挑针把四件出土器物上的浮土与钙壳一点点刷开，直到纹样与光泽重新露出来——没有计时、不会失败、没有分数。完成后按目标时间、洁净度与流畅度评星，赚取报酬升级工具，把工作台布置成你喜欢的样子。 治愈 修复 无失败 解压 治愈 cozy unearthed" style="--accent:#c9a06a">
-        <a class="card-cover" href="./UNEARTHED/" target="_blank" rel="noopener" aria-label="试玩 UNEARTHED">
+      <article class="card" data-cat="cozy" data-href="./UNEARTHED/" data-search="unearthed 出土 a quiet restoration-table game 安静的文物修复桌游戏。用软刷和挑针把四件出土器物上的浮土与钙壳一点点刷开，直到纹样与光泽重新露出来——没有计时、不会失败、没有分数。完成后按目标时间、洁净度与流畅度评星，赚取报酬升级工具，把工作台布置成你喜欢的样子。 治愈 修复 无失败 解压 治愈 cozy unearthed">
+        <a class="cover" href="./UNEARTHED/" target="_blank" rel="noopener" aria-label="开始游戏 UNEARTHED">
           <img src="./UNEARTHED/cover.jpg" alt="UNEARTHED 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">治愈 · COZY</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 20</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>UNEARTHED</h3><span class="cn">出土</span></div>
+        <div class="body">
+          <p class="meta">治愈 <em>COZY</em></p>
+          <h3 class="title"><a href="./UNEARTHED/" target="_blank" rel="noopener">UNEARTHED</a><span>出土</span></h3>
           <p class="tagline">A quiet restoration-table game</p>
           <p class="desc">安静的文物修复桌游戏。用软刷和挑针把四件出土器物上的浮土与钙壳一点点刷开，直到纹样与光泽重新露出来——没有计时、不会失败、没有分数。完成后按目标时间、洁净度与流畅度评星，赚取报酬升级工具，把工作台布置成你喜欢的样子。</p>
-          <div class="tags"><span class="tag">治愈</span><span class="tag">修复</span><span class="tag">无失败</span><span class="tag">解压</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./UNEARTHED/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/UNEARTHED" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>治愈</span><span>修复</span><span>无失败</span><span>解压</span></div>
+          <div class="links">
+            <a class="play" href="./UNEARTHED/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/UNEARTHED" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="act" data-href="./MIRRORFALL/" data-search="mirrorfall 逆镜回廊 the folded corridor 安静的 3d 重力翻转动作跑酷。你在废墟中醒来，穿过被植物吞没的 city ruins、forest kingdom 与 copied city：一键翻转重力、按住滑翔、收集金色棱镜、触发共鸣脉冲，3 个章节 × 4 关，每章第 4 关是一场多阶段 boss 战。单文件内嵌 three.js 与字体，离线可玩。 3d 跑酷 boss 战 three.js 动作 action mirrorfall" style="--accent:#9b8cff">
-        <a class="card-cover" href="./MIRRORFALL/" target="_blank" rel="noopener" aria-label="试玩 MIRRORFALL">
+      <article class="card" data-cat="act" data-href="./MIRRORFALL/" data-search="mirrorfall 逆镜回廊 the folded corridor 安静的 3d 重力翻转动作跑酷。你在废墟中醒来，穿过被植物吞没的 city ruins、forest kingdom 与 copied city：一键翻转重力、按住滑翔、收集金色棱镜、触发共鸣脉冲，3 个章节 × 4 关，每章第 4 关是一场多阶段 boss 战。单文件内嵌 three.js 与字体，离线可玩。 3d 跑酷 boss 战 three.js 动作 action mirrorfall">
+        <a class="cover" href="./MIRRORFALL/" target="_blank" rel="noopener" aria-label="开始游戏 MIRRORFALL">
           <img src="./MIRRORFALL/cover.jpg" alt="MIRRORFALL 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">动作 · ACTION</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 21</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>MIRRORFALL</h3><span class="cn">逆镜回廊</span></div>
+        <div class="body">
+          <p class="meta">动作 <em>ACTION</em></p>
+          <h3 class="title"><a href="./MIRRORFALL/" target="_blank" rel="noopener">MIRRORFALL</a><span>逆镜回廊</span></h3>
           <p class="tagline">The Folded Corridor</p>
           <p class="desc">安静的 3D 重力翻转动作跑酷。你在废墟中醒来，穿过被植物吞没的 City Ruins、Forest Kingdom 与 Copied City：一键翻转重力、按住滑翔、收集金色棱镜、触发共鸣脉冲，3 个章节 × 4 关，每章第 4 关是一场多阶段 Boss 战。单文件内嵌 Three.js 与字体，离线可玩。</p>
-          <div class="tags"><span class="tag">3D</span><span class="tag">跑酷</span><span class="tag">Boss 战</span><span class="tag">Three.js</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./MIRRORFALL/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/MIRRORFALL" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>3D</span><span>跑酷</span><span>Boss 战</span><span>Three.js</span></div>
+          <div class="links">
+            <a class="play" href="./MIRRORFALL/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/MIRRORFALL" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="act" data-href="./HOLLOW-DAO/" data-search="the hollow dao 克苏鲁修仙 a cthulhu cultivation survivor 类《吸血鬼幸存者》的克苏鲁修仙割草游戏。天穹裂开之夜，古神们的阴影投下目光，梦境裂隙中涌出怪诞之物；持剑者不求归途，只求在劫火中多挣一口呼吸。御剑、功法与灵根自由搭配，撑过一波又一波劫潮。 类幸存者 克苏鲁 修仙 割草 动作 action hollow-dao" style="--accent:#7a5cff">
-        <a class="card-cover" href="./HOLLOW-DAO/" target="_blank" rel="noopener" aria-label="试玩 THE HOLLOW DAO">
+      <article class="card" data-cat="act" data-href="./HOLLOW-DAO/" data-search="the hollow dao 克苏鲁修仙 a cthulhu cultivation survivor 类《吸血鬼幸存者》的克苏鲁修仙割草游戏。天穹裂开之夜，古神们的阴影投下目光，梦境裂隙中涌出怪诞之物；持剑者不求归途，只求在劫火中多挣一口呼吸。御剑、功法与灵根自由搭配，撑过一波又一波劫潮。 类幸存者 克苏鲁 修仙 割草 动作 action hollow-dao">
+        <a class="cover" href="./HOLLOW-DAO/" target="_blank" rel="noopener" aria-label="开始游戏 THE HOLLOW DAO">
           <img src="./HOLLOW-DAO/cover.jpg" alt="THE HOLLOW DAO 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">动作 · ACTION</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 22</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>THE HOLLOW DAO</h3><span class="cn">克苏鲁修仙</span></div>
+        <div class="body">
+          <p class="meta">动作 <em>ACTION</em></p>
+          <h3 class="title"><a href="./HOLLOW-DAO/" target="_blank" rel="noopener">THE HOLLOW DAO</a><span>克苏鲁修仙</span></h3>
           <p class="tagline">A Cthulhu Cultivation Survivor</p>
           <p class="desc">类《吸血鬼幸存者》的克苏鲁修仙割草游戏。天穹裂开之夜，古神们的阴影投下目光，梦境裂隙中涌出怪诞之物；持剑者不求归途，只求在劫火中多挣一口呼吸。御剑、功法与灵根自由搭配，撑过一波又一波劫潮。</p>
-          <div class="tags"><span class="tag">类幸存者</span><span class="tag">克苏鲁</span><span class="tag">修仙</span><span class="tag">割草</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./HOLLOW-DAO/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/HOLLOW-DAO" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>类幸存者</span><span>克苏鲁</span><span>修仙</span><span>割草</span></div>
+          <div class="links">
+            <a class="play" href="./HOLLOW-DAO/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/HOLLOW-DAO" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="puzzle" data-href="./INKBLOOM/" data-search="inkbloom 水彩泛滥 watercolor flood 水彩风格的「颜色泛滥」解谜：从一滴颜料开始，让同一片色晕在画纸上洇开、吞并相邻的色块，直到整张画纸融成一色。easy / normal / hard 三档难度，画面与声音都像在翻一本水彩手账。 解谜 水彩 染色 休闲 解谜 puzzle inkbloom" style="--accent:#4e8cff">
-        <a class="card-cover" href="./INKBLOOM/" target="_blank" rel="noopener" aria-label="试玩 INKBLOOM">
+      <article class="card" data-cat="puzzle" data-href="./INKBLOOM/" data-search="inkbloom 水彩泛滥 watercolor flood 水彩风格的「颜色泛滥」解谜：从一滴颜料开始，让同一片色晕在画纸上洇开、吞并相邻的色块，直到整张画纸融成一色。easy / normal / hard 三档难度，画面与声音都像在翻一本水彩手账。 解谜 水彩 染色 休闲 解谜 puzzle inkbloom">
+        <a class="cover" href="./INKBLOOM/" target="_blank" rel="noopener" aria-label="开始游戏 INKBLOOM">
           <img src="./INKBLOOM/cover.jpg" alt="INKBLOOM 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">解谜 · PUZZLE</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 23</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>INKBLOOM</h3><span class="cn">水彩泛滥</span></div>
+        <div class="body">
+          <p class="meta">解谜 <em>PUZZLE</em></p>
+          <h3 class="title"><a href="./INKBLOOM/" target="_blank" rel="noopener">INKBLOOM</a><span>水彩泛滥</span></h3>
           <p class="tagline">Watercolor Flood</p>
           <p class="desc">水彩风格的「颜色泛滥」解谜：从一滴颜料开始，让同一片色晕在画纸上洇开、吞并相邻的色块，直到整张画纸融成一色。EASY / NORMAL / HARD 三档难度，画面与声音都像在翻一本水彩手账。</p>
-          <div class="tags"><span class="tag">解谜</span><span class="tag">水彩</span><span class="tag">染色</span><span class="tag">休闲</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./INKBLOOM/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/INKBLOOM" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>解谜</span><span>水彩</span><span>染色</span><span>休闲</span></div>
+          <div class="links">
+            <a class="play" href="./INKBLOOM/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/INKBLOOM" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="rhythm" data-href="./ALIGHT/" data-search="alight 夜池双蝶 a quiet one-button orbit rhythm game on a night pond 夜池上两只蝴蝶以对方为轴心交替绕飞；在飞行者落到下一片荷叶中心的瞬间，按下任意键、点击鼠标或轻触屏幕一次，它们便交换角色继续前行。节奏由角度决定（180° 一拍、90° 半拍、45° 四分之一拍…每分钟 96 拍），共二十四段，没有血条与计时失败，只有一圈暖月光。 节奏 单键 治愈 极简 节奏 rhythm alight" style="--accent:#ffd27d">
-        <a class="card-cover" href="./ALIGHT/" target="_blank" rel="noopener" aria-label="试玩 ALIGHT">
+      <article class="card" data-cat="rhythm" data-href="./ALIGHT/" data-search="alight 夜池双蝶 a quiet one-button orbit rhythm game on a night pond 夜池上两只蝴蝶以对方为轴心交替绕飞；在飞行者落到下一片荷叶中心的瞬间，按下任意键、点击鼠标或轻触屏幕一次，它们便交换角色继续前行。节奏由角度决定（180° 一拍、90° 半拍、45° 四分之一拍…每分钟 96 拍），共二十四段，没有血条与计时失败，只有一圈暖月光。 节奏 单键 治愈 极简 节奏 rhythm alight">
+        <a class="cover" href="./ALIGHT/" target="_blank" rel="noopener" aria-label="开始游戏 ALIGHT">
           <img src="./ALIGHT/cover.jpg" alt="ALIGHT 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">节奏 · RHYTHM</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 24</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>ALIGHT</h3><span class="cn">夜池双蝶</span></div>
+        <div class="body">
+          <p class="meta">节奏 <em>RHYTHM</em></p>
+          <h3 class="title"><a href="./ALIGHT/" target="_blank" rel="noopener">ALIGHT</a><span>夜池双蝶</span></h3>
           <p class="tagline">a quiet one-button orbit rhythm game on a night pond</p>
           <p class="desc">夜池上两只蝴蝶以对方为轴心交替绕飞；在飞行者落到下一片荷叶中心的瞬间，按下任意键、点击鼠标或轻触屏幕一次，它们便交换角色继续前行。节奏由角度决定（180° 一拍、90° 半拍、45° 四分之一拍…每分钟 96 拍），共二十四段，没有血条与计时失败，只有一圈暖月光。</p>
-          <div class="tags"><span class="tag">节奏</span><span class="tag">单键</span><span class="tag">治愈</span><span class="tag">极简</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./ALIGHT/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/ALIGHT" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>节奏</span><span>单键</span><span>治愈</span><span>极简</span></div>
+          <div class="links">
+            <a class="play" href="./ALIGHT/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/ALIGHT" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="arcade" data-href="./MONDAY-SPIRAL/" data-search="monday spiral 周一螺旋 a caffeine-powered office nightmare 把纸塔转起来，让咖啡因续命的社畜脑袋从白色纸张的缺口里持续下落。白色纸张与文件夹是安全的，红色 monday 日历层一碰就结束本局；每 12 层切换 morning → deadline → overtime 时段，overtime 自动进入夜间模式，越深 monday 越频繁。 街机 反应 单键操作 纸艺 街机 arcade monday-spiral" style="--accent:#7fb3ff">
-        <a class="card-cover" href="./MONDAY-SPIRAL/" target="_blank" rel="noopener" aria-label="试玩 MONDAY SPIRAL">
+      <article class="card" data-cat="arcade" data-href="./MONDAY-SPIRAL/" data-search="monday spiral 周一螺旋 a caffeine-powered office nightmare 把纸塔转起来，让咖啡因续命的社畜脑袋从白色纸张的缺口里持续下落。白色纸张与文件夹是安全的，红色 monday 日历层一碰就结束本局；每 12 层切换 morning → deadline → overtime 时段，overtime 自动进入夜间模式，越深 monday 越频繁。 街机 反应 单键操作 纸艺 街机 arcade monday-spiral">
+        <a class="cover" href="./MONDAY-SPIRAL/" target="_blank" rel="noopener" aria-label="开始游戏 MONDAY SPIRAL">
           <img src="./MONDAY-SPIRAL/cover.jpg" alt="MONDAY SPIRAL 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">街机 · ARCADE</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 25</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>MONDAY SPIRAL</h3><span class="cn">周一螺旋</span></div>
+        <div class="body">
+          <p class="meta">街机 <em>ARCADE</em></p>
+          <h3 class="title"><a href="./MONDAY-SPIRAL/" target="_blank" rel="noopener">MONDAY SPIRAL</a><span>周一螺旋</span></h3>
           <p class="tagline">a caffeine-powered office nightmare</p>
           <p class="desc">把纸塔转起来，让咖啡因续命的社畜脑袋从白色纸张的缺口里持续下落。白色纸张与文件夹是安全的，红色 MONDAY 日历层一碰就结束本局；每 12 层切换 MORNING → DEADLINE → OVERTIME 时段，OVERTIME 自动进入夜间模式，越深 MONDAY 越频繁。</p>
-          <div class="tags"><span class="tag">街机</span><span class="tag">反应</span><span class="tag">单键操作</span><span class="tag">纸艺</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./MONDAY-SPIRAL/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/MONDAY-SPIRAL" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>街机</span><span>反应</span><span>单键操作</span><span>纸艺</span></div>
+          <div class="links">
+            <a class="play" href="./MONDAY-SPIRAL/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/MONDAY-SPIRAL" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="sim" data-href="./WILLOW-POND/" data-search="willow pond 柳塘垂钓 a cozy pixel fishing pond 像素风悠闲垂钓：在柳塘码头上抛竿接鱼、攒金币，升级鱼竿与鱼饵，划船到湖心钓更大的鱼。图鉴（journal）里收录了 88 种鱼，傍晚的湖面会慢慢变色；页面失去焦点时自动暂停，随时可以回来继续。 像素 钓鱼 休闲 图鉴 模拟经营 simulation willow-pond" style="--accent:#43b0e6">
-        <a class="card-cover" href="./WILLOW-POND/" target="_blank" rel="noopener" aria-label="试玩 WILLOW POND">
+      <article class="card" data-cat="sim" data-href="./WILLOW-POND/" data-search="willow pond 柳塘垂钓 a cozy pixel fishing pond 像素风悠闲垂钓：在柳塘码头上抛竿接鱼、攒金币，升级鱼竿与鱼饵，划船到湖心钓更大的鱼。图鉴（journal）里收录了 88 种鱼，傍晚的湖面会慢慢变色；页面失去焦点时自动暂停，随时可以回来继续。 像素 钓鱼 休闲 图鉴 模拟经营 simulation willow-pond">
+        <a class="cover" href="./WILLOW-POND/" target="_blank" rel="noopener" aria-label="开始游戏 WILLOW POND">
           <img src="./WILLOW-POND/cover.jpg" alt="WILLOW POND 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">模拟经营 · SIMULATION</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 26</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>WILLOW POND</h3><span class="cn">柳塘垂钓</span></div>
+        <div class="body">
+          <p class="meta">模拟经营 <em>SIMULATION</em></p>
+          <h3 class="title"><a href="./WILLOW-POND/" target="_blank" rel="noopener">WILLOW POND</a><span>柳塘垂钓</span></h3>
           <p class="tagline">a cozy pixel fishing pond</p>
           <p class="desc">像素风悠闲垂钓：在柳塘码头上抛竿接鱼、攒金币，升级鱼竿与鱼饵，划船到湖心钓更大的鱼。图鉴（Journal）里收录了 88 种鱼，傍晚的湖面会慢慢变色；页面失去焦点时自动暂停，随时可以回来继续。</p>
-          <div class="tags"><span class="tag">像素</span><span class="tag">钓鱼</span><span class="tag">休闲</span><span class="tag">图鉴</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./WILLOW-POND/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/WILLOW-POND" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>像素</span><span>钓鱼</span><span>休闲</span><span>图鉴</span></div>
+          <div class="links">
+            <a class="play" href="./WILLOW-POND/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/WILLOW-POND" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="puzzle" data-href="./CREASE/" data-search="crease 折纸之城 a paper city folded by rain 一款安静的「折叠与引导」解谜小品：一座被雨折叠的纸城，纸页、折痕、轨道与电车在阴晴之间缓缓展开。跟着画面上的折线提示折叠、引导，让城市在折痕里重新舒展——画面本身就是一本会呼吸的立体纸艺书。 解谜 折纸 纸艺 安静 解谜 puzzle crease" style="--accent:#9ad0ff">
-        <a class="card-cover" href="./CREASE/" target="_blank" rel="noopener" aria-label="试玩 CREASE">
+      <article class="card" data-cat="puzzle" data-href="./CREASE/" data-search="crease 折纸之城 a paper city folded by rain 一款安静的「折叠与引导」解谜小品：一座被雨折叠的纸城，纸页、折痕、轨道与电车在阴晴之间缓缓展开。跟着画面上的折线提示折叠、引导，让城市在折痕里重新舒展——画面本身就是一本会呼吸的立体纸艺书。 解谜 折纸 纸艺 安静 解谜 puzzle crease">
+        <a class="cover" href="./CREASE/" target="_blank" rel="noopener" aria-label="开始游戏 CREASE">
           <img src="./CREASE/cover.jpg" alt="CREASE 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">解谜 · PUZZLE</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 27</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>CREASE</h3><span class="cn">折纸之城</span></div>
+        <div class="body">
+          <p class="meta">解谜 <em>PUZZLE</em></p>
+          <h3 class="title"><a href="./CREASE/" target="_blank" rel="noopener">CREASE</a><span>折纸之城</span></h3>
           <p class="tagline">a paper city folded by rain</p>
           <p class="desc">一款安静的「折叠与引导」解谜小品：一座被雨折叠的纸城，纸页、折痕、轨道与电车在阴晴之间缓缓展开。跟着画面上的折线提示折叠、引导，让城市在折痕里重新舒展——画面本身就是一本会呼吸的立体纸艺书。</p>
-          <div class="tags"><span class="tag">解谜</span><span class="tag">折纸</span><span class="tag">纸艺</span><span class="tag">安静</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./CREASE/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/CREASE" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>解谜</span><span>折纸</span><span>纸艺</span><span>安静</span></div>
+          <div class="links">
+            <a class="play" href="./CREASE/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/CREASE" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="strategy" data-href="./MIRAGE-CRYSTAL-WAR/" data-search="mirage 水晶战争 crystal war · pick. march. shatter. 像素风横版拉锯自动战斗：选择你的领主与战术，用金币征召长枪兵、弓箭手、骑士与法师——你的水晶会在付得起钱时自动出兵，每一次招募都会提高收入；轻甲与重甲单位互相克制，攒下的「精华」可以释放陨星、战歌与冰霜三种法术。五场战役，先击碎对方蓝水晶者获胜。 像素 策略 自动战斗 水晶 策略 strategy mirage-crystal-war" style="--accent:#66d9c8">
-        <a class="card-cover" href="./MIRAGE-CRYSTAL-WAR/" target="_blank" rel="noopener" aria-label="试玩 MIRAGE">
+      <article class="card" data-cat="strategy" data-href="./MIRAGE-CRYSTAL-WAR/" data-search="mirage 水晶战争 crystal war · pick. march. shatter. 像素风横版拉锯自动战斗：选择你的领主与战术，用金币征召长枪兵、弓箭手、骑士与法师——你的水晶会在付得起钱时自动出兵，每一次招募都会提高收入；轻甲与重甲单位互相克制，攒下的「精华」可以释放陨星、战歌与冰霜三种法术。五场战役，先击碎对方蓝水晶者获胜。 像素 策略 自动战斗 水晶 策略 strategy mirage-crystal-war">
+        <a class="cover" href="./MIRAGE-CRYSTAL-WAR/" target="_blank" rel="noopener" aria-label="开始游戏 MIRAGE">
           <img src="./MIRAGE-CRYSTAL-WAR/cover.jpg" alt="MIRAGE 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">策略 · STRATEGY</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 28</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>MIRAGE</h3><span class="cn">水晶战争</span></div>
+        <div class="body">
+          <p class="meta">策略 <em>STRATEGY</em></p>
+          <h3 class="title"><a href="./MIRAGE-CRYSTAL-WAR/" target="_blank" rel="noopener">MIRAGE</a><span>水晶战争</span></h3>
           <p class="tagline">Crystal War · Pick. March. Shatter.</p>
           <p class="desc">像素风横版拉锯自动战斗：选择你的领主与战术，用金币征召长枪兵、弓箭手、骑士与法师——你的水晶会在付得起钱时自动出兵，每一次招募都会提高收入；轻甲与重甲单位互相克制，攒下的「精华」可以释放陨星、战歌与冰霜三种法术。五场战役，先击碎对方蓝水晶者获胜。</p>
-          <div class="tags"><span class="tag">像素</span><span class="tag">策略</span><span class="tag">自动战斗</span><span class="tag">水晶</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./MIRAGE-CRYSTAL-WAR/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/MIRAGE-CRYSTAL-WAR" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>像素</span><span>策略</span><span>自动战斗</span><span>水晶</span></div>
+          <div class="links">
+            <a class="play" href="./MIRAGE-CRYSTAL-WAR/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/MIRAGE-CRYSTAL-WAR" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="arcade" data-href="./TOP-HAT/" data-search="the top hat 高帽戏法 a backstage sleight of hand 后台魔术师的 60 秒手忙脚乱：丝绒舞台上摆着一顶高帽、两只袖口、一张桌布和一只礼盒，各种不该被观众看见的破绽轮番冒出来——按下去把它们收拾好，三幕演出越演越快、连击倍率节节攀升。三命、60 秒、一场干净的演出，但千万别碰那只鸽子。 街机 反应 魔术 连击 街机 arcade top-hat" style="--accent:#e8c07a">
-        <a class="card-cover" href="./TOP-HAT/" target="_blank" rel="noopener" aria-label="试玩 THE TOP HAT">
+      <article class="card" data-cat="arcade" data-href="./TOP-HAT/" data-search="the top hat 高帽戏法 a backstage sleight of hand 后台魔术师的 60 秒手忙脚乱：丝绒舞台上摆着一顶高帽、两只袖口、一张桌布和一只礼盒，各种不该被观众看见的破绽轮番冒出来——按下去把它们收拾好，三幕演出越演越快、连击倍率节节攀升。三命、60 秒、一场干净的演出，但千万别碰那只鸽子。 街机 反应 魔术 连击 街机 arcade top-hat">
+        <a class="cover" href="./TOP-HAT/" target="_blank" rel="noopener" aria-label="开始游戏 THE TOP HAT">
           <img src="./TOP-HAT/cover.jpg" alt="THE TOP HAT 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">街机 · ARCADE</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 29</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>THE TOP HAT</h3><span class="cn">高帽戏法</span></div>
+        <div class="body">
+          <p class="meta">街机 <em>ARCADE</em></p>
+          <h3 class="title"><a href="./TOP-HAT/" target="_blank" rel="noopener">THE TOP HAT</a><span>高帽戏法</span></h3>
           <p class="tagline">A Backstage Sleight of Hand</p>
           <p class="desc">后台魔术师的 60 秒手忙脚乱：丝绒舞台上摆着一顶高帽、两只袖口、一张桌布和一只礼盒，各种不该被观众看见的破绽轮番冒出来——按下去把它们收拾好，三幕演出越演越快、连击倍率节节攀升。三命、60 秒、一场干净的演出，但千万别碰那只鸽子。</p>
-          <div class="tags"><span class="tag">街机</span><span class="tag">反应</span><span class="tag">魔术</span><span class="tag">连击</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./TOP-HAT/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/TOP-HAT" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>街机</span><span>反应</span><span>魔术</span><span>连击</span></div>
+          <div class="links">
+            <a class="play" href="./TOP-HAT/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/TOP-HAT" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="cozy" data-href="./ASHES-OF-THE-CROWN/" data-search="ashes of the crown 末世旅行 a fallen princess&#x27;s travel journal 西幻亡国公主的流亡日志，类《旅行青蛙》的单文件放置叙事游戏：首都陷落的那一夜，她带着一盒「别人的期待」离开；准备干粮与护符，让渡鸦带她前往废墟与荒野，归来时阅读遭遇、收取照片与遗物。6 个区域、8 章编年史、30 张照片、36 件遗物、18 个随机事件与 4 个结局。 放置 旅行 像素 多结局 治愈 cozy ashes-of-the-crown" style="--accent:#b39ddb">
-        <a class="card-cover" href="./ASHES-OF-THE-CROWN/" target="_blank" rel="noopener" aria-label="试玩 ASHES OF THE CROWN">
+      <article class="card" data-cat="cozy" data-href="./ASHES-OF-THE-CROWN/" data-search="ashes of the crown 末世旅行 a fallen princess&#x27;s travel journal 西幻亡国公主的流亡日志，类《旅行青蛙》的单文件放置叙事游戏：首都陷落的那一夜，她带着一盒「别人的期待」离开；准备干粮与护符，让渡鸦带她前往废墟与荒野，归来时阅读遭遇、收取照片与遗物。6 个区域、8 章编年史、30 张照片、36 件遗物、18 个随机事件与 4 个结局。 放置 旅行 像素 多结局 治愈 cozy ashes-of-the-crown">
+        <a class="cover" href="./ASHES-OF-THE-CROWN/" target="_blank" rel="noopener" aria-label="开始游戏 ASHES OF THE CROWN">
           <img src="./ASHES-OF-THE-CROWN/cover.jpg" alt="ASHES OF THE CROWN 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">治愈 · COZY</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 30</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>ASHES OF THE CROWN</h3><span class="cn">末世旅行</span></div>
+        <div class="body">
+          <p class="meta">治愈 <em>COZY</em></p>
+          <h3 class="title"><a href="./ASHES-OF-THE-CROWN/" target="_blank" rel="noopener">ASHES OF THE CROWN</a><span>末世旅行</span></h3>
           <p class="tagline">A Fallen Princess&#x27;s Travel Journal</p>
           <p class="desc">西幻亡国公主的流亡日志，类《旅行青蛙》的单文件放置叙事游戏：首都陷落的那一夜，她带着一盒「别人的期待」离开；准备干粮与护符，让渡鸦带她前往废墟与荒野，归来时阅读遭遇、收取照片与遗物。6 个区域、8 章编年史、30 张照片、36 件遗物、18 个随机事件与 4 个结局。</p>
-          <div class="tags"><span class="tag">放置</span><span class="tag">旅行</span><span class="tag">像素</span><span class="tag">多结局</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./ASHES-OF-THE-CROWN/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/ASHES-OF-THE-CROWN" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>放置</span><span>旅行</span><span>像素</span><span>多结局</span></div>
+          <div class="links">
+            <a class="play" href="./ASHES-OF-THE-CROWN/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/ASHES-OF-THE-CROWN" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="lab" data-href="./MISTVALE/" data-search="mistvale 雾溪镇 hd-2d 暮色小镇 一个用 three.js 实时渲染的 hd-2d 暮色小镇：倾斜的屋顶、钟楼、红白条纹集市、石径与薄雾，通过时间、移轴、辉光、雾等参数实时调整「黄昏感」，可拖拽旋转、滚轮缩放，像在把玩一个会发光的八音盒。 hd-2d three.js 场景 移轴 实验 lab mistvale" style="--accent:#ff9e7a">
-        <a class="card-cover" href="./MISTVALE/" target="_blank" rel="noopener" aria-label="试玩 MISTVALE">
+      <article class="card" data-cat="lab" data-href="./MISTVALE/" data-search="mistvale 雾溪镇 hd-2d 暮色小镇 一个用 three.js 实时渲染的 hd-2d 暮色小镇：倾斜的屋顶、钟楼、红白条纹集市、石径与薄雾，通过时间、移轴、辉光、雾等参数实时调整「黄昏感」，可拖拽旋转、滚轮缩放，像在把玩一个会发光的八音盒。 hd-2d three.js 场景 移轴 实验 lab mistvale">
+        <a class="cover" href="./MISTVALE/" target="_blank" rel="noopener" aria-label="开始游戏 MISTVALE">
           <img src="./MISTVALE/cover.jpg" alt="MISTVALE 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">实验 · LAB</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 31</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>MISTVALE</h3><span class="cn">雾溪镇</span></div>
+        <div class="body">
+          <p class="meta">实验 <em>LAB</em></p>
+          <h3 class="title"><a href="./MISTVALE/" target="_blank" rel="noopener">MISTVALE</a><span>雾溪镇</span></h3>
           <p class="tagline">HD-2D 暮色小镇</p>
           <p class="desc">一个用 Three.js 实时渲染的 HD-2D 暮色小镇：倾斜的屋顶、钟楼、红白条纹集市、石径与薄雾，通过时间、移轴、辉光、雾等参数实时调整「黄昏感」，可拖拽旋转、滚轮缩放，像在把玩一个会发光的八音盒。</p>
-          <div class="tags"><span class="tag">HD-2D</span><span class="tag">Three.js</span><span class="tag">场景</span><span class="tag">移轴</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./MISTVALE/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/MISTVALE" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>HD-2D</span><span>Three.js</span><span>场景</span><span>移轴</span></div>
+          <div class="links">
+            <a class="play" href="./MISTVALE/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/MISTVALE" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="arcade" data-href="./CAROUSEL/" data-search="carousel 夜班行李 night baggage 机场行李转盘夜班打包！限时 60 秒、3 条命，把传送带上的行李拖进同色货车（红、蓝、黄），其他颜色丢进右侧的 misc 箱；越靠近中心落点分数越高，连击倍率越叠越猛——别让行李把你淹没。 街机 分类 限时 反应 街机 arcade carousel" style="--accent:#ffd166">
-        <a class="card-cover" href="./CAROUSEL/" target="_blank" rel="noopener" aria-label="试玩 CAROUSEL">
+      <article class="card" data-cat="arcade" data-href="./CAROUSEL/" data-search="carousel 夜班行李 night baggage 机场行李转盘夜班打包！限时 60 秒、3 条命，把传送带上的行李拖进同色货车（红、蓝、黄），其他颜色丢进右侧的 misc 箱；越靠近中心落点分数越高，连击倍率越叠越猛——别让行李把你淹没。 街机 分类 限时 反应 街机 arcade carousel">
+        <a class="cover" href="./CAROUSEL/" target="_blank" rel="noopener" aria-label="开始游戏 CAROUSEL">
           <img src="./CAROUSEL/cover.jpg" alt="CAROUSEL 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">街机 · ARCADE</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 32</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>CAROUSEL</h3><span class="cn">夜班行李</span></div>
+        <div class="body">
+          <p class="meta">街机 <em>ARCADE</em></p>
+          <h3 class="title"><a href="./CAROUSEL/" target="_blank" rel="noopener">CAROUSEL</a><span>夜班行李</span></h3>
           <p class="tagline">Night Baggage</p>
           <p class="desc">机场行李转盘夜班打包！限时 60 秒、3 条命，把传送带上的行李拖进同色货车（红、蓝、黄），其他颜色丢进右侧的 MISC 箱；越靠近中心落点分数越高，连击倍率越叠越猛——别让行李把你淹没。</p>
-          <div class="tags"><span class="tag">街机</span><span class="tag">分类</span><span class="tag">限时</span><span class="tag">反应</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./CAROUSEL/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/CAROUSEL" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>街机</span><span>分类</span><span>限时</span><span>反应</span></div>
+          <div class="links">
+            <a class="play" href="./CAROUSEL/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/CAROUSEL" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="arcade" data-href="./CUT-BENCH/" data-search="cut bench 切菜台 one-finger slicing 只有一个案板、一把刀和一颗柠檬——cut bench 是「一指切」的街机小品：看准角度与时机下刀，每一刀都干净利落，分数与连击不断累积，越切越上头。 街机 切菜 解压 单指 街机 arcade cut-bench" style="--accent:#ffe15c">
-        <a class="card-cover" href="./CUT-BENCH/" target="_blank" rel="noopener" aria-label="试玩 CUT BENCH">
+      <article class="card" data-cat="arcade" data-href="./CUT-BENCH/" data-search="cut bench 切菜台 one-finger slicing 只有一个案板、一把刀和一颗柠檬——cut bench 是「一指切」的街机小品：看准角度与时机下刀，每一刀都干净利落，分数与连击不断累积，越切越上头。 街机 切菜 解压 单指 街机 arcade cut-bench">
+        <a class="cover" href="./CUT-BENCH/" target="_blank" rel="noopener" aria-label="开始游戏 CUT BENCH">
           <img src="./CUT-BENCH/cover.jpg" alt="CUT BENCH 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">街机 · ARCADE</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 33</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>CUT BENCH</h3><span class="cn">切菜台</span></div>
+        <div class="body">
+          <p class="meta">街机 <em>ARCADE</em></p>
+          <h3 class="title"><a href="./CUT-BENCH/" target="_blank" rel="noopener">CUT BENCH</a><span>切菜台</span></h3>
           <p class="tagline">One-Finger Slicing</p>
           <p class="desc">只有一个案板、一把刀和一颗柠檬——Cut Bench 是「一指切」的街机小品：看准角度与时机下刀，每一刀都干净利落，分数与连击不断累积，越切越上头。</p>
-          <div class="tags"><span class="tag">街机</span><span class="tag">切菜</span><span class="tag">解压</span><span class="tag">单指</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./CUT-BENCH/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/CUT-BENCH" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>街机</span><span>切菜</span><span>解压</span><span>单指</span></div>
+          <div class="links">
+            <a class="play" href="./CUT-BENCH/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/CUT-BENCH" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
-      <article class="card" data-cat="lab" data-href="./MOSS-ISLE/" data-search="moss isle 苔藓浮岛 floating diorama · 0 assets · three.js 一块零外部素材的微缩浮岛样片：程序化生成地形、树、房子、水面与粒子，正交相机 + 45° 俯视的微缩模型视角，浮岛呼吸、树木摇摆、水面涟漪、炊烟、萤火虫与日夜过渡，全套后期（bloom、移轴、调色、暗角、颗粒）都被控制在 2 mb 预算内。 three.js 程序化 微缩场景 风格样片 实验 lab moss-isle" style="--accent:#8fd3ff">
-        <a class="card-cover" href="./MOSS-ISLE/" target="_blank" rel="noopener" aria-label="试玩 MOSS ISLE">
+      <article class="card" data-cat="lab" data-href="./MOSS-ISLE/" data-search="moss isle 苔藓浮岛 floating diorama · 0 assets · three.js 一块零外部素材的微缩浮岛样片：程序化生成地形、树、房子、水面与粒子，正交相机 + 45° 俯视的微缩模型视角，浮岛呼吸、树木摇摆、水面涟漪、炊烟、萤火虫与日夜过渡，全套后期（bloom、移轴、调色、暗角、颗粒）都被控制在 2 mb 预算内。 three.js 程序化 微缩场景 风格样片 实验 lab moss-isle">
+        <a class="cover" href="./MOSS-ISLE/" target="_blank" rel="noopener" aria-label="开始游戏 MOSS ISLE">
           <img src="./MOSS-ISLE/cover.jpg" alt="MOSS ISLE 封面" loading="lazy" width="800" height="500">
-          <span class="card-cat">实验 · LAB</span>
-          <span class="card-play">▶ 开始游戏</span>
+          <span class="no">TRACK 34</span>
+          <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始</span>
         </a>
-        <div class="card-body">
-          <div class="card-title"><h3>MOSS ISLE</h3><span class="cn">苔藓浮岛</span></div>
+        <div class="body">
+          <p class="meta">实验 <em>LAB</em></p>
+          <h3 class="title"><a href="./MOSS-ISLE/" target="_blank" rel="noopener">MOSS ISLE</a><span>苔藓浮岛</span></h3>
           <p class="tagline">Floating Diorama · 0 Assets · Three.js</p>
           <p class="desc">一块零外部素材的微缩浮岛样片：程序化生成地形、树、房子、水面与粒子，正交相机 + 45° 俯视的微缩模型视角，浮岛呼吸、树木摇摆、水面涟漪、炊烟、萤火虫与日夜过渡，全套后期（Bloom、移轴、调色、暗角、颗粒）都被控制在 2 MB 预算内。</p>
-          <div class="tags"><span class="tag">Three.js</span><span class="tag">程序化</span><span class="tag">微缩场景</span><span class="tag">风格样片</span></div>
-          <div class="card-links">
-            <a class="btn btn-play" href="./MOSS-ISLE/" target="_blank" rel="noopener">▶ 在线试玩</a>
-            <a class="btn btn-ghost" href="https://github.com/xujiaderider/mini-games/tree/main/MOSS-ISLE" target="_blank" rel="noopener" title="查看简介与源码">📄 简介</a>
+          <div class="tags"><span>Three.js</span><span>程序化</span><span>微缩场景</span><span>风格样片</span></div>
+          <div class="links">
+            <a class="play" href="./MOSS-ISLE/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>开始游戏</a>
+            <a class="more" href="https://github.com/xujiaderider/mini-games/tree/main/MOSS-ISLE" target="_blank" rel="noopener">简介</a>
           </div>
         </div>
       </article>
     </div>
-    <div class="empty" id="emptyState"><div class="big">🌙</div><p>没有找到匹配的游戏，换个关键词试试吧～</p></div>
+    <div class="empty" id="emptyState"><div class="big">♪</div><p>没有找到这首曲目，换个关键词试试吧。</p></div>
   </section>
 
   <section class="section" id="howto">
-    <div class="sec-head">
-      <div>
-        <h2>🧭 <em>怎么玩</em></h2>
-        <p>三种打开方式，总有一种适合你。</p>
+    <header class="sec-head">
+      <p class="sec-kicker">02 / HOW TO PLAY</p>
+      <h2>使用说明 <small>HOW TO PLAY</small></h2>
+      <p class="lead">三种打开方式，挑一种顺手的就好。</p>
+      <div class="sec-rule"></div>
+    </header>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>在线试玩</h3>
+        <p>点击任意卡片的封面或「开始游戏」，游戏会在新标签页直接运行。无需下载、无需安装，手机和电脑都可以。</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>离线游玩</h3>
+        <p>进入仓库里对应游戏的文件夹，把 <code>index.html</code> 下载到本地，双击用浏览器打开就能玩——不联网也可以。</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>收藏与二创</h3>
+        <p>全部源码都在 <a href="https://github.com/xujiaderider/mini-games" target="_blank" rel="noopener">@xujiaderider/mini-games</a>。欢迎 Star、提 Issue，或者 Fork 下来改成你自己的版本。</p>
       </div>
     </div>
-    <div class="steps">
-      <div class="step"><span class="num">01</span><div class="ico">🖱️</div><h3>在线即点即玩</h3><p>点击卡片上的「在线试玩」，游戏会在新标签页打开。每个游戏都是独立的文件夹，地址清爽，分享给朋友也只需一个链接。</p></div>
-      <div class="step"><span class="num">02</span><div class="ico">📥</div><h3>下载离线玩</h3><p>进入对应的游戏文件夹，把 <code>index.html</code> 下载到本地，双击用浏览器打开就能离线游玩——不联网、不安装、没有广告。</p></div>
-      <div class="step"><span class="num">03</span><div class="ico">🌱</div><h3>收藏 &amp; 二创</h3><p>整个合集托管在 GitHub 上：<a href="https://github.com/xujiaderider/mini-games" target="_blank" rel="noopener" style="color:var(--pink)">@xujiaderider/mini-games</a>。欢迎 Star、提 Issue，或者 Fork 下来改成你自己的版本。</p></div>
+    <div class="note-box">
+      <b>关于这个匣子</b>　34 款游戏全部是可直接运行的 HTML：除了 MISTVALE 附带 Three.js 运行库、MOSS-ISLE 附带构建产物外，其余都是单一文件，美术、音乐与音效内嵌或在运行时程序化生成。视觉主题取自洛天依应援色 <b>66CCFF</b> 的同人应援风格，与官方无关。
     </div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="footer-inner">
-    <p>✦ <b>星屑游戏收藏馆</b> — 用 <span style="color:#ff6ec7">♥</span> 与代码做的小游戏合集 · © xujiaderider</p>
+    <p>♪ <b>天依的游戏匣</b> · 66CCFF · © xujiaderider</p>
     <div class="footer-links">
-      <a href="https://xujiaderider.github.io/mini-games" target="_blank" rel="noopener">🏠 在线合集</a>
-      <a href="https://github.com/xujiaderider/mini-games" target="_blank" rel="noopener">📂 源码仓库</a>
-      <a href="https://github.com/xujiaderider" target="_blank" rel="noopener">⭐ GitHub 主页</a>
+      <a href="https://xujiaderider.github.io/mini-games" target="_blank" rel="noopener">在线合集</a>
+      <a href="https://github.com/xujiaderider/mini-games" target="_blank" rel="noopener">源码仓库</a>
+      <a href="https://github.com/xujiaderider" target="_blank" rel="noopener">GitHub 主页</a>
     </div>
   </div>
 </footer>
 
-<button class="fab" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<button class="fab" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
 <script src="./assets/app.js"></script>
 </body>
 </html>

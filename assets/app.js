@@ -1,9 +1,9 @@
-/* 星屑游戏收藏馆 — gallery interactions */
+/* 天依的游戏匣 — gallery interactions */
 (function () {
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- twinkling stars + shooting stars ---------- */
+  /* ---------- twinkling stars + rare shooting stars ---------- */
   var canvas = document.getElementById("stars");
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext("2d");
@@ -11,53 +11,43 @@
     function resize() {
       W = window.innerWidth; H = window.innerHeight;
       canvas.width = W * DPR; canvas.height = H * DPR;
-      canvas.style.width = W + "px"; canvas.style.height = H + "px";
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       stars = [];
-      var n = Math.min(190, Math.round(W * H / 9000));
+      var n = Math.min(150, Math.round(W * H / 12000));
       for (var i = 0; i < n; i++) {
         stars.push({
           x: Math.random() * W, y: Math.random() * H,
-          r: Math.random() * 1.5 + 0.4, p: Math.random() * Math.PI * 2,
-          s: 0.012 + Math.random() * 0.03,
-          c: Math.random() < 0.22 ? "255,214,240" : (Math.random() < 0.3 ? "160,225,255" : "255,255,255")
+          r: Math.random() * 1.2 + 0.35, p: Math.random() * Math.PI * 2,
+          s: 0.008 + Math.random() * 0.02,
+          c: Math.random() < 0.35 ? "168,228,255" : "235,246,255"
         });
       }
     }
     function spawnShooting() {
-      var sx = Math.random() * W * 0.7 + W * 0.15, sy = Math.random() * H * 0.35;
-      shooting.push({ x: sx, y: sy, vx: 7 + Math.random() * 4, vy: 3 + Math.random() * 2.4, life: 1 });
+      shooting.push({ x: W * (0.25 + Math.random() * 0.6), y: Math.random() * H * 0.3, vx: 6.5 + Math.random() * 3, vy: 2.6 + Math.random() * 1.8, life: 1 });
     }
     var lastShot = 0;
     function draw(t) {
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
-        var a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(s.p + t * s.s));
+        var a = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(s.p + t * s.s));
         ctx.beginPath();
         ctx.fillStyle = "rgba(" + s.c + "," + a.toFixed(3) + ")";
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
-        if (s.r > 1.25 && a > 0.8) {
-          ctx.strokeStyle = "rgba(" + s.c + ",0.35)";
-          ctx.lineWidth = 0.7;
-          ctx.beginPath();
-          ctx.moveTo(s.x - s.r * 3.4, s.y); ctx.lineTo(s.x + s.r * 3.4, s.y);
-          ctx.moveTo(s.x, s.y - s.r * 3.4); ctx.lineTo(s.x, s.y + s.r * 3.4);
-          ctx.stroke();
-        }
       }
       if (!reduce) {
-        if (t - lastShot > 3200 && Math.random() < 0.02) { spawnShooting(); lastShot = t; }
+        if (t - lastShot > 5200 && Math.random() < 0.016) { spawnShooting(); lastShot = t; }
         for (var j = shooting.length - 1; j >= 0; j--) {
           var m = shooting[j];
-          m.x += m.vx; m.y += m.vy; m.life -= 0.018;
+          m.x += m.vx; m.y += m.vy; m.life -= 0.016;
           if (m.life <= 0) { shooting.splice(j, 1); continue; }
-          var g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 14, m.y - m.vy * 14);
-          g.addColorStop(0, "rgba(255,255,255," + m.life.toFixed(2) + ")");
-          g.addColorStop(1, "rgba(255,150,220,0)");
-          ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 14, m.y - m.vy * 14); ctx.stroke();
+          var g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 16, m.y - m.vy * 16);
+          g.addColorStop(0, "rgba(220,242,255," + m.life.toFixed(2) + ")");
+          g.addColorStop(1, "rgba(102,204,255,0)");
+          ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 16, m.y - m.vy * 16); ctx.stroke();
         }
       }
       requestAnimationFrame(draw);
@@ -67,48 +57,12 @@
     requestAnimationFrame(draw);
   }
 
-  /* ---------- sakura petals ---------- */
-  var petals = document.getElementById("petals");
-  if (petals && !reduce) {
-    var count = window.innerWidth < 700 ? 12 : 22;
-    for (var i = 0; i < count; i++) {
-      var p = document.createElement("span");
-      p.className = "petal";
-      var size = 0.55 + Math.random() * 0.9;
-      p.style.left = (Math.random() * 100) + "vw";
-      p.style.animationDuration = (11 + Math.random() * 14) + "s";
-      p.style.animationDelay = (-Math.random() * 22) + "s";
-      p.style.setProperty("--dx", (Math.random() * 220 - 110) + "px");
-      p.style.transform = "scale(" + size.toFixed(2) + ")";
-      p.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
-      var inner = document.createElement("i");
-      inner.style.animationDuration = (1.6 + Math.random() * 1.8) + "s";
-      p.appendChild(inner);
-      petals.appendChild(p);
-    }
-  }
-
-  /* ---------- typewriter ---------- */
-  var typeEl = document.getElementById("typeLine");
-  if (typeEl) {
-    var lines = (typeEl.getAttribute("data-lines") || "").split("|").filter(Boolean);
-    var li = 0, ci = 0, del = false;
-    if (reduce) { typeEl.textContent = lines[0] || ""; }
-    else {
-      (function tick() {
-        var cur = lines[li] || "";
-        if (!del) {
-          ci++; typeEl.textContent = cur.slice(0, ci);
-          if (ci >= cur.length) { del = true; return setTimeout(tick, 1900); }
-          setTimeout(tick, 58 + Math.random() * 40);
-        } else {
-          ci -= 2; if (ci < 0) ci = 0;
-          typeEl.textContent = cur.slice(0, ci);
-          if (ci <= 0) { del = false; li = (li + 1) % lines.length; return setTimeout(tick, 320); }
-          setTimeout(tick, 26);
-        }
-      })();
-    }
+  /* ---------- nav state ---------- */
+  var nav = document.getElementById("nav");
+  if (nav) {
+    var onScroll = function () { nav.classList.toggle("solid", window.scrollY > 40); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
   /* ---------- cards: filter + search ---------- */
@@ -132,7 +86,7 @@
       c.classList.toggle("hide", !ok);
       if (ok) { shown++; c.classList.add("in"); }
     }
-    if (note) note.textContent = "SHOWING " + shown + " / " + cards.length + " GAMES";
+    if (note) note.textContent = "TRACK " + (shown < 10 ? "0" : "") + shown + " / " + cards.length;
     if (empty) empty.classList.toggle("show", shown === 0);
   }
   chips.forEach(function (chip) {
@@ -143,9 +97,14 @@
       apply();
     });
   });
-  if (search) search.addEventListener("input", apply);
+  if (search) {
+    search.addEventListener("input", apply);
+    search.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { search.value = ""; apply(); search.blur(); }
+    });
+  }
 
-  /* ---------- hash deep link: #cat=act / #g=INKFALL ---------- */
+  /* ---------- hash deep link ( #cat=act ) ---------- */
   function fromHash() {
     var h = location.hash.replace(/^#/, "");
     if (h.indexOf("cat=") === 0) {
@@ -164,30 +123,28 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       });
-    }, { rootMargin: "0px 0px -40px 0px", threshold: 0.06 });
-    cards.forEach(function (c, i) { c.style.transitionDelay = ((i % 4) * 55) + "ms"; io.observe(c); });
+    }, { rootMargin: "0px 0px -36px 0px", threshold: 0.05 });
+    cards.forEach(function (c, i) { c.style.transitionDelay = ((i % 3) * 60) + "ms"; io.observe(c); });
   } else {
     cards.forEach(function (c) { c.classList.add("in"); });
   }
 
-  /* ---------- random game ---------- */
-  var randomBtn = document.getElementById("randomBtn");
-  if (randomBtn) {
-    randomBtn.addEventListener("click", function () {
+  /* ---------- random track ---------- */
+  var randomBtns = Array.prototype.slice.call(document.querySelectorAll("#randomBtn, #randomBtn2, .btn-random"));
+  randomBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
       var pool = cards.filter(function (c) { return !c.classList.contains("hide"); });
       if (!pool.length) pool = cards;
       var pick = pool[Math.floor(Math.random() * pool.length)];
       var href = pick.getAttribute("data-href");
       if (href) window.open(href, "_blank", "noopener");
     });
-  }
+  });
 
   /* ---------- back to top ---------- */
   var fab = document.getElementById("toTop");
   if (fab) {
-    window.addEventListener("scroll", function () {
-      fab.classList.toggle("show", window.scrollY > 600);
-    }, { passive: true });
+    window.addEventListener("scroll", function () { fab.classList.toggle("show", window.scrollY > 700); }, { passive: true });
     fab.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   }
 })();
