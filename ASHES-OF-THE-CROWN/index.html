@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#12101c">
+<title>Ashes of the Crown · A Fallen Princess's Travel Journal</title>
+<style>
+:root{
+  --ink:#0e0c16;--night:#171226;--panel:#241d33;--panel-2:#2e2540;--panel-3:#1a1528;
+  --gold:#e8c86a;--gold-dim:#9a834a;--gold-bright:#f7e6a8;
+  --paper:#e8dcc0;--paper-dim:rgba(232,220,192,.56);--line:rgba(232,200,106,.22);
+  --accent:#a33b4a;--accent-2:#7bbf9a;--frost:#9fc5d6;--ember:#d97b3f;
+  --display:"Songti SC","STSong","Georgia","Times New Roman",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  --mono:"Cascadia Mono","SFMono-Regular","Consolas",monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.hidden{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+canvas{display:block}
+#app{position:fixed;inset:0;overflow:hidden;isolation:isolate}
+#world{position:absolute;inset:0;width:100%;height:100%;z-index:0;image-rendering:pixelated}
+.tint{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,6,14,.06),rgba(8,6,14,.18) 55%,rgba(8,6,14,.62));transition:background .8s ease}
+.vignette{position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 180px 40px rgba(5,4,10,.72)}
+.grain{position:absolute;inset:-50%;z-index:3;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:150px 150px;mix-blend-mode:soft-light;animation:grain 1.1s steps(3) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-2%,1%)}66%{transform:translate(1%,-2%)}100%{transform:translate(2%,2%)}}
+.screen{position:absolute;inset:0;z-index:10;display:none;opacity:0;pointer-events:none}
+.screen.on{display:block;opacity:1;pointer-events:auto;animation:screenIn .45s cubic-bezier(.22,.8,.2,1) both}
+@keyframes screenIn{from{opacity:0;transform:scale(.994)}to{opacity:1;transform:scale(1)}}
+.safe{position:absolute;inset:0;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));display:flex;flex-direction:column}
+.kicker{font-family:var(--mono);font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--paper-dim)}
+.hr{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:10px 0}
+
+/* ===== TITLE ===== */
+#screen-title .safe{align-items:center;justify-content:center;text-align:center;gap:0}
+.title-wrap{position:relative;z-index:2;max-width:780px;padding:18px}
+.crest{width:76px;height:76px;margin:0 auto 22px;position:relative;filter:drop-shadow(0 0 22px rgba(232,200,106,.28))}
+.crest:before,.crest:after{content:"";position:absolute;inset:0;border:1px solid var(--gold);transform:rotate(45deg);opacity:.8}
+.crest:after{inset:9px;border-color:var(--gold-dim);transform:rotate(45deg)}
+.crest span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:31px;color:var(--gold-bright)}
+.game-title{font-family:var(--display);font-size:clamp(34px,6.4vw,64px);letter-spacing:.12em;line-height:1.12;margin:0;color:var(--paper);text-shadow:0 3px 0 #2a2038,0 0 36px rgba(232,200,106,.2)}
+.game-sub{font-family:var(--display);font-size:clamp(13px,2vw,18px);letter-spacing:.32em;color:var(--gold);margin:16px 0 8px}
+.title-desc{max-width:540px;margin:14px auto 26px;font-size:12px;line-height:2;color:var(--paper-dim);letter-spacing:.05em}
+.btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{border:1px solid var(--gold-dim);background:linear-gradient(180deg,rgba(46,37,64,.9),rgba(26,21,40,.9));padding:13px 26px;font-family:var(--display);font-size:14px;letter-spacing:.18em;color:var(--paper);position:relative;overflow:hidden;transition:.2s;min-width:160px}
+.btn:hover{border-color:var(--gold);color:var(--gold-bright);box-shadow:0 0 22px rgba(232,200,106,.16);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(180deg,rgba(163,59,74,.92),rgba(96,32,44,.92));border-color:#c4636f;color:#fff2e6}
+.btn.primary:hover{box-shadow:0 0 26px rgba(200,80,90,.35)}
+.btn:disabled{opacity:.35;pointer-events:none}
+.title-foot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:rgba(232,220,192,.3)}
+
+/* ===== GAME HUD ===== */
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:6}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand .mini-crest{width:28px;height:28px;border:1px solid var(--gold);transform:rotate(45deg);display:grid;place-items:center;flex:none}
+.brand .mini-crest i{display:block;width:8px;height:8px;background:var(--gold);transform:rotate(-45deg)}
+.brand b{font-family:var(--display);font-size:14px;letter-spacing:.16em;display:block;line-height:1.2}
+.brand small{font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--paper-dim)}
+.stat{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(14,12,22,.55);backdrop-filter:blur(5px);padding:7px 10px;font-family:var(--mono);font-size:11px;letter-spacing:.04em}
+.stat .ic{color:var(--gold);font-size:13px}
+.stat b{color:var(--gold-bright);font-weight:600}
+.icon-btn{width:36px;height:36px;border:1px solid var(--line);background:rgba(14,12,22,.55);display:grid;place-items:center;transition:.18s;flex:none;font-size:15px}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+.game-body{flex:1;display:grid;grid-template-columns:306px 1fr;gap:12px;min-height:0;margin-top:12px}
+.panel{border:1px solid var(--line);background:linear-gradient(180deg,rgba(36,29,51,.94),rgba(20,16,32,.94));backdrop-filter:blur(8px);position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.panel:before{content:"";position:absolute;inset:5px;border:1px solid rgba(232,200,106,.08);pointer-events:none;z-index:1}
+.stage{position:relative;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(20,16,32,.05),rgba(20,16,32,.26))!important}
+.panel-head{padding:12px 14px 8px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;position:relative;z-index:2}
+.panel-head h3{font-family:var(--display);font-size:15px;letter-spacing:.18em;margin:0;color:var(--gold-bright);font-weight:400}
+.panel-head .tag{font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--paper-dim)}
+.panel-scroll{overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 16px;flex:1;scrollbar-width:thin;scrollbar-color:var(--gold-dim) transparent;position:relative;z-index:2}
+.panel-scroll::-webkit-scrollbar{width:5px}
+.panel-scroll::-webkit-scrollbar-thumb{background:var(--gold-dim)}
+.prep-foot{flex:none;padding:10px 14px 12px;border-top:1px solid var(--line);background:rgba(16,12,24,.82);position:relative;z-index:2}
+.section-label{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--gold-dim);margin:4px 0 8px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.section-label:after{content:"";flex:1;height:1px;background:var(--line)}
+
+.dest-list{display:flex;flex-direction:column;gap:6px}
+.dest{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:9px 10px;background:rgba(10,8,16,.4);cursor:pointer;transition:.16s;position:relative}
+.dest:hover{border-color:var(--gold-dim);background:rgba(232,200,106,.06)}
+.dest.sel{border-color:var(--gold);background:rgba(232,200,106,.12);box-shadow:inset 3px 0 0 var(--gold)}
+.dest.locked{opacity:.4;cursor:not-allowed}
+.dest .dot{width:9px;height:9px;border:1px solid var(--gold);transform:rotate(45deg);flex:none}
+.dest.sel .dot{background:var(--gold);box-shadow:0 0 9px var(--gold)}
+.dest .dest-copy{min-width:0;flex:1}
+.dest .dest-copy b{font-family:var(--display);font-size:13px;letter-spacing:.08em;font-weight:400;display:block}
+.dest .dest-copy small{font-size:9px;color:var(--paper-dim);display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dest .lock{font-size:10px;color:var(--paper-dim)}
+
+.food-list{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.food{border:1px solid var(--line);background:rgba(10,8,16,.4);padding:8px 5px;text-align:center;cursor:pointer;transition:.16s;position:relative;min-height:58px}
+.food:hover{border-color:var(--gold-dim)}
+.food:disabled{opacity:.32;cursor:not-allowed}
+.food .fico{font-size:18px;line-height:1;display:block;margin-bottom:5px}
+.food .fname{font-size:9.5px;letter-spacing:.02em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.food .fnum{position:absolute;top:3px;right:5px;font-family:var(--mono);font-size:9px;color:var(--gold)}
+.food.picked{border-color:var(--accent-2);box-shadow:inset 0 0 0 1px var(--accent-2)}
+.food.picked .fnum{color:var(--accent-2)}
+
+.relic-row{display:flex;gap:6px;flex-wrap:wrap}
+.relic{border:1px solid var(--line);background:rgba(10,8,16,.4);padding:7px 9px;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.16s}
+.relic:hover{border-color:var(--gold-dim)}
+.relic.sel{border-color:var(--gold);color:var(--gold-bright);background:rgba(232,200,106,.12)}
+.relic.none{border-style:dashed;color:var(--paper-dim)}
+
+.travel-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.ts{border:1px solid var(--line);padding:7px 9px;background:rgba(10,8,16,.35)}
+.ts small{display:block;font-size:9px;color:var(--paper-dim);margin-bottom:3px}
+.ts b{font-family:var(--mono);font-size:13px;color:var(--gold-bright);font-weight:500}
+.btn-go{width:100%;margin-top:4px;text-align:center;padding:13px;font-size:15px}
+.btn-go:disabled{opacity:.4;pointer-events:none}
+.throne-btn{width:100%;margin-top:8px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(80,60,36,.55),rgba(40,28,20,.6));color:var(--gold-bright);padding:11px;font-family:var(--display);font-size:13px;letter-spacing:.14em;transition:.18s}
+.throne-btn:hover{box-shadow:0 0 22px rgba(232,200,106,.25);background:rgba(232,200,106,.12)}
+
+.stage-info{position:absolute;top:12px;left:14px;z-index:4;pointer-events:none;max-width:60%}
+.stage-info .loc{font-family:var(--display);font-size:20px;letter-spacing:.14em;color:var(--paper);text-shadow:0 2px 12px #000}
+.stage-info .loc-sub{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--gold);margin-top:3px;text-shadow:0 1px 6px #000}
+.stage-quote{position:absolute;bottom:14px;left:14px;right:14px;z-index:4;pointer-events:none;font-family:var(--display);font-size:12px;letter-spacing:.06em;color:rgba(232,220,192,.72);text-shadow:0 2px 8px #000;line-height:1.7}
+.travel-hud{position:absolute;top:12px;right:14px;z-index:5;text-align:right;pointer-events:none}
+.travel-hud .th-t{font-family:var(--mono);font-size:11px;color:var(--gold-bright);letter-spacing:.08em}
+.bar{width:150px;height:4px;background:rgba(0,0,0,.5);border:1px solid var(--line);margin-top:6px;margin-left:auto}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .3s linear}
+.hurry{pointer-events:auto;margin-top:8px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;border:1px solid var(--line);padding:5px 9px;background:rgba(14,12,22,.7);color:var(--gold)}
+.hurry:hover{border-color:var(--gold)}
+
+.visitor{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:5;pointer-events:auto;text-align:center;animation:floatIn .5s both}
+@keyframes floatIn{from{opacity:0;transform:translate(-50%,-40%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.visitor .vname{display:inline-block;background:rgba(14,12,22,.86);border:1px solid var(--gold-dim);padding:6px 12px;font-family:var(--display);font-size:12px;letter-spacing:.08em;color:var(--gold-bright);cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.visitor .vname:hover{border-color:var(--gold);background:rgba(40,30,56,.95)}
+.visitor .vtag{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--accent-2);margin-top:5px}
+
+.bottom-nav{display:flex;gap:8px;margin-top:12px;position:relative;z-index:6;flex-wrap:wrap}
+.nav-btn{flex:1;min-width:78px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(36,29,51,.92),rgba(20,16,32,.92));padding:10px 6px;text-align:center;transition:.18s}
+.nav-btn:hover{border-color:var(--gold);color:var(--gold-bright);transform:translateY(-2px)}
+.nav-btn .ni{font-size:17px;display:block;line-height:1;margin-bottom:5px}
+.nav-btn .nl{font-family:var(--display);font-size:11px;letter-spacing:.1em;white-space:nowrap}
+.nav-btn .nb{display:inline-block;min-width:15px;font-family:var(--mono);font-size:8px;color:var(--ink);background:var(--gold);border-radius:8px;padding:0 4px;margin-left:3px;vertical-align:1px}
+
+/* ===== MODAL ===== */
+.modal{position:absolute;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,5,11,.76);backdrop-filter:blur(6px)}
+.modal.on{display:flex;animation:screenIn .3s both}
+.modal-box{width:min(920px,100%);max-height:min(88vh,820px);border:1px solid var(--gold-dim);background:linear-gradient(180deg,#262034,#171226);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.7)}
+.modal-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex:none;background:rgba(232,200,106,.04)}
+.modal-head h2{font-family:var(--display);font-size:19px;letter-spacing:.2em;font-weight:400;color:var(--gold-bright);margin:0}
+.modal-sub{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--paper-dim);margin-top:3px}
+.modal-close{width:32px;height:32px;border:1px solid var(--line);display:grid;place-items:center;font-size:16px;transition:.18s}
+.modal-close:hover{border-color:var(--accent);color:#ef9aa4}
+.modal-body{padding:16px 18px 20px;overflow-y:auto;overscroll-behavior:contain;flex:1;scrollbar-width:thin;scrollbar-color:var(--gold-dim) transparent}
+.modal-body::-webkit-scrollbar{width:5px}
+.modal-body::-webkit-scrollbar-thumb{background:var(--gold-dim)}
+.modal-foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;align-items:center;flex:none;flex-wrap:wrap}
+.modal-foot .btn{min-width:120px;padding:10px 18px;font-size:12px}
+
+.grid-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.photo-card{border:1px solid var(--line);background:#100d18;padding:6px;cursor:pointer;transition:.2s}
+.photo-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.photo-card canvas{width:100%;height:auto;image-rendering:pixelated;display:block;border:1px solid rgba(232,200,106,.2)}
+.photo-card .pc-n{font-family:var(--display);font-size:12px;letter-spacing:.06em;margin:7px 2px 3px;color:var(--paper)}
+.photo-card .pc-r{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--gold-dim)}
+.photo-card.locked{opacity:.5;cursor:default}
+.photo-card.locked:hover{transform:none;border-color:var(--line)}
+.photo-card.locked canvas{filter:grayscale(1) brightness(.35)}
+.photo-card.locked .pc-n{color:var(--paper-dim)}
+.empty{padding:50px 10px;text-align:center;color:var(--paper-dim);font-size:12px;line-height:2}
+
+.grid-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.item-card{border:1px solid var(--line);background:rgba(10,8,16,.5);padding:12px;text-align:center;position:relative;transition:.2s;cursor:pointer}
+.item-card:hover{border-color:var(--gold-dim);transform:translateY(-2px)}
+.item-card .iico{font-size:26px;display:block;margin-bottom:8px;filter:drop-shadow(0 0 8px rgba(232,200,106,.25))}
+.item-card .iname{font-family:var(--display);font-size:12px;letter-spacing:.05em}
+.item-card .irare{font-family:var(--mono);font-size:8px;letter-spacing:.1em;margin-top:5px}
+.rare-1{color:var(--paper-dim)}.rare-2{color:var(--accent-2)}.rare-3{color:var(--gold-bright)}
+.item-card.locked{opacity:.42;cursor:default}
+.item-card.locked:hover{transform:none;border-color:var(--line)}
+.item-card.locked .iico{filter:grayscale(1)}
+
+.chapter{border-left:2px solid var(--line);padding:0 0 18px 18px;margin-left:8px;position:relative}
+.chapter:before{content:"";position:absolute;left:-6px;top:2px;width:10px;height:10px;border:1px solid var(--gold);transform:rotate(45deg);background:var(--panel-3)}
+.chapter.open:before{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.chapter h4{font-family:var(--display);font-size:15px;letter-spacing:.14em;font-weight:400;color:var(--gold-bright);margin:0 0 7px}
+.chapter.locked h4{color:var(--paper-dim)}
+.chapter p{font-size:12px;line-height:2;color:var(--paper-dim);margin:0;letter-spacing:.02em}
+.chapter .num{font-family:var(--mono);font-size:9px;color:var(--gold-dim);letter-spacing:.14em;margin-bottom:6px}
+
+.friend{border:1px solid var(--line);background:rgba(10,8,16,.45);padding:14px;display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.friend .fav{width:54px;height:54px;border:1px solid var(--gold-dim);display:grid;place-items:center;font-size:26px;flex:none;background:rgba(232,200,106,.06)}
+.friend .fcopy{flex:1;min-width:0}
+.friend .fcopy b{font-family:var(--display);font-size:14px;letter-spacing:.06em;font-weight:400}
+.friend .fcopy p{font-size:10px;color:var(--paper-dim);margin:4px 0 7px;line-height:1.6}
+.friend .fl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.friend .dots{display:flex;gap:3px}
+.friend .dots i{width:14px;height:4px;background:rgba(232,220,192,.16)}
+.friend .dots i.on{background:var(--gold);box-shadow:0 0 6px rgba(232,200,106,.5)}
+.friend .lv{font-family:var(--mono);font-size:9px;color:var(--gold-dim)}
+
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.shop-item{border:1px solid var(--line);background:rgba(10,8,16,.5);padding:13px;text-align:center}
+.shop-item .si{font-size:25px;display:block;margin-bottom:7px}
+.shop-item .sn{font-family:var(--display);font-size:12px;letter-spacing:.05em}
+.shop-item .sd{font-size:9px;color:var(--paper-dim);line-height:1.6;min-height:28px;margin:6px 0}
+.shop-item .sb{margin-top:8px;width:100%;padding:7px;border:1px solid var(--gold-dim);font-family:var(--mono);font-size:10px;color:var(--gold);transition:.16s}
+.shop-item .sb:hover{background:rgba(232,200,106,.12);border-color:var(--gold)}
+.shop-item .sb:disabled{opacity:.35;pointer-events:none}
+.upgrade{border:1px solid var(--line);background:rgba(10,8,16,.4);padding:13px;margin-bottom:9px}
+.utop{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.utop .ui{font-size:22px}
+.utop b{font-family:var(--display);font-size:14px;letter-spacing:.08em;font-weight:400;flex:1}
+.utop .ul{font-family:var(--mono);font-size:9px;color:var(--gold-dim)}
+.upgrade p{font-size:10px;color:var(--paper-dim);margin:0 0 9px;line-height:1.6}
+.upgrade .ub{border:1px solid var(--gold-dim);padding:7px 12px;font-family:var(--mono);font-size:10px;color:var(--gold);width:100%}
+.upgrade .ub:hover{background:rgba(232,200,106,.1)}
+.upgrade .ub:disabled{opacity:.35;pointer-events:none}
+
+.result-hero{text-align:center;padding:8px 0 18px}
+.result-hero .rh{font-family:var(--display);font-size:24px;letter-spacing:.16em;color:var(--gold-bright)}
+.result-hero .rs{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--paper-dim);margin-top:7px}
+.result-photo{max-width:340px;margin:0 auto 16px;border:6px solid #2a2238;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.result-photo canvas{width:100%;image-rendering:pixelated;display:block}
+.loot-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 4px}
+.loot{border:1px solid var(--line);padding:7px 11px;font-size:11px;background:rgba(10,8,16,.5)}
+.loot b{color:var(--gold-bright);font-family:var(--mono)}
+.loot.rare-2{border-color:var(--accent-2);color:var(--accent-2)}
+.loot.rare-3{border-color:var(--gold);color:var(--gold-bright)}
+
+/* events */
+.event-head{text-align:center;margin-bottom:14px}
+.event-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--gold-dim)}
+.event-title{font-family:var(--display);font-size:24px;letter-spacing:.14em;color:var(--gold-bright);margin:8px 0 0}
+.event-text{font-family:var(--display);font-size:14px;line-height:2.05;color:var(--paper);max-width:620px;margin:0 auto 18px;text-align:center;letter-spacing:.02em}
+.event-choices{max-width:560px;margin:0 auto}
+.choice{display:block;width:100%;text-align:left;border:1px solid var(--line);background:rgba(10,8,16,.5);padding:12px 14px;margin-bottom:8px;font-size:13px;transition:.16s;color:var(--paper)}
+.choice:hover{border-color:var(--gold);background:rgba(232,200,106,.08);transform:translateX(3px)}
+.choice:disabled{opacity:.4;pointer-events:none}
+.choice .cl{display:block}
+.choice .cg{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--gold-dim);margin-top:5px}
+.event-result{max-width:600px;margin:0 auto;text-align:center}
+.event-result p{font-family:var(--display);font-size:14px;line-height:2;color:var(--paper);margin:0 0 14px}
+.gain-row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.gain{border:1px solid var(--line);padding:5px 10px;font-family:var(--mono);font-size:10px;color:var(--accent-2);background:rgba(10,8,16,.5)}
+.align-note{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--gold-dim);text-align:center;margin-top:10px}
+
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}
+.set-row .sl b{font-family:var(--display);font-size:13px;letter-spacing:.08em;font-weight:400;display:block}
+.set-row .sl small{font-size:10px;color:var(--paper-dim);display:block;margin-top:3px}
+.toggle{width:52px;height:26px;border:1px solid var(--gold-dim);position:relative;flex:none;background:rgba(0,0,0,.3)}
+.toggle i{position:absolute;top:3px;left:3px;width:18px;height:18px;background:var(--paper-dim);transition:.2s}
+.toggle.on{border-color:var(--gold)}
+.toggle.on i{left:28px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.seg{display:flex;border:1px solid var(--line);flex:none}
+.seg button{padding:7px 12px;font-family:var(--mono);font-size:10px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:rgba(232,200,106,.16);color:var(--gold-bright)}
+.danger-btn{border:1px solid var(--accent);color:#e88f98;padding:8px 14px;font-size:11px;font-family:var(--mono)}
+.danger-btn:hover{background:rgba(163,59,74,.16)}
+
+.log-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(232,200,106,.08);font-size:11px;line-height:1.7;color:var(--paper-dim)}
+.log-item .ld{font-family:var(--mono);font-size:9px;color:var(--gold-dim);flex:none;padding-top:2px}
+.endings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.ending-card{border:1px solid var(--line);padding:11px;background:rgba(10,8,16,.45);cursor:pointer;transition:.18s}
+.ending-card:hover{border-color:var(--gold-dim)}
+.ending-card b{font-family:var(--display);font-size:12px;letter-spacing:.08em;display:block;color:var(--gold-bright)}
+.ending-card small{font-size:9px;color:var(--paper-dim);display:block;margin-top:4px;line-height:1.5}
+.ending-card.locked{opacity:.4;cursor:default}
+.ending-card.locked b{color:var(--paper-dim)}
+
+.ending-wrap{text-align:center;max-width:680px;margin:0 auto}
+.ending-canvas{width:100%;max-width:520px;margin:0 auto 18px;border:6px solid #2a2238;box-shadow:0 14px 40px rgba(0,0,0,.55);image-rendering:pixelated}
+.ending-name{font-family:var(--display);font-size:26px;letter-spacing:.18em;color:var(--gold-bright)}
+.ending-sub{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--gold-dim);margin:7px 0 16px}
+.ending-text{font-family:var(--display);font-size:13.5px;line-height:2.1;color:var(--paper);text-align:left;letter-spacing:.02em}
+.ending-count{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--paper-dim);margin-top:18px}
+
+/* ===== TUTORIAL ===== */
+.tut{position:fixed;inset:0;z-index:45;display:none;pointer-events:auto}
+.tut.on{display:block;animation:screenIn .25s both}
+.tut-spot{position:absolute;border:1px solid var(--gold);box-shadow:0 0 0 9999px rgba(6,5,11,.84),0 0 26px rgba(232,200,106,.22);pointer-events:none;border-radius:2px;transition:left .25s,top .25s,width .25s,height .25s}
+.tut-card{position:absolute;width:min(430px,calc(100% - 28px));border:1px solid var(--gold);background:linear-gradient(180deg,#2b2340,#171226);padding:16px 18px;box-shadow:0 18px 60px rgba(0,0,0,.75);pointer-events:auto;transition:left .25s,top .25s}
+.tut-step{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--gold-dim)}
+.tut-title{font-family:var(--display);font-size:18px;letter-spacing:.14em;color:var(--gold-bright);margin:7px 0 9px}
+.tut-text{font-size:12px;line-height:1.85;color:var(--paper-dim)}
+.tut-actions{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:16px}
+.tut-skip{font-family:var(--mono);font-size:10px;color:var(--paper-dim);text-decoration:underline;letter-spacing:.08em;padding:8px 4px}
+.tut-skip:hover{color:var(--gold)}
+.tut-next{padding:9px 18px;font-size:12px;min-width:110px}
+@media(max-width:820px){
+  .tut-card{width:calc(100% - 24px);padding:13px 14px}
+  .tut-title{font-size:16px}
+  .tut-text{font-size:11px;line-height:1.75}
+}
+
+.toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%) translateY(12px);z-index:50;background:rgba(20,16,30,.96);border:1px solid var(--gold-dim);padding:11px 20px;font-family:var(--display);font-size:12px;letter-spacing:.06em;color:var(--gold-bright);opacity:0;pointer-events:none;transition:.3s;max-width:86vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.6);line-height:1.6}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:820px){
+  .game-body{grid-template-columns:1fr;grid-template-rows:minmax(180px,30vh) 1fr;gap:9px;margin-top:9px}
+  .panel{order:2}
+  .stage{order:1}
+  .panel-scroll{padding:10px 12px 14px}
+  .panel-head .tag{display:none}
+  .brand small{display:none}
+  .brand .mini-crest{display:none}
+  .brand b{font-size:11px;letter-spacing:.05em}
+  .topbar{gap:6px}
+  .stat{padding:5px 6px;font-size:10px;gap:4px}
+  .icon-btn{width:30px;height:30px;font-size:13px}
+  .stat-label{display:none}
+  .prep-foot{padding:7px 12px 9px}
+  .prep-foot .travel-stats{margin:0 0 6px}
+  .prep-foot .btn-go{padding:10px}
+  .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}
+  .nav-btn{min-width:0;padding:8px 2px}
+  .nav-btn .ni{font-size:15px;margin-bottom:3px}
+  .nav-btn .nl{font-size:10px;letter-spacing:.01em;white-space:nowrap}
+  .nav-btn .nb{font-size:7px;padding:0 3px;min-width:12px;margin-left:1px}
+  .modal-box{max-height:92vh}
+  .modal-body{padding:12px}
+  .game-title{letter-spacing:.04em;font-size:clamp(30px,9vw,44px)}
+  .game-sub{font-size:12px;letter-spacing:.12em;margin:11px 0 6px}
+  .crest{width:58px;height:58px;margin-bottom:14px}
+  .crest span{font-size:25px}
+  .title-wrap{padding:8px}
+  .title-desc{font-size:11px;line-height:1.85;margin:10px auto 18px;max-width:330px}
+  #screen-title .safe{justify-content:center;padding-top:max(20px,4vh)}
+  .title-foot{position:static;margin-top:16px;padding-bottom:8px}
+  .event-title{font-size:20px}
+  .ending-name{font-size:21px}
+}
+@media(max-height:560px){
+  .game-body{grid-template-columns:280px 1fr}
+  .panel-head{padding:8px 12px 6px}
+  .food{min-height:50px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="world"></canvas>
+  <div class="tint" id="tint"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <!-- TITLE -->
+  <section id="screen-title" class="screen on">
+    <div class="safe">
+      <div class="title-wrap">
+        <div class="crest"><span>✦</span></div>
+        <div class="kicker" style="margin-bottom:14px">WESTERN FANTASY · ENDWORLD TRAVEL</div>
+        <h1 class="game-title">ASHES OF THE CROWN</h1>
+        <div class="game-sub">A FALLEN PRINCESS'S TRAVEL JOURNAL</div>
+        <div class="hr" style="max-width:280px;margin:18px auto"></div>
+        <p class="title-desc">The night the capital fell, she left with a box of other people's expectations.<br>Pack provisions and wards, let the raven lead,<br>and gather the fragments and memories of a lost kingdom among ruins and wilds.</p>
+        <div class="btn-row">
+          <button class="btn primary" data-act="new">New Journey</button>
+          <button class="btn" data-act="continue" id="btnContinue">No Save</button>
+        </div>
+      </div>
+      <div class="title-foot">PROCEDURAL PIXEL ART · PROCEDURAL MUSIC &amp; SFX · SINGLE FILE</div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen">
+    <div class="safe">
+      <div class="topbar">
+        <div class="brand"><div class="mini-crest"><i></i></div><div><b>ASHES OF THE CROWN</b><small>EXILE PRINCESS · TRAVEL LOG</small></div></div>
+        <div class="stat"><span class="ic">◈</span><b id="stCoins">0</b><span class="stat-label">Silver</span></div>
+        <div class="stat"><span class="ic">✧</span><b id="stFrag">0</b><span class="stat-label">Shards</span></div>
+        <div class="stat"><span class="ic">☾</span><b id="stDay">1</b><span class="stat-label">Day</span></div>
+        <button class="icon-btn" data-act="open-settings" title="Settings">⚙</button>
+      </div>
+
+      <div class="game-body">
+        <div class="panel">
+          <div class="panel-head"><h3>PREPARATION</h3><span class="tag" id="prepTag">CAMP · THE LAST FIRE</span></div>
+          <div class="panel-scroll" id="prepBody"></div>
+          <div class="prep-foot" id="prepFoot"></div>
+        </div>
+        <div class="stage panel">
+          <div class="stage-info" id="stageInfo"></div>
+          <div class="travel-hud hidden" id="travelHud"></div>
+          <div class="stage-quote" id="stageQuote"></div>
+          <div id="visitorSlot"></div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="nav-btn" data-act="open-album"><span class="ni">▣</span><span class="nl">Album<span class="nb" id="nbAlbum">0</span></span></button>
+        <button class="nav-btn" data-act="open-museum"><span class="ni">✥</span><span class="nl">Relics<span class="nb" id="nbMuseum">0</span></span></button>
+        <button class="nav-btn" data-act="open-chronicle"><span class="ni">▤</span><span class="nl">Chronicle<span class="nb" id="nbStory">0</span></span></button>
+        <button class="nav-btn" data-act="open-friends"><span class="ni">♟</span><span class="nl">Friends</span></button>
+        <button class="nav-btn" data-act="open-shop"><span class="ni">⚖</span><span class="nl">Merchant</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-head"><div><h2 id="modalTitle">—</h2><div class="modal-sub" id="modalSub"></div></div><button class="modal-close" data-act="close-modal">✕</button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div class="tut" id="tut">
+    <div class="tut-spot" id="tutSpot"></div>
+    <div class="tut-card" id="tutCard">
+      <div class="tut-step" id="tutStep">GUIDE · 1 / 10</div>
+      <div class="tut-title" id="tutTitle"></div>
+      <div class="tut-text" id="tutText"></div>
+      <div class="tut-actions">
+        <button class="tut-skip" data-act="tut-skip">Skip guide</button>
+        <button class="btn primary tut-next" data-act="tut-next" id="tutNext">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+"use strict";
+/* =========================================================================
+   ASHES OF THE CROWN — single-file game
+   All graphics are drawn on canvas; all audio is synthesized with Web Audio.
+   ========================================================================= */
+
+/* ---------- small utilities ---------- */
+const $ = s => document.querySelector(s);
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+const pick = arr => arr[(Math.random()*arr.length)|0];
+const chance = p => Math.random()<p;
+function fmtTime(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+
+/* ---------- audio ---------- */
+const Sound = (()=>{
+  let ctx, master, musicBus, sfxBus, timer, mood="home", step=0, enabled=true, vol=.7;
+  const scales={home:[0,3,5,7,10],travel:[0,2,3,7,8],danger:[0,1,5,6,8],joy:[0,2,4,7,9]};
+  function init(){
+    if(ctx)return;
+    const C=window.AudioContext||window.webkitAudioContext; if(!C)return;
+    ctx=new C();
+    master=ctx.createGain();master.gain.value=vol;master.connect(ctx.destination);
+    musicBus=ctx.createGain();musicBus.gain.value=.22;musicBus.connect(master);
+    sfxBus=ctx.createGain();sfxBus.gain.value=.5;sfxBus.connect(master);
+    timer=setInterval(tick,430);
+  }
+  function resume(){ if(ctx&&ctx.state==="suspended")ctx.resume(); }
+  function tone(freq,dur,type,out,when,v,slide){
+    if(!ctx)return;
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type||"triangle";o.frequency.setValueAtTime(freq,when);
+    if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,slide),when+dur);
+    g.gain.setValueAtTime(.0001,when);
+    g.gain.exponentialRampToValueAtTime(v,when+.018);
+    g.gain.exponentialRampToValueAtTime(.0001,when+dur);
+    o.connect(g);g.connect(out||sfxBus);o.start(when);o.stop(when+dur+.04);
+  }
+  function noise(dur,freq,v){
+    if(!ctx)return;
+    const n=Math.floor(ctx.sampleRate*dur),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+    const s=ctx.createBufferSource();s.buffer=b;
+    const f=ctx.createBiquadFilter();f.type="highpass";f.frequency.value=freq;
+    const g=ctx.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(sfxBus);s.start();
+  }
+  function tick(){
+    if(!ctx||!enabled||ctx.state!=="running")return;
+    const now=ctx.currentTime+.02;
+    const sc=scales[mood]||scales.home;
+    const pat=[0,2,4,2,1,3,4,2,0,3,2,4];
+    const root=mood==="danger"?174.6:mood==="travel"?196:mood==="joy"?261.6:220;
+    const n=sc[pat[step%pat.length]];
+    const f=root*Math.pow(2,n/12);
+    tone(f,.62,"triangle",musicBus,now,.09);
+    if(step%4===0)tone(f/2,1.1,"sine",musicBus,now,.075);
+    if(step%8===6)tone(f*1.5,.3,"sine",musicBus,now,.035);
+    step++;
+  }
+  return {
+    init,resume,
+    setEnabled(v){enabled=v;if(musicBus)musicBus.gain.value=v?.22:0;},
+    setVolume(v){vol=v;if(master)master.gain.value=v;},
+    setMood(m){mood=m;},
+    sfx(name){
+      if(!ctx||!enabled)return;resume();const t=ctx.currentTime;
+      if(name==="click")tone(520,.07,"sine",sfxBus,t,.05,380);
+      else if(name==="coin"){tone(880,.1,"square",sfxBus,t,.045);tone(1320,.14,"sine",sfxBus,t+.06,.035);}
+      else if(name==="start"){tone(330,.18,"sawtooth",sfxBus,t,.04,660);noise(.18,900,.025);}
+      else if(name==="shutter"){noise(.05,2600,.07);tone(1500,.04,"square",sfxBus,t,.025);}
+      else if(name==="discover"){[0,4,7,12].forEach((s,i)=>tone(440*Math.pow(2,s/12),.3,"sine",sfxBus,t+i*.09,.05));}
+      else if(name==="level"){[0,4,7,11,14].forEach((s,i)=>tone(392*Math.pow(2,s/12),.5,"triangle",sfxBus,t+i*.11,.055));}
+      else if(name==="error")tone(180,.18,"sawtooth",sfxBus,t,.04,110);
+      else if(name==="gift"){tone(660,.12,"sine",sfxBus,t,.04);tone(990,.2,"sine",sfxBus,t+.08,.04);}
+    }
+  };
+})();
+
+/* ---------- content data ---------- */
+const THEMES={
+  camp:{skyTop:"#151327",skyBot:"#3a2a3e",mtn:"#241f36",ground:"#221c2c",accent:"#d97b3f",particle:"#f0a95a",groundY:.74},
+  ash:{skyTop:"#1b1526",skyBot:"#4a2a2e",mtn:"#2a2230",ground:"#241c24",accent:"#d97b3f",particle:"#e89a4a",groundY:.73},
+  waste:{skyTop:"#2a1e22",skyBot:"#7a4a32",mtn:"#3a2a28",ground:"#4a352b",accent:"#e8c86a",particle:"#f0d28a",groundY:.7},
+  swamp:{skyTop:"#141f22",skyBot:"#2e4a3e",mtn:"#1e302c",ground:"#20362e",accent:"#7fd67f",particle:"#9ffc9f",groundY:.72},
+  snow:{skyTop:"#17202e",skyBot:"#3e5a6a",mtn:"#2a3a48",ground:"#b9cbd6",accent:"#9fc5d6",particle:"#e6f4fa",groundY:.72},
+  rift:{skyTop:"#1c1216",skyBot:"#5a241c",mtn:"#2a1618",ground:"#2e1c1a",accent:"#ff7a3f",particle:"#ffb35a",groundY:.72},
+  capital:{skyTop:"#131320",skyBot:"#33304a",mtn:"#22203a",ground:"#2a2838",accent:"#c8b8e8",particle:"#d8c8ff",groundY:.74}
+};
+
+const REGIONS=[
+  {id:"ash",name:"Ashen Wood",sub:"THE ASHEN WOOD",desc:"Warmth still lingers in the charred trees.",time:22,unlock:1,theme:"ash"},
+  {id:"waste",name:"Starfall Waste",sub:"STARFALL WASTE",desc:"Fallen stars scar the barren land.",time:28,unlock:2,theme:"waste"},
+  {id:"swamp",name:"Weeping Mire",sub:"THE WEEPING MIRE",desc:"Songs refuse to leave the mist.",time:34,unlock:3,theme:"swamp"},
+  {id:"snow",name:"Frostbite Reach",sub:"FROSTBITTEN REACH",desc:"White covers every old road.",time:40,unlock:4,theme:"snow"},
+  {id:"rift",name:"Molten Rift",sub:"THE MOLTEN RIFT",desc:"The earth still burns and grieves.",time:46,unlock:5,theme:"rift"},
+  {id:"capital",name:"Ruins of the Crown",sub:"RUINS OF THE CROWN",desc:"Where it all began, and will end.",time:56,unlock:7,theme:"capital"}
+];
+
+const FOODS={
+  bread:{name:"Black Bread",ico:"🍞",price:6,luck:0,time:-2,desc:"Hard enough to break teeth, but it fills a stomach."},
+  fruit:{name:"Honeyed Fruit",ico:"🍇",price:10,luck:1,time:0,desc:"A little sweetness for the road."},
+  ration:{name:"Marching Ration",ico:"🥫",price:14,luck:1,time:-4,desc:"Saves time, and saves worry."},
+  mead:{name:"Aged Mead",ico:"🍷",price:18,luck:2,time:3,desc:"The world seems kinder when slightly drunk."},
+  jerky:{name:"Dragon Jerky",ico:"🍖",price:30,luck:4,time:1,desc:"Rumored to attract rare encounters."},
+  stardust:{name:"Stardust Cake",ico:"✨",price:46,luck:6,time:0,desc:"Baked with meteor dust. Extremely rare."}
+};
+const RELICS={
+  ward:{name:"Dawn Ward",ico:"☀",price:0,luck:2,desc:"A charm for the darkest hour before dawn."},
+  compass:{name:"Traveler's Compass",ico:"🧭",price:55,luck:1,desc:"Its needle points to landscapes not yet photographed."},
+  hourglass:{name:"Hourglass of Hours",ico:"⧗",price:70,luck:0,time:-10,desc:"Makes the long road a little shorter."},
+  feather:{name:"Raven's Feather",ico:"🪶",price:85,luck:3,desc:"Draws more of what the world has lost."},
+  seal:{name:"Fallen Seal",ico:"👑",price:120,luck:5,desc:"The lingering crown awakens memories."}
+};
+
+const PHOTOS=[
+  {id:"p01",r:"ash",n:"Beneath the Embers",c:"Among charred shadows, she hears the forest's final breath.",rare:1,v:0},
+  {id:"p02",r:"ash",n:"The Raven's Path",c:"The black-feathered companion waits on a broken branch, as if to warn her.",rare:1,v:1},
+  {id:"p03",r:"ash",n:"Ash Blossom",c:"A white flower pushes through scorched earth, a vow that will not die.",rare:2,v:2},
+  {id:"p04",r:"ash",n:"Dusk of Burning Winds",c:"Wind carries sparks; the sky glows like heated iron.",rare:1,v:3},
+  {id:"p05",r:"ash",n:"The Old Signpost",c:"The road to the capital has rotted away. Its direction is still clear.",rare:2,v:4},
+  {id:"p06",r:"waste",n:"Scar of the Fallen Star",c:"At the bottom of a vast crater lies a star-stone, still burning.",rare:1,v:2},
+  {id:"p07",r:"waste",n:"The Drifter",c:"A lone traveler on the waste. They exchange a silent glance.",rare:1,v:1},
+  {id:"p08",r:"waste",n:"The Salt Mirror",c:"A lake of crystalline salt reflects two moons.",rare:2,v:4},
+  {id:"p09",r:"waste",n:"The Broken Blade Field",c:"Countless shattered swords stand in the sand like a steel forest.",rare:2,v:3},
+  {id:"p10",r:"waste",n:"Night of Falling Stars",c:"Star-shards streak across the sky, brief as hope.",rare:3,v:0},
+  {id:"p11",r:"swamp",n:"Fireflies in the Mist",c:"Ghost-green lights reveal her lonely reflection.",rare:1,v:0},
+  {id:"p12",r:"swamp",n:"The Sunken Belfry",c:"Below the water, the spire of an ancient bell tower lingers.",rare:2,v:4},
+  {id:"p13",r:"swamp",n:"The Siren's Song",c:"A voice calls from the mist. She chooses not to answer.",rare:2,v:1},
+  {id:"p14",r:"swamp",n:"White Lilies on Bone",c:"The swamp's flowers bloom atop old bones.",rare:1,v:2},
+  {id:"p15",r:"swamp",n:"The Rain's Monologue",c:"Water slips from her hood like silent tears.",rare:3,v:3},
+  {id:"p16",r:"snow",n:"Lone Shadow on the Snow",c:"Sky and earth are one color. Her shadow is the only ink.",rare:1,v:0},
+  {id:"p17",r:"snow",n:"The Frozen Banner",c:"The royal standard, frozen and torn, still refuses to fall.",rare:2,v:4},
+  {id:"p18",r:"snow",n:"Vow Beneath the Aurora",c:"Under green lights, she tightens her grip on the shard.",rare:3,v:2},
+  {id:"p19",r:"snow",n:"Mirror of the Ice Lake",c:"The lake reflects two of her. One belongs to the past.",rare:2,v:3},
+  {id:"p20",r:"snow",n:"Campfire in the Snow",c:"A small flame, the only warmth on the waste.",rare:1,v:1},
+  {id:"p21",r:"rift",n:"Eye of the Molten Deep",c:"The earth churns; lava glows like an angry eye.",rare:2,v:2},
+  {id:"p22",r:"rift",n:"Iron and Fire",c:"In the forge-like rift, an unknown fate is being hammered.",rare:1,v:1},
+  {id:"p23",r:"rift",n:"The Obsidian Bridge",c:"A bridge of cooled magma spans the chasm.",rare:2,v:4},
+  {id:"p24",r:"rift",n:"The Ashen Phoenix",c:"In the firelight, the shadow of a phoenix flickers past.",rare:3,v:0},
+  {id:"p25",r:"rift",n:"The Seething Wind",c:"Every breath burns, and yet she walks on.",rare:1,v:3},
+  {id:"p26",r:"capital",n:"The Throne's Wound",c:"Dust and snow cover the empty throne.",rare:2,v:4},
+  {id:"p27",r:"capital",n:"The Shattered Dome",c:"The once-glorious stained glass is now only sharp frames.",rare:1,v:2},
+  {id:"p28",r:"capital",n:"No More Bells",c:"The belfry is silent, the kingdom's final silence.",rare:2,v:3},
+  {id:"p29",r:"capital",n:"Roses and Gravestones",c:"In the royal garden, roses grow beside gravestones.",rare:2,v:1},
+  {id:"p30",r:"capital",n:"The Road Home",c:"From the city wall, she sees the direction of dawn for the first time.",rare:3,v:0}
+];
+
+const SOUVENIRS=[
+  {id:"s01",r:"ash",n:"Charred Hairpin",ico:"🪵",rare:1,d:"A carbonized wooden pin, still faintly warm."},
+  {id:"s02",r:"ash",n:"Ash Glass",ico:"🔮",rare:2,d:"Glass melted from ash, a wisp of smoke sealed inside."},
+  {id:"s03",r:"ash",n:"Raven Feather",ico:"🪶",rare:1,d:"A black feather left by her guide."},
+  {id:"s04",r:"ash",n:"Scorched Crown Shard",ico:"👑",rare:3,d:"A corner of the crown, licked by fire."},
+  {id:"s05",r:"ash",n:"Charcoal Sketch",ico:"🖼",rare:1,d:"No one knows who drew it. It shows her own profile."},
+  {id:"s06",r:"ash",n:"Ember Seed",ico:"🌰",rare:2,d:"They say it can bloom white in scorched earth."},
+  {id:"s07",r:"waste",n:"Starstone Fragment",ico:"💠",rare:2,d:"It glows faintly at night."},
+  {id:"s08",r:"waste",n:"Meteor-Iron Ring",ico:"💍",rare:2,d:"Cold, yet comforting."},
+  {id:"s09",r:"waste",n:"Salt Crystal",ico:"🧂",rare:1,d:"Crystal from the salt lake, like transparent amber."},
+  {id:"s10",r:"waste",n:"Broken Hilt",ico:"🗡",rare:1,d:"The blade broke here; the grip is worn smooth."},
+  {id:"s11",r:"waste",n:"Endless Hourglass",ico:"⧗",rare:2,d:"The sand inside seems never to finish falling."},
+  {id:"s12",r:"waste",n:"Stardust Powder",ico:"✨",rare:3,d:"One small vial, enough to bake a stardust cake."},
+  {id:"s13",r:"swamp",n:"Firefly Jar",ico:"🏮",rare:1,d:"Even closed, a faint light seeps out."},
+  {id:"s14",r:"swamp",n:"Sunken Bell Fragment",ico:"🔔",rare:2,d:"Struck, it answers with a distant echo."},
+  {id:"s15",r:"swamp",n:"Siren Scale",ico:"🐉",rare:2,d:"It shines ghost-green and feels ice-cold."},
+  {id:"s16",r:"swamp",n:"Boneflower",ico:"🌸",rare:1,d:"Dazzling white, and it never wilts."},
+  {id:"s17",r:"swamp",n:"Rain-Shell",ico:"🐚",rare:2,d:"Hold it to your ear and hear rain on the mire."},
+  {id:"s18",r:"swamp",n:"Mire Pearl",ico:"🫧",rare:3,d:"Perfect roundness born from murk."},
+  {id:"s19",r:"snow",n:"Unmelting Crystal",ico:"🧊",rare:1,d:"It will not melt even in a closed palm."},
+  {id:"s20",r:"snow",n:"Torn Royal Banner",ico:"🚩",rare:2,d:"Faded heraldry, still recognizable."},
+  {id:"s21",r:"snow",n:"Aurora Stone",ico:"💎",rare:3,d:"Green light flows inside the stone."},
+  {id:"s22",r:"snow",n:"Frostsilver",ico:"🥈",rare:2,d:"Silver from the deep snow, cold as a blade."},
+  {id:"s23",r:"snow",n:"Snowwolf Fang",ico:"🦷",rare:1,d:"Proof of courage."},
+  {id:"s24",r:"snow",n:"Frozen Seed",ico:"🌱",rare:2,d:"It slept a hundred years beneath the ice."},
+  {id:"s25",r:"rift",n:"Obsidian",ico:"⚫",rare:1,d:"It casts no reflection."},
+  {id:"s26",r:"rift",n:"Molten Core",ico:"🔴",rare:3,d:"It still pulses, slowly."},
+  {id:"s27",r:"rift",n:"Phoenix Feather",ico:"🪶",rare:3,d:"Touching it brings a warm ache."},
+  {id:"s28",r:"rift",n:"Anvil Shard",ico:"🔨",rare:2,d:"A corner of the anvil that forged countless blades."},
+  {id:"s29",r:"rift",n:"Sulfur Incense",ico:"🧴",rare:1,d:"The smell stings, but it clears the mind."},
+  {id:"s30",r:"rift",n:"Fire-Rune Pottery",ico:"🏺",rare:1,d:"Ancient patterns that speak the language of flame."},
+  {id:"s31",r:"capital",n:"Throne Splinter",ico:"🪑",rare:2,d:"Taken from the empty throne."},
+  {id:"s32",r:"capital",n:"Stained Glass Shard",ico:"🌈",rare:2,d:"Light passing through is still colored."},
+  {id:"s33",r:"capital",n:"The Bell's Tongue",ico:"🔔",rare:3,d:"The last bell note came from this."},
+  {id:"s34",r:"capital",n:"Pressed Rose",ico:"🌹",rare:1,d:"The one that grew beside a gravestone."},
+  {id:"s35",r:"capital",n:"Old Seal",ico:"📜",rare:3,d:"True sovereignty was never in jade."},
+  {id:"s36",r:"capital",n:"City-Wall Key",ico:"🗝",rare:2,d:"It opens a door that no longer exists."}
+];
+
+const STORY=[
+  {t:"The Fall of the Kingdom",x:"That night, the sky split open along a red seam. The walls burned like paper in the firelight. My father pressed a cracked seal into my hands and said: live. That matters more than anything. When I looked back for the last time, the capital had become a field of stars."},
+  {t:"The Night of Exile",x:"I left with a purse of silver and a box of provisions. The raven was already waiting on a dead branch, as if it had known the road before I did. I lit the first fire of my exile. It was the last obedient light in the kingdom."},
+  {t:"A Vow in the Ashes",x:"In the Ashen Wood, every tree remembered the shape of the palace. I picked up a scorched shard of the crown and understood: a kingdom does not live in its walls. It lives in those who still choose to remember."},
+  {t:"Clues in the Waste",x:"In the Starfall Waste, broken swords all pointed the same way. In a fallen star-stone I saw my father's last command: do not pass on hatred. Carry memory out instead."},
+  {t:"Whispers in the Mire",x:"In the Weeping Mire, the mist called my name in a voice from childhood. I did not turn. Some voices belong to the past. I had to walk toward the part of the story not yet written."},
+  {t:"The Trial of Frost",x:"Snow erased every signpost. Under the aurora, I finally dared to hold the seal tightly. It no longer meant power. It meant weight. Beneath the frozen soil, seeds were waiting for spring."},
+  {t:"The Truth in the Fire",x:"At the end of the Molten Rift, I saw the truth of the fall: not the enemy's strength, but a throne already rotten from within. The fire burned dead wood. What remained were roots brave enough to grow again."},
+  {t:"The Road and the Dawn",x:"I returned to the capital's ruins and sat beneath the shattered dome until morning. The first light came through the stained-glass fragments and rested on my shoulder. The kingdom was not restored. But it finally had a new name."}
+];
+
+const NPCS=[
+  {id:"smith",n:"Grim, the One-Eyed Smith",ico:"🔨",d:"Once forged arms in the royal armory. He says a broken sword can be reforged into a plow."},
+  {id:"bard",n:"Liora, the Wandering Bard",ico:"🎻",d:"She turns the kingdom's story into songs and carries them wherever she goes."},
+  {id:"witch",n:"Vera, the Mire Witch",ico:"🌿",d:"She hears the whispers in the mist and knows how to wake seeds in frozen soil."},
+  {id:"mechanic",n:"Old Cooper, the Mechanist",ico:"⚙️",d:"He builds walking boxes from ruin gears and calls them a princess's carriage."},
+  {id:"raven",n:"Moyu, the Raven Spirit",ico:"🐦‍⬛",d:"It has followed her since the night the capital fell. No one knows how old it is."}
+];
+
+/* ---------- encounters ---------- */
+const EVENTS=[
+  {id:"e01",region:"ash",title:"The Weeping Child",text:"A child made of ash sits by the road, crying without tears. She asks for a light to take back to her mother.",
+    choices:[
+      {label:"Give her your lantern.",fx:{mercy:1,fragments:1},result:"The child smiles and fades. In her place lies a small, warm ember seed."},
+      {label:"Ask what lies beneath the ash.",fx:{crown:1,coins:24},result:"She whispers of a vault beneath the old chapel. You dig out a handful of coins."},
+      {label:"Walk on.",fx:{},result:"The crying fades behind you. The road feels colder."}
+    ]},
+  {id:"e02",region:"ash",title:"The Broken Shrine",text:"A shrine to the dawn goddess has collapsed. A gilded offering bowl glints in the rubble.",
+    choices:[
+      {label:"Take the offering.",fx:{coins:30,crown:1},result:"The gold is heavy and warm. You try not to look at the broken face of the goddess."},
+      {label:"Clear the rubble and pray.",fx:{mercy:1,fragments:1},result:"When the last stone is moved, a beam of light finds the altar. You feel briefly forgiven."},
+      {label:"Leave a coin and pass.",fx:{coins:-6,fragments:1},result:"The coin rings softly against the stone. Somewhere, an old prayer remembers itself."}
+    ]},
+  {id:"e03",region:"ash",title:"The Charred Fox",text:"A fox with singed fur is caught beneath a fallen beam, eyes bright with pain.",
+    choices:[
+      {label:"Free it.",fx:{mercy:1,souvenir:"random"},result:"The fox limps away, then pauses to look back. Something small glints where it lay."},
+      {label:"End its suffering.",fx:{crown:1,coins:20},result:"You are quick. The forest is quiet again. You take what the poachers would have taken."},
+      {label:"Leave it to the wood.",fx:{fragments:1},result:"You walk on. The wood has its own laws."}
+    ]},
+  {id:"e04",region:"waste",title:"The Last Soldier",text:"A soldier in royal colors lies against a broken spear, breathing shallowly.",
+    choices:[
+      {label:"Share your water.",fx:{mercy:1,fragments:1},result:"He grips your wrist and whispers a name. It is the name of a road you have not walked yet."},
+      {label:"Take his blade and go.",fx:{coins:26,souvenir:"s10"},result:"The steel is still good. His hand falls open as you lift it."},
+      {label:"Sit with him until the end.",fx:{mercy:2,fragments:1},result:"He does not die alone. The sun sets twice in his one good eye."}
+    ]},
+  {id:"e05",region:"waste",title:"The Starfall Shard",text:"A shard of fallen star pulses in a crater. Heat ripples the air above it.",
+    choices:[
+      {label:"Pocket it with thick gloves.",fx:{coins:22,souvenir:"s07"},result:"It hums against your hip all night, like a small caged sun."},
+      {label:"Touch it with your bare hand.",fx:{fragments:1,crown:1},result:"A vision: a throne, a fire, a girl who looks like you but is older. The mark on your palm never fades."},
+      {label:"Mark the spot and leave it.",fx:{mercy:1},result:"Some things should stay where they fell. You draw a circle of stones around the crater."}
+    ]},
+  {id:"e06",region:"waste",title:"The Caravan That Isn't",text:"A caravan of silk and lanterns waits on the road. Its merchants have no faces.",
+    choices:[
+      {label:"Trade with them.",fx:{coins:34,souvenir:"random"},result:"They accept your silver and give you something that was lost long before you were born."},
+      {label:"Refuse their goods.",fx:{fragments:1},result:"You walk through them. Their lanterns gutter, and one of them bows as you pass."},
+      {label:"Ask the price of a memory.",fx:{mercy:1,fragments:1},result:"They open a small box. Inside is the sound of your mother laughing. You do not buy it. They let you listen."}
+    ]},
+  {id:"e07",region:"swamp",title:"The Singing Mist",text:"A woman's voice hums through the reeds, singing a lullaby your nurse once knew.",
+    choices:[
+      {label:"Answer the song.",fx:{fragments:1,crown:1},result:"The mist repeats your name in your father's voice. You learn something about the night the capital fell."},
+      {label:"Cover your ears and move.",fx:{coins:18},result:"You find a drowned purse on the causeway. The singing follows you to the edge of the mire."},
+      {label:"Sing back.",fx:{mercy:1,fragments:1},result:"The voice falters, then joins you. For a moment, two lonely things keep each other company."}
+    ]},
+  {id:"e08",region:"swamp",title:"The Sunken Bell",text:"A bronze bell lies half-buried in black water. Ropes still hang from its crown.",
+    choices:[
+      {label:"Pull it ashore.",fx:{souvenir:"s14",coins:16},result:"It takes all your strength. The bell comes free with a sound like a held breath released."},
+      {label:"Ring it.",fx:{fragments:1,crown:1},result:"The note rolls across the mire. Every frog and ghost falls silent. You hear an answer from the capital."},
+      {label:"Leave it to the mire.",fx:{mercy:1},result:"The water closes over the inscription. Some bells are meant to sleep."}
+    ]},
+  {id:"e09",region:"swamp",title:"The Lost Pilgrim",text:"A blind pilgrim has wandered off the causeway. The water is rising around their knees.",
+    choices:[
+      {label:"Lead them to safety.",fx:{mercy:2,coins:20},result:"They thank you and press a worn silver coin into your hand. You cannot refuse it."},
+      {label:"Take their pack.",fx:{coins:30,crown:1},result:"They do not resist. Their hands keep reaching for a road that is no longer there."},
+      {label:"Point the way and go.",fx:{mercy:1},result:"You shout directions until their shape dissolves into the fog. It may have been enough."}
+    ]},
+  {id:"e10",region:"snow",title:"The Frozen Traveler",text:"A traveler sits frozen upright in the snow, as if resting. Their pack is intact.",
+    choices:[
+      {label:"Build a cairn for them.",fx:{mercy:2,fragments:1},result:"It takes an hour, but the stones hold against the wind. You leave the pack untouched."},
+      {label:"Take the pack.",fx:{coins:32,crown:1},result:"Inside are letters addressed to a family you will never meet. You take the silver and leave the letters."},
+      {label:"Sit beside them a while.",fx:{mercy:1,fragments:1},result:"You share their view of the white horizon. When you rise, your legs are stiff and your heart is lighter."}
+    ]},
+  {id:"e11",region:"snow",title:"Beneath the Aurora",text:"Green lights ripple across the sky. For a moment, the snow remembers the shape of a throne.",
+    choices:[
+      {label:"Swear to reclaim it.",fx:{crown:2,fragments:1},result:"Your voice does not echo in the snow. The aurora bends, as if listening."},
+      {label:"Swear to let it go.",fx:{mercy:2,fragments:1},result:"The lights seem to soften. Something tight in your chest finally loosens."},
+      {label:"Say nothing.",fx:{coins:20},result:"You watch until your face is numb. In the morning you find coins in your pocket, and you do not remember putting them there."}
+    ]},
+  {id:"e12",region:"snow",title:"The White Wolf",text:"A white wolf blocks the pass, ribs showing through its fur.",
+    choices:[
+      {label:"Share your food.",fx:{mercy:1,souvenir:"s23"},result:"It eats from your hand, then vanishes. A single fang remains in the snow where it stood."},
+      {label:"Draw your blade.",fx:{coins:24,crown:1},result:"It is over quickly. The pelt will buy supplies, but you do not sleep well."},
+      {label:"Back away slowly.",fx:{},result:"The wolf watches you leave. Neither of you is sure who spared whom."}
+    ]},
+  {id:"e13",region:"rift",title:"The Molten Forge",text:"An ancient forge still burns in the rock. A blade-shaped mold waits, empty.",
+    choices:[
+      {label:"Forge a blade.",fx:{coins:28,crown:1},result:"The blade comes out black and keen. You sell it to a caravan before the heat leaves it."},
+      {label:"Quench the forge.",fx:{mercy:1,fragments:1},result:"Steam fills the cavern. In the sudden dark, you see every sword this forge ever made, and forgive them."},
+      {label:"Offer a memory to the fire.",fx:{fragments:1,photo:"random"},result:"The flames take a shape you almost recognize. When they die, so does the memory, but a photograph remains."}
+    ]},
+  {id:"e14",region:"rift",title:"The Fire Spirit",text:"A figure of living flame rises from a fissure. It asks what you would burn.",
+    choices:[
+      {label:"Burn my grief.",fx:{mercy:2,fragments:1},result:"The spirit inclines its head. Something heavy leaves you, and something clear takes its place."},
+      {label:"Burn my enemies.",fx:{crown:2,coins:26},result:"The spirit laughs like a collapsing mine. You feel stronger, and a little less like yourself."},
+      {label:"Burn nothing.",fx:{fragments:1},result:"The spirit studies you for a long time, then sinks back into the earth. You keep all of it, even the pain."}
+    ]},
+  {id:"e15",region:"capital",title:"The Silent Square",text:"In the ruined square, a child's chalk drawing of the royal family still clings to a wall.",
+    choices:[
+      {label:"Kneel before it.",fx:{mercy:1,fragments:1},result:"The chalk is faded, but the drawn princess has your face. You leave a flower and a coin at her feet."},
+      {label:"Scrape it away.",fx:{crown:1,coins:22},result:"Under the drawing is a hidden niche. Inside, a handful of old coins and a letter that begins 'To whoever survives'."},
+      {label:"Draw a new sun beside it.",fx:{mercy:1,fragments:1},result:"When you finish, the square looks less like a grave. A child's laughter echoes somewhere you cannot see."}
+    ]},
+  {id:"e16",region:"any",title:"The Raven's Riddle",text:"The raven lands on your pack and speaks in a voice like dry leaves: 'What is heavier when carried alone?'",
+    choices:[
+      {label:"A crown.",fx:{crown:1,coins:20},result:"The raven clicks its beak. 'Then find someone to carry it with you.' It flies ahead."},
+      {label:"A name.",fx:{fragments:1},result:"The raven is silent for a long time. 'Yes,' it says at last. 'Yours most of all.'"},
+      {label:"A memory.",fx:{mercy:1,fragments:1},result:"'And lightest when shared,' the raven adds. It leaves a feather in your palm."}
+    ]},
+  {id:"e17",region:"any",title:"The Abandoned Camp",text:"An old campfire still smolders. A bedroll and a locked chest are half-buried in leaves.",
+    choices:[
+      {label:"Rest by the fire.",fx:{mercy:1,coins:14},result:"You wake rested for the first time in days. Someone has left a few coins by your boot."},
+      {label:"Break the chest.",fx:{coins:34,crown:1},result:"The lock gives way. Inside is a dead man's savings and a map with your capital circled in red."},
+      {label:"Leave it undisturbed.",fx:{fragments:1},result:"You add a log to the fire and move on. Some camps are waiting for people who never come back."}
+    ]},
+  {id:"e18",region:"any",title:"The Roadside Grave",text:"A wooden marker leans by the road. The name has worn away.",
+    choices:[
+      {label:"Leave a coin.",fx:{mercy:1,fragments:1},result:"The wind takes the coin and rolls it into the grass. You feel watched over rather than watched."},
+      {label:"Search the grave.",fx:{coins:26,crown:1},result:"You find a ring and a prayer book. You take the ring and put the book back where it belongs."},
+      {label:"Read the carvings.",fx:{fragments:1},result:"Beneath the worn name is a line in the old tongue: 'She went to find the dawn.' You copy it into your journal."}
+    ]}
+];
+
+const ENDINGS={
+  crown:{name:"THE CROWN REBORN",sub:"ENDING I · RESTORATION",
+    text:"Grim's hammer falls, Cooper's gears turn, and the first stone of a new wall is laid. She does not rebuild the old throne. She builds a long table, where the hungry can sit. The kingdom that rises is smaller, poorer, and far kinder. On clear mornings, the raven circles the highest tower, and the bells remember how to ring."},
+  pilgrim:{name:"THE ASHEN PILGRIM",sub:"ENDING II · THE OPEN ROAD",
+    text:"She leaves the throne to the snow. The crown's shards go into a leather pouch, and the pouch goes into a stranger's hands. Somewhere beyond the rift, a bard learns a new song. In every village she passes, a princess with silver hair becomes a story. Kingdoms fall. Stories do not."},
+  iron:{name:"THE IRON QUEEN",sub:"ENDING III · THE BURNING THRONE",
+    text:"The gates burn for three nights. When the smoke clears, she sits on a throne rebuilt from swords, and the world learns to call her queen. The borderlands are quiet. The roads are safe. No one sings in the capital anymore, and the raven does not come back."},
+  dawn:{name:"THE NAMELESS DAWN",sub:"TRUE ENDING · A NEW STORY",
+    text:"She sets the broken crown on the empty throne and walks out into the light. The capital does not need another monarch; it needs someone to remember. The photos, the relics, the names of the dead: she carries them to every corner of the world, and wherever she stops, people begin to build again. They never learn her name. They only learn her road.\n\n— THE END —"}
+};
+
+const ENDING_ORDER=["crown","pilgrim","iron","dawn"];
+
+/* ---------- state ---------- */
+const SAVE_KEY="ashes_crown_save_v2";
+function defaultState(){
+  return {
+    coins:60,fragments:0,day:1,
+    inv:{bread:3,fruit:2,ration:0,mead:0,jerky:0,stardust:0},
+    relics:{ward:true,compass:false,hourglass:false,feather:false,seal:false},
+    selected:[],relic:"ward",dest:"ash",
+    traveling:false,travelEnd:0,travelStart:0,travelDur:0,pending:null,
+    photos:[],souvenirs:[],chapters:[1],
+    friends:{smith:0,bard:0,witch:0,mechanic:0,raven:0},
+    visitor:null,
+    camp:{fire:0,tent:0,totem:0},
+    settings:{sound:true,speed:1},
+    endings:[],mercy:0,crown:0,log:[],regionsDone:[],tutorialDone:false
+  };
+}
+let save=defaultState();
+function loadSave(){
+  try{
+    const raw=readRawSave();if(!raw)return false;
+    const d=JSON.parse(raw);
+    save=Object.assign(defaultState(),d);
+    save.inv=Object.assign(defaultState().inv,d.inv||{});
+    save.relics=Object.assign(defaultState().relics,d.relics||{});
+    save.friends=Object.assign(defaultState().friends,d.friends||{});
+    save.camp=Object.assign(defaultState().camp,d.camp||{});
+    save.settings=Object.assign(defaultState().settings,d.settings||{});
+    if(!Array.isArray(save.selected))save.selected=[];
+    if(!Array.isArray(save.chapters)||!save.chapters.length)save.chapters=[1];
+    if(!Array.isArray(save.endings))save.endings=[];
+    if(!Array.isArray(save.log))save.log=[];
+    if(!Array.isArray(save.regionsDone))save.regionsDone=[];
+    return true;
+  }catch(e){return false;}
+}
+let loadSaveAvailable=false;
+function persist(){
+  const data=JSON.stringify(save);
+  try{localStorage.setItem(SAVE_KEY,data);}catch(e){}
+  // Fallback: window.name survives reloads even where file:// storage is ephemeral.
+  try{window.name="ASHES_SAVE:"+data;}catch(e){}
+}
+function readRawSave(){
+  let raw=null;
+  try{raw=localStorage.getItem(SAVE_KEY);}catch(e){}
+  if(!raw){
+    try{if(window.name&&window.name.indexOf("ASHES_SAVE:")===0)raw=window.name.slice(11);}catch(e){}
+  }
+  return raw;
+}
+
+/* ---------- derived values ---------- */
+const chapterOf=()=>clamp(1+Math.floor(save.fragments/3),1,8);
+const foodCap=()=>2+save.camp.tent;
+const luckBonus=()=>save.camp.totem*2;
+const coinBonus=()=>save.camp.fire*6;
+const unlocked=r=>chapterOf()>=r.unlock;
+const selCount=id=>save.selected.filter(x=>x===id).length;
+const photoById=id=>PHOTOS.find(p=>p.id===id);
+const souvenirById=id=>SOUVENIRS.find(s=>s.id===id);
+const regionById=id=>REGIONS.find(r=>r.id===id);
+const eventById=id=>EVENTS.find(e=>e.id===id);
+
+/* =========================================================================
+   PROCEDURAL PIXEL ART
+   ========================================================================= */
+const world=$("#world"),ctx=world.getContext("2d",{alpha:false});
+let VW=480,VH=270;
+function resize(){
+  const r=world.getBoundingClientRect();
+  const w=Math.max(320,Math.floor(r.width)),h=Math.max(240,Math.floor(r.height));
+  if(world.width!==w||world.height!==h){world.width=w;world.height=h;}
+}
+function setViewport(rect){
+  const wr=world.getBoundingClientRect();
+  const scale=rect.height/270;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,world.width,world.height);
+  ctx.setTransform(scale,0,0,scale,rect.left-wr.left,rect.top-wr.top);
+  ctx.imageSmoothingEnabled=false;
+  VW=rect.width/scale;VH=270;
+}
+window.addEventListener("resize",resize);
+
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
+function poly(points,c){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();ctx.fill();}
+function disc(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+
+/* Characters are drawn once into small offscreen canvases with smooth shapes,
+   then blitted with nearest-neighbour scaling. This gives crisp, deliberately
+   composed art that stays consistent with the pixel scenery. */
+function buildPrincessArt(){
+  const c=document.createElement("canvas");c.width=34;c.height=58;
+  const g=c.getContext("2d");
+  // travelling cloak, behind the figure
+  g.fillStyle="#2b1e33";g.beginPath();g.moveTo(12,21);
+  g.bezierCurveTo(4,26,2,40,3,54);g.lineTo(9,56);
+  g.quadraticCurveTo(12,44,15,31);g.lineTo(19,21);g.closePath();g.fill();
+  g.fillStyle="#493352";g.beginPath();g.moveTo(12,22);
+  g.bezierCurveTo(7,28,5,41,6,53);g.lineTo(8,54);
+  g.quadraticCurveTo(11,42,14,29);g.closePath();g.fill();
+  g.strokeStyle="#c3a052";g.lineWidth=1;g.beginPath();
+  g.moveTo(12,22);g.bezierCurveTo(6,29,4,42,5,53);g.stroke();
+  // hair behind the face
+  g.fillStyle="#8e8998";g.beginPath();g.ellipse(17,13,9,11,0,0,7);g.fill();
+  g.fillStyle="#bdb8c4";g.beginPath();g.ellipse(16,12,8,10,0,0,7);g.fill();
+  // face
+  g.fillStyle="#efc39b";g.beginPath();g.ellipse(18,14,6,8,0,0,7);g.fill();
+  g.fillStyle="rgba(150,95,70,.26)";g.beginPath();g.ellipse(21,15,3,7,0,0,7);g.fill();
+  g.fillStyle="#d7a37f";g.fillRect(16,20,4,4);
+  // bodice and sleeves
+  g.fillStyle="#62406d";g.beginPath();g.moveTo(13,22);g.lineTo(23,22);g.lineTo(24,33);g.lineTo(12,33);g.closePath();g.fill();
+  g.fillStyle="#7b5382";g.beginPath();g.moveTo(13,22);g.lineTo(18,22);g.lineTo(18,33);g.lineTo(12,33);g.closePath();g.fill();
+  g.strokeStyle="#53375b";g.lineWidth=3;g.lineCap="round";
+  g.beginPath();g.moveTo(14,24);g.lineTo(11,35);g.stroke();
+  g.beginPath();g.moveTo(22,24);g.lineTo(25,33);g.stroke();
+  // skirt
+  g.fillStyle="#523659";g.beginPath();g.moveTo(12,32);g.lineTo(24,32);
+  g.quadraticCurveTo(28,45,29,54);g.lineTo(7,54);g.quadraticCurveTo(8,43,12,32);g.closePath();g.fill();
+  g.strokeStyle="#3c2745";g.lineWidth=1;
+  g.beginPath();g.moveTo(16,35);g.lineTo(14,53);g.moveTo(21,35);g.lineTo(23,53);g.stroke();
+  g.strokeStyle="#c3a052";g.beginPath();g.moveTo(7,53);g.lineTo(29,53);g.stroke();
+  g.fillStyle="#c3a052";g.fillRect(12,31,12,2);
+  g.fillStyle="#f2d988";g.fillRect(17,31,3,2);
+  // fringe and braid
+  g.fillStyle="#d8d3dd";g.beginPath();g.moveTo(11,10);g.quadraticCurveTo(18,5,25,10);
+  g.quadraticCurveTo(22,15,18,15);g.quadraticCurveTo(13,14,11,10);g.fill();
+  g.fillStyle="#f1edf2";g.beginPath();g.moveTo(12,9);g.quadraticCurveTo(17,6,22,9);
+  g.quadraticCurveTo(17,8,12,9);g.fill();
+  for(let i=0;i<5;i++){g.fillStyle=i%2?"#b9b4c0":"#ded9e3";g.beginPath();g.ellipse(10-i*.3,19+i*4,2.6,3,0,0,7);g.fill();}
+  g.fillStyle="#c3a052";g.fillRect(7,37,4,2);
+  // circlet
+  g.strokeStyle="#e8c86a";g.lineWidth=1.5;g.beginPath();g.moveTo(12,10);g.quadraticCurveTo(18,6,24,10);g.stroke();
+  g.fillStyle="#f7e6a8";g.beginPath();g.moveTo(18,6);g.lineTo(20,9);g.lineTo(18,12);g.lineTo(16,9);g.closePath();g.fill();
+  // face details
+  g.fillStyle="#2a2230";g.fillRect(14,14,1,2);g.fillRect(20,14,1,2);
+  g.fillStyle="#a86a68";g.fillRect(18,18,2,1);
+  // hands and lantern
+  g.fillStyle="#efc39b";g.beginPath();g.arc(25,34,2,0,7);g.fill();
+  const glow=g.createRadialGradient(10,36,1,10,36,9);
+  glow.addColorStop(0,"rgba(255,205,120,.5)");glow.addColorStop(1,"rgba(255,205,120,0)");
+  g.fillStyle=glow;g.fillRect(1,27,19,18);
+  g.fillStyle="#efc39b";g.beginPath();g.arc(10,36,2,0,7);g.fill();
+  g.strokeStyle="#c3a052";g.lineWidth=1;g.beginPath();g.arc(10,36,3,0,7);g.stroke();
+  // boots
+  g.fillStyle="#2a2030";
+  g.beginPath();g.moveTo(12,54);g.lineTo(16,54);g.lineTo(16,58);g.lineTo(11,58);g.closePath();g.fill();
+  g.beginPath();g.moveTo(20,54);g.lineTo(24,54);g.lineTo(25,58);g.lineTo(20,58);g.closePath();g.fill();
+  return c;
+}
+function buildRavenArt(){
+  const c=document.createElement("canvas");c.width=20;c.height=18;
+  const g=c.getContext("2d");
+  g.fillStyle="#141019";g.beginPath();g.ellipse(10,11,6,6,0,0,7);g.fill();
+  g.fillStyle="#2c2636";g.beginPath();g.moveTo(5,12);g.quadraticCurveTo(9,7,15,11);
+  g.quadraticCurveTo(12,16,6,15);g.closePath();g.fill();
+  g.fillStyle="#454b5b";g.beginPath();g.moveTo(7,12);g.quadraticCurveTo(10,9,14,12);
+  g.quadraticCurveTo(11,14,8,14);g.closePath();g.fill();
+  g.fillStyle="#141019";g.beginPath();g.arc(14,7,4,0,7);g.fill();
+  g.fillStyle="#a33b4a";g.fillRect(11,9,4,2);
+  g.fillStyle="#e8c86a";g.fillRect(14,6,2,2);
+  g.fillStyle="#d9cfae";g.beginPath();g.moveTo(17,7);g.lineTo(20,8);g.lineTo(17,9);g.closePath();g.fill();
+  g.fillStyle="#141019";g.beginPath();g.moveTo(5,14);g.lineTo(1,17);g.lineTo(7,16);g.closePath();g.fill();
+  return c;
+}
+const ART={princess:buildPrincessArt(),raven:buildRavenArt()};
+function drawArt(g,which,x,y,scale,flip){
+  const c=ART[which];
+  g.save();
+  if(flip){g.translate(x+c.width*scale,y);g.scale(-scale,scale);}
+  else{g.translate(x,y);g.scale(scale,scale);}
+  g.imageSmoothingEnabled=false;
+  g.drawImage(c,0,0);
+  g.restore();
+}
+
+let particles=[];
+function seedParticles(theme,n){
+  particles=[];const R=mulberry32(theme.length*7919+n);
+  for(let i=0;i<n;i++)particles.push({x:R()*VW,y:R()*VH,s:.4+R()*1.4,v:.2+R()*.8,p:R()*6.28,a:.3+R()*.7});
+}
+function drawParticles(t,theme,speed){
+  const c=THEMES[theme].particle;
+  for(const p of particles){
+    let x=p.x,y=p.y;
+    if(theme==="snow"||theme==="ash"||theme==="rift"){y=(p.y+t*p.v*speed*10)%VH;x=p.x+Math.sin(t*.6+p.p)*8;}
+    else if(theme==="swamp"){x=p.x+Math.sin(t*.5+p.p)*14;y=p.y+Math.cos(t*.4+p.p)*7;}
+    else{x=p.x+Math.sin(t*.3+p.p)*6;y=p.y+Math.cos(t*.25+p.p)*5;}
+    ctx.globalAlpha=p.a*(.55+.45*Math.sin(t*2+p.p));
+    rect(x,y,p.s,p.s,c);
+  }
+  ctx.globalAlpha=1;
+}
+function shade(hex,amt){
+  const n=parseInt(hex.slice(1),16);const r=(n>>16)+amt,g=((n>>8)&255)+amt,b=(n&255)+amt;
+  return "rgb("+clamp(r,0,255)+","+clamp(g,0,255)+","+clamp(b,0,255)+")";
+}
+function drawSky(theme,t,w,h){
+  const T=THEMES[theme];
+  const g=ctx.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,T.skyTop);g.addColorStop(1,T.skyBot);
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  const R=mulberry32(theme.length*1301);
+  for(let i=0;i<48;i++){
+    const sx=R()*w,sy=R()*h*.62,ss=R()<.85?1:2;
+    ctx.globalAlpha=(.25+.55*Math.abs(Math.sin(t*.7+i)))*(theme==="rift"?.3:1);
+    rect(sx,sy,ss,ss,"#e8e2f5");
+  }
+  ctx.globalAlpha=1;
+  if(theme!=="rift"){
+    const mx=w*.78,my=h*.2;
+    disc(mx,my,15,"rgba(232,220,192,.08)");disc(mx,my,10,"#d9d2c0");disc(mx-3,my-2,2,"#bdb6a8");disc(mx+4,my+3,1.5,"#bdb6a8");
+  }
+  const gy=h*T.groundY;
+  poly([[0,gy],[0,gy-26],[w*.1,gy-44],[w*.2,gy-20],[w*.32,gy-58],[w*.45,gy-24],[w*.55,gy-50],[w*.68,gy-18],[w*.8,gy-54],[w*.92,gy-28],[w,gy-42],[w,gy]],T.mtn);
+  poly([[0,gy],[0,gy-12],[w*.15,gy-28],[w*.3,gy-8],[w*.48,gy-24],[w*.64,gy-6],[w*.8,gy-22],[w,gy-10],[w,gy]],shade(T.mtn,10));
+}
+function drawGround(theme,w,h){
+  const T=THEMES[theme],gy=h*T.groundY;
+  rect(0,gy,w,h-gy,T.ground);
+  rect(0,gy,w,2,shade(T.ground,18));
+  const R=mulberry32(theme.length*321);
+  for(let i=0;i<40;i++){
+    const x=R()*w,y=gy+4+R()*(h-gy-4),s=R()<.7?1:2;
+    rect(x,y,s,s,shade(T.ground,(R()*20-10)|0));
+  }
+}
+function drawCampDecor(t,w,h){
+  const gy=h*THEMES.camp.groundY;
+  const tx=w*.78,ty=gy-46;
+  poly([[tx-34,gy],[tx,ty],[tx+34,gy]],"#4a3b46");
+  poly([[tx-34,gy],[tx,ty],[tx,gy]],"#5b4956");
+  poly([[tx,ty],[tx+8,gy+1],[tx-8,gy+1]],"#1c1624");
+  rect(w*.12,gy-6,46,8,"#3a2c2a");rect(w*.12,gy-6,46,2,"#4d3b37");
+  rect(w*.05,gy-42,10,42,"#3a3448");rect(w*.04,gy-45,12,4,"#4a4458");
+  rect(w*.93,gy-34,9,34,"#3a3448");rect(w*.92,gy-37,11,4,"#4a4458");
+  const fx=w*.42,fy=gy-3;
+  rect(fx-16,fy,32,4,"#4a382c");
+  const fl=1+Math.sin(t*7)*.18;
+  poly([[fx-9,fy],[fx,fy-22*fl],[fx+9,fy]],"#a33b2a");
+  poly([[fx-6,fy],[fx,fy-16*fl],[fx+6,fy]],"#e07b32");
+  poly([[fx-3,fy],[fx,fy-9*fl],[fx+3,fy]],"#f7d67a");
+  disc(fx,fy-2,16,"rgba(232,123,50,.09)");
+  drawArt(ctx,"princess",fx+24,gy-75,1.28,false);
+  drawArt(ctx,"raven",w*.2,gy-30,1.45,false);
+}
+function drawRegionDecor(theme,t,w,h,groundY){
+  const gy=h*(groundY||THEMES[theme].groundY);
+  const acc=THEMES[theme].accent;
+  if(theme==="ash"){
+    for(let i=0;i<7;i++){const x=(i*.17+.05)*w;rect(x,gy-30-(i%3)*10,3,30+(i%3)*10,"#2a2228");rect(x-6,gy-30-(i%3)*10,15,2,"#2a2228");}
+  }else if(theme==="waste"){
+    for(let i=0;i<5;i++){const x=(i*.22+.08)*w;poly([[x,gy],[x+7,gy-20-(i%2)*10],[x+14,gy]],"#3a2a26");}
+    disc(w*.2,gy-6,5,acc);
+  }else if(theme==="swamp"){
+    for(let i=0;i<4;i++){const x=(i*.27+.1)*w;rect(x,gy-40,4,40,"#25362e");rect(x-8,gy-40,20,2,"#25362e");}
+    rect(0,gy+2,w,4,"rgba(60,110,90,.45)");
+  }else if(theme==="snow"){
+    for(let i=0;i<6;i++){const x=(i*.19+.05)*w;poly([[x,gy],[x+8,gy-26-(i%3)*8],[x+16,gy]],"#7d95a6");poly([[x+4,gy-22],[x+8,gy-40-(i%3)*6],[x+12,gy-22]],"#9fc5d6");}
+  }else if(theme==="rift"){
+    for(let i=0;i<5;i++){const x=(i*.23+.06)*w;poly([[x,gy],[x+12,gy-24-(i%2)*14],[x+24,gy]],"#2e1a18");}
+    poly([[w*.35,gy],[w*.42,gy-16],[w*.5,gy]],"#e85f2a");poly([[w*.4,gy],[w*.45,gy-9],[w*.5,gy]],"#ffd07a");
+    ctx.globalAlpha=.12;rect(0,gy-30,w,30,acc);ctx.globalAlpha=1;
+  }else if(theme==="capital"){
+    for(let i=0;i<7;i++){
+      const x=(i*.15+.03)*w,hh=30+(i%3)*18;
+      rect(x,gy-hh,12,hh,"#27253c");rect(x-2,gy-hh-4,16,4,"#353254");
+      for(let k=0;k<3;k++)rect(x+3,gy-hh+8+k*10,3,5,"#433f63");
+    }
+    poly([[w*.45,gy],[w*.45,gy-46],[w*.55,gy-46],[w*.55,gy]],"#312e4a");
+  }
+}
+function drawPrincessWalk(t,w,h){
+  const gy=h*THEMES.camp.groundY;
+  const x=w*.5+Math.sin(t*.7)*w*.16;
+  const bob=Math.round(Math.sin(t*6)*1);
+  drawArt(ctx,"princess",x-22,gy-75+bob,1.28,Math.cos(t*.7)<0);
+  drawArt(ctx,"raven",x+26+Math.sin(t*1.3)*14,gy-32+Math.sin(t*2)*5,1.4,Math.cos(t*1.3)<0);
+}
+
+let screenMode="title",particleKey="";
+function drawWorld(now){
+  const t=now/1000;
+  resize();
+  if(screenMode==="game"&&$("#screen-game").classList.contains("on")){
+    const stage=document.querySelector(".stage");
+    if(stage)setViewport(stage.getBoundingClientRect());
+  }else{
+    setViewport(world.getBoundingClientRect());
+  }
+  if(screenMode==="title"){
+    if(particleKey!=="capital"){seedParticles("capital",40);particleKey="capital";}
+    drawSky("capital",t*.6,VW,VH);drawGround("capital",VW,VH);drawRegionDecor("capital",t*.6,VW,VH);
+    drawParticles(t*.6,"capital",1);
+    if(VW/VH>1.0){
+      drawArt(ctx,"princess",VW*.14,VH*.47,1.4,false);
+      drawArt(ctx,"raven",VW*.26,VH*.39,1.5,false);
+    }
+  }else if(save.traveling){
+    const region=regionById(save.dest);
+    if(particleKey!==region.theme){seedParticles(region.theme,42);particleKey=region.theme;}
+    drawSky(region.theme,t,VW,VH);drawGround(region.theme,VW,VH);
+    drawRegionDecor(region.theme,t,VW,VH);drawParticles(t,region.theme,1);
+    drawPrincessWalk(t,VW,VH);
+  }else{
+    if(particleKey!=="camp"){seedParticles("camp",34);particleKey="camp";}
+    drawSky("camp",t*.5,VW,VH);drawGround("camp",VW,VH);drawCampDecor(t,VW,VH);drawParticles(t,"camp",.55);
+  }
+  requestAnimationFrame(drawWorld);
+}
+
+/* photo scene renderer (album thumbnails) */
+function drawPhotoScene(c,p,w,h){
+  const g=c.getContext("2d");c.width=w;c.height=h;g.imageSmoothingEnabled=false;
+  const R=mulberry32(parseInt(p.id.slice(1),10)*991),T=THEMES[p.r];
+  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,T.skyTop);gr.addColorStop(1,T.skyBot);g.fillStyle=gr;g.fillRect(0,0,w,h);
+  for(let i=0;i<22;i++){g.fillStyle="rgba(232,226,245,"+(.2+.5*R())+")";g.fillRect(R()*w,R()*h*.6,R()<.8?1:2,1);}
+  const gy=h*.72;
+  g.fillStyle=T.mtn;g.beginPath();g.moveTo(0,gy);g.lineTo(0,gy-10-R()*12);g.lineTo(w*.25,gy-22-R()*14);g.lineTo(w*.5,gy-8);g.lineTo(w*.75,gy-26-R()*10);g.lineTo(w,gy-12);g.lineTo(w,gy);g.fill();
+  g.fillStyle=T.ground;g.fillRect(0,gy,w,h-gy);
+  const v=p.v;
+  g.fillStyle=shade(T.ground,14);
+  if(v===0){for(let i=0;i<4;i++){const x=(i*.28+.06)*w;g.fillRect(x,gy-18-R()*8,3,18+R()*8);}}
+  else if(v===1){g.fillStyle="#3a3448";g.fillRect(w*.12,gy-30,6,30);g.fillRect(w*.8,gy-24,5,24);}
+  else if(v===2){g.fillStyle=T.accent;g.globalAlpha=.5;g.beginPath();g.arc(w*.72,gy-8,10,0,7);g.fill();g.globalAlpha=1;}
+  else if(v===3){g.fillStyle=T.accent;g.globalAlpha=.35;g.fillRect(0,gy-16,w,16);g.globalAlpha=1;}
+  else if(v===4){g.fillStyle="#2a2438";g.fillRect(w*.62,gy-34,16,34);g.fillRect(w*.6,gy-38,20,4);}
+  const px=Math.round(w*(.28+R()*.14)),py=Math.round(gy-31);
+  drawArt(g,"princess",px-4,gy-58,1.05,false);
+  g.strokeStyle="rgba(232,200,106,.5)";g.lineWidth=1;g.strokeRect(1,1,w-2,h-2);
+}
+
+/* ending illustration */
+function drawEndingScene(c,id,w,h){
+  const g=c.getContext("2d");c.width=w;c.height=h;g.imageSmoothingEnabled=false;
+  const pal={
+    crown:{top:"#2a1d33",bot:"#c88a52",sun:"#ffe6a8",mtn:"#3a2a3a",ground:"#2e2230"},
+    pilgrim:{top:"#1a2630",bot:"#7a8f8a",sun:"#dfe8e0",mtn:"#2e3c42",ground:"#33413c"},
+    iron:{top:"#1c1116",bot:"#8a2f28",sun:"#ff9a5a",mtn:"#2a1618",ground:"#241416"},
+    dawn:{top:"#1a2438",bot:"#8fc5c0",sun:"#fff2c8",mtn:"#2c3a4a",ground:"#2a3640"}
+  }[id]||{top:"#1a2438",bot:"#555",sun:"#eee",mtn:"#333",ground:"#222"};
+  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,pal.top);gr.addColorStop(1,pal.bot);g.fillStyle=gr;g.fillRect(0,0,w,h);
+  const R=mulberry32(w*7+id.length*13);
+  for(let i=0;i<40;i++){g.fillStyle="rgba(240,236,220,"+(.15+.4*R())+")";g.fillRect(R()*w,R()*h*.5,R()<.8?1:2,1);}
+  const gy=h*.76;
+  if(id==="crown"){
+    // rebuilt tower with warm windows
+    g.fillStyle=pal.mtn;g.beginPath();g.moveTo(0,gy);g.lineTo(w*.2,gy-24);g.lineTo(w*.42,gy-8);g.lineTo(w*.62,gy-30);g.lineTo(w*.8,gy-12);g.lineTo(w,gy-28);g.lineTo(w,gy);g.fill();
+    g.fillStyle="#4a3a44";g.fillRect(w*.62,gy-62,26,62);g.fillStyle="#5a4650";g.fillRect(w*.6,gy-68,30,6);
+    for(let i=0;i<2;i++)for(let j=0;j<2;j++){g.fillStyle="#ffd98a";g.fillRect(w*.62+6+i*12,gy-52+j*20,5,7);}
+    g.fillStyle="#e8c86a";g.fillRect(w*.635,gy-78,1,10);g.fillRect(w*.66,gy-78,1,10);g.fillRect(w*.685,gy-78,1,10);
+  }else if(id==="pilgrim"){
+    g.fillStyle=pal.mtn;g.beginPath();g.moveTo(0,gy);g.lineTo(w*.3,gy-18);g.lineTo(w*.55,gy-6);g.lineTo(w*.8,gy-22);g.lineTo(w,gy-10);g.lineTo(w,gy);g.fill();
+    g.fillStyle=pal.ground;g.fillRect(0,gy,w,h-gy);
+    g.fillStyle="#c9b894";g.beginPath();g.moveTo(w*.42,gy);g.lineTo(w*.58,gy);g.lineTo(w*.7,h);g.lineTo(w*.3,h);g.fill();
+    g.globalAlpha=.2;g.fillStyle="#fff";g.fillRect(w*.47,gy,2,h-gy);g.globalAlpha=1;
+  }else if(id==="iron"){
+    g.fillStyle=pal.mtn;g.beginPath();g.moveTo(0,gy);g.lineTo(w*.18,gy-30);g.lineTo(w*.36,gy-10);g.lineTo(w*.56,gy-36);g.lineTo(w*.74,gy-12);g.lineTo(w,gy-32);g.lineTo(w,gy);g.fill();
+    g.fillStyle="#1a0e10";g.fillRect(w*.4,gy-48,34,48);g.beginPath();g.moveTo(w*.4,gy-48);g.lineTo(w*.457,gy-62);g.lineTo(w*.514,gy-48);g.fill();
+    g.globalAlpha=.35;g.fillStyle="#ff6a3a";g.fillRect(0,gy-8,w,8);g.globalAlpha=1;
+    for(let i=0;i<7;i++){g.fillStyle="#e88a4a";g.fillRect(R()*w,gy-16-R()*20,1,4);}
+  }else{
+    // true dawn: big sun and rays
+    g.fillStyle=pal.sun;g.globalAlpha=.25;g.beginPath();g.arc(w*.5,gy-10,60,0,7);g.fill();g.globalAlpha=1;
+    g.fillStyle=pal.sun;g.beginPath();g.arc(w*.5,gy-10,18,0,7);g.fill();
+    g.fillStyle=pal.mtn;g.beginPath();g.moveTo(0,gy);g.lineTo(w*.16,gy-20);g.lineTo(w*.3,gy-6);g.lineTo(w*.46,gy-24);g.lineTo(w*.6,gy-8);g.lineTo(w*.78,gy-18);g.lineTo(w,gy-6);g.lineTo(w,gy);g.fill();
+    for(let i=0;i<8;i++){const a=Math.PI+ i*(Math.PI/7);g.strokeStyle="rgba(255,242,200,.18)";g.lineWidth=2;g.beginPath();g.moveTo(w*.5,gy-10);g.lineTo(w*.5+Math.cos(a)*w,gy-10+Math.sin(a)*w*.5);g.stroke();}
+  }
+  g.fillStyle=pal.ground;g.fillRect(0,gy,w,h-gy);
+  for(let i=0;i<26;i++){g.fillStyle="rgba(0,0,0,.12)";g.fillRect(R()*w,gy+R()*(h-gy),2,1);}
+  // princess silhouette / sprite
+  drawArt(g,"princess",w*.29,gy-82,1.45,false);
+  drawArt(g,"raven",w*.4,gy-32,1.4,false);
+  g.strokeStyle="rgba(232,200,106,.5)";g.lineWidth=1;g.strokeRect(1,1,w-2,h-2);
+}
+
+/* =========================================================================
+   GAME LOGIC
+   ========================================================================= */
+let currentEnding=null;
+function setScreen(name){
+  screenMode=name;
+  $("#screen-title").classList.toggle("on",name==="title");
+  $("#screen-game").classList.toggle("on",name==="game");
+  if(name==="title"){
+    $("#btnContinue").textContent=loadSaveAvailable?"Continue Journey":"No Save";
+    $("#btnContinue").disabled=!loadSaveAvailable;
+    Sound.setMood("home");
+  }else Sound.setMood(save.traveling?"travel":"home");
+  refreshUI();
+}
+function showToast(msg,ms=1900){
+  const el=$("#toast");el.textContent=msg;el.classList.add("on");
+  clearTimeout(showToast._t);showToast._t=setTimeout(()=>el.classList.remove("on"),ms);
+}
+function addLog(text){
+  save.log.unshift({d:save.day,t:text});
+  if(save.log.length>40)save.log.length=40;
+}
+function checkChapters(){
+  let added=false;
+  while(save.chapters.length<chapterOf()&&save.chapters.length<8){save.chapters.push(save.chapters.length+1);added=true;}
+  return added;
+}
+function checkRegionCompletion(){
+  REGIONS.forEach(r=>{
+    if(!unlocked(r)||save.regionsDone.includes(r.id))return;
+    const rp=PHOTOS.filter(p=>p.r===r.id),rs=SOUVENIRS.filter(s=>s.r===r.id);
+    const full=rp.every(p=>save.photos.includes(p.id))&&rs.every(s=>save.souvenirs.includes(s.id));
+    if(full){
+      save.regionsDone.push(r.id);
+      save.coins+=50;save.fragments+=1;
+      const newCh=checkChapters();
+      Sound.sfx("level");
+      addLog("The "+r.name+" collection is complete. A new page turns.");
+      setTimeout(()=>showToast("Region complete: "+r.name+" — +50 Silver, +1 Shard.",3200),900);
+      if(newCh)setTimeout(()=>showToast("A new chapter of memory has opened.",3000),1700);
+    }
+  });
+}
+
+function addFood(id){
+  if(save.traveling)return;
+  if(save.selected.length>=foodCap()){showToast("Your pack is full. Upgrade the tent to carry more.");Sound.sfx("error");return;}
+  if(selCount(id)>=save.inv[id]){showToast("No more "+FOODS[id].name+".");Sound.sfx("error");return;}
+  save.selected.push(id);Sound.sfx("click");refreshUI();
+}
+function removeFood(id){
+  if(save.traveling)return;
+  const i=save.selected.lastIndexOf(id);
+  if(i>=0){save.selected.splice(i,1);Sound.sfx("click");refreshUI();}
+}
+function rollEvents(region){
+  const pool=EVENTS.filter(e=>e.region==="any"||e.region===region);
+  const out=[];
+  let n=chance(.62)?1:0;
+  if(n&&chance(.22))n=2;
+  if(region==="capital"&&chance(.4))n=Math.max(n,1);
+  for(let i=0;i<n&&pool.length;i++){
+    const e=pick(pool);
+    if(!out.includes(e.id))out.push(e.id);
+  }
+  return out;
+}
+function startTravel(){
+  if(save.traveling)return;
+  const r=regionById(save.dest);
+  if(!unlocked(r)){showToast("This region is not unlocked yet.");return;}
+  if(save.selected.length===0){showToast("Pack at least one provision.");Sound.sfx("error");return;}
+  save.selected.forEach(id=>save.inv[id]--);
+  let luck=luckBonus();
+  save.selected.forEach(id=>luck+=FOODS[id].luck);
+  const rel=save.relic;
+  if(rel&&save.relics[rel])luck+=RELICS[rel].luck;
+  let dur=r.time;
+  save.selected.forEach(id=>dur+=FOODS[id].time);
+  if(rel==="hourglass")dur+=RELICS.hourglass.time;
+  dur=clamp(dur,8,90)*(save.settings.speed===2?.65:save.settings.speed===3?.4:1);
+  const pool=PHOTOS.filter(p=>p.r===r.id);
+  const nPhoto=clamp(1+Math.floor(luck/4)+(chance(.35)?1:0),1,3);
+  const photos=[];
+  const weighted=[];
+  pool.forEach(p=>{const w=p.rare===1?10:p.rare===2?5:2;for(let i=0;i<w;i++)weighted.push(p.id);});
+  for(let i=0;i<nPhoto;i++){const id=pick(weighted);if(!photos.includes(id))photos.push(id);}
+  const sPool=SOUVENIRS.filter(s=>s.r===r.id);
+  const nSouv=clamp(Math.floor(luck/3)+(chance(.5)?1:0)+(rel==="feather"?1:0),0,3);
+  const souvenirs=[];
+  const sw=[];sPool.forEach(s=>{const w=s.rare===1?10:s.rare===2?5:2;for(let i=0;i<w;i++)sw.push(s.id);});
+  for(let i=0;i<nSouv;i++){const id=pick(sw);if(!souvenirs.includes(id))souvenirs.push(id);}
+  const coins=Math.round((8+r.time*.28+luck*2+coinBonus())*(.85+Math.random()*.4));
+  let fragments=0;
+  if(chance(.45+luck*.03))fragments=1;
+  if(chance(luck*.02))fragments++;
+  if(rel==="seal"&&chance(.5))fragments++;
+  const events=rollEvents(r.id);
+  save.pending={photos,souvenirs,coins,fragments,region:r.id,events,eventIndex:0,eventResult:null,newPhotos:[],newSouvenirs:[],newChapter:false};
+  save.selected=[];save.traveling=true;save.travelStart=Date.now();save.travelDur=dur*1000;save.travelEnd=Date.now()+dur*1000;
+  addLog("Set out for the "+r.name+".");
+  Sound.sfx("start");Sound.setMood(r.id==="rift"||r.id==="capital"?"danger":"travel");
+  showToast("The princess sets out for the "+r.name+".");
+  persist();refreshUI();
+}
+function finishTravel(){
+  const p=save.pending;if(!p)return;
+  save.traveling=false;save.day++;
+  const newPhotos=[],newSouv=[];
+  p.photos.forEach(id=>{if(!save.photos.includes(id)){save.photos.push(id);newPhotos.push(id);}});
+  p.souvenirs.forEach(id=>{if(!save.souvenirs.includes(id)){save.souvenirs.push(id);newSouv.push(id);}});
+  save.coins+=p.coins;save.fragments+=p.fragments;
+  const newCh=checkChapters();
+  checkRegionCompletion();
+  save.visitor=null;
+  if(chance(.55))save.visitor=pick(NPCS.map(n=>n.id));
+  addLog("Returned from the "+regionById(p.region).name+". Found "+(p.photos.length+p.souvenirs.length)+" keepsakes.");
+  Sound.setMood("home");
+  if(newPhotos.length||newSouv.length)Sound.sfx("discover");
+  if(newCh)setTimeout(()=>Sound.sfx("level"),500);
+  save.pending.newPhotos=newPhotos;save.pending.newSouvenirs=newSouv;save.pending.newChapter=newCh;
+  persist();refreshUI();
+  if(p.events&&p.events.length){openModal("event");}
+  else openResult();
+}
+function hurry(){
+  if(!save.traveling)return;
+  const cost=5;
+  if(save.coins<cost){showToast("Not enough silver.");Sound.sfx("error");return;}
+  save.coins-=cost;save.travelEnd=Math.max(Date.now()+1000,save.travelEnd-8000);
+  Sound.sfx("coin");persist();refreshUI();showToast("You spend 5 Silver. The road shortens.");
+}
+function talkVisitor(){
+  if(!save.visitor)return;
+  const id=save.visitor,n=NPCS.find(n=>n.id===id);
+  save.friends[id]=(save.friends[id]||0)+1;
+  const lv=clamp(Math.floor(save.friends[id]/2)+1,1,5);
+  const gain=8+lv*4;
+  save.coins+=gain;
+  let extra="";
+  if(save.friends[id]%3===0){
+    const pool=SOUVENIRS.filter(s=>!save.souvenirs.includes(s.id));
+    if(pool.length){const s=pick(pool);save.souvenirs.push(s.id);extra=" and a relic: "+s.n+".";}
+  }
+  addLog(n.n.split(",")[0]+" visited the camp.");
+  checkRegionCompletion();
+  save.visitor=null;Sound.sfx("gift");persist();refreshUI();
+  showToast(n.n.split(",")[0]+" visits: friendship +1, +"+gain+" Silver"+extra,2600);
+}
+function buyFood(id){
+  const f=FOODS[id];
+  if(save.coins<f.price){showToast("Not enough silver.");Sound.sfx("error");return;}
+  save.coins-=f.price;save.inv[id]++;Sound.sfx("coin");persist();refreshUI();showToast("Bought "+f.name+".");
+}
+function buyRelic(id){
+  const r=RELICS[id];
+  if(save.relics[id])return;
+  if(save.coins<r.price){showToast("Not enough silver.");Sound.sfx("error");return;}
+  save.coins-=r.price;save.relics[id]=true;Sound.sfx("level");persist();refreshUI();showToast("Obtained the ward: "+r.name+".");
+}
+function applyFx(fx,region){
+  const gains=[];
+  if(fx.coins){save.coins=Math.max(0,save.coins+fx.coins);gains.push((fx.coins>0?"+":"")+fx.coins+" Silver");}
+  if(fx.fragments){save.fragments+=fx.fragments;gains.push("+"+fx.fragments+" Memory Shard"+(fx.fragments>1?"s":""));}
+  if(fx.mercy){save.mercy+=fx.mercy;gains.push("Mercy +"+fx.mercy);}
+  if(fx.crown){save.crown+=fx.crown;gains.push("Crown +"+fx.crown);}
+  if(fx.souvenir){
+    let s=null;
+    if(fx.souvenir==="random"){
+      const pool=SOUVENIRS.filter(x=>x.r===region&&!save.souvenirs.includes(x.id));
+      if(pool.length)s=pick(pool);
+    }else s=souvenirById(fx.souvenir);
+    if(s&&!save.souvenirs.includes(s.id)){save.souvenirs.push(s.id);gains.push("Relic: "+s.n);}
+  }
+  if(fx.photo){
+    let p=null;
+    if(fx.photo==="random"){
+      const pool=PHOTOS.filter(x=>x.r===region&&!save.photos.includes(x.id));
+      if(pool.length)p=pick(pool);
+    }else p=photoById(fx.photo);
+    if(p&&!save.photos.includes(p.id)){save.photos.push(p.id);gains.push("Photo: "+p.n);}
+  }
+  if(fx.friend){save.friends[fx.friend]=(save.friends[fx.friend]||0)+1;gains.push("Friendship +1");}
+  const newCh=checkChapters();
+  if(newCh)setTimeout(()=>showToast("A new chapter of memory has opened.",2600),700);
+  checkRegionCompletion();
+  return gains;
+}
+function chooseEvent(idx){
+  const p=save.pending;if(!p)return;
+  const ev=eventById(p.events[p.eventIndex]);if(!ev)return;
+  const ch=ev.choices[idx];if(!ch)return;
+  const gains=applyFx(ch.fx,ev.region);
+  p.eventResult={text:ch.result,gains};
+  addLog(ev.title+": "+ch.result);
+  Sound.sfx("discover");persist();renderModal();
+}
+function continueEvent(){
+  const p=save.pending;if(!p)return;
+  p.eventIndex++;p.eventResult=null;
+  if(p.eventIndex<p.events.length){renderModal();}
+  else openResult();
+}
+function openResult(){
+  if(!save.pending)return;
+  openModal("result");
+}
+function openThrone(){
+  if(save.traveling){showToast("Finish the current journey first.");return;}
+  if(chapterOf()<8){showToast("You must recover all eight chapters first.");return;}
+  currentEnding=null;openModal("throne");
+}
+function chooseEnding(id){
+  const complete=save.photos.length===PHOTOS.length&&save.souvenirs.length===SOUVENIRS.length;
+  if(id==="dawn"&&!complete){showToast("The true ending needs all 30 photos and 36 relics.");Sound.sfx("error");return;}
+  currentEnding=id;
+  if(!save.endings.includes(id)){save.endings.push(id);Sound.sfx("level");}
+  addLog("An ending was written: "+ENDINGS[id].name+".");
+  persist();openModal("ending");
+}
+
+/* =========================================================================
+   UI RENDERING
+   ========================================================================= */
+function refreshUI(){
+  if(screenMode!=="game")return;
+  $("#stCoins").textContent=save.coins;
+  $("#stFrag").textContent=save.fragments;
+  $("#stDay").textContent=save.day;
+  $("#nbAlbum").textContent=save.photos.length;
+  $("#nbMuseum").textContent=save.souvenirs.length;
+  $("#nbStory").textContent=save.chapters.length;
+  renderPrep();renderStage();
+}
+function renderPrep(){
+  const el=$("#prepBody"),foot=$("#prepFoot");if(!el||!foot)return;
+  let h="";
+  h+='<div class="section-label">Destination</div><div class="dest-list">';
+  REGIONS.forEach(r=>{
+    const ok=unlocked(r),sel=save.dest===r.id;
+    const rp=PHOTOS.filter(p=>p.r===r.id),rs=SOUVENIRS.filter(s=>s.r===r.id);
+    const pc=rp.filter(p=>save.photos.includes(p.id)).length,sc=rs.filter(s=>save.souvenirs.includes(s.id)).length;
+    const full=pc===rp.length&&sc===rs.length;
+    h+='<div class="dest '+(sel?"sel":"")+' '+(ok?"":"locked")+'" data-act="dest" data-id="'+r.id+'"><span class="dot"></span><div class="dest-copy"><b>'+r.name+'</b><small>'+r.desc+'</small><small style="color:var(--gold-dim);margin-top:3px">'+(full?"✦ COLLECTION COMPLETE":"▣ "+pc+"/"+rp.length+" · ✥ "+sc+"/"+rs.length)+'</small></div>'+(ok?'<span class="lock" style="color:var(--gold-dim)">'+r.time+'s</span>':'<span class="lock">🔒 Ch.'+r.unlock+'</span>')+'</div>';
+  });
+  h+='</div>';
+  h+='<div class="section-label" style="margin-top:14px">Pack · Provisions ('+save.selected.length+'/'+foodCap()+')</div><div class="food-list">';
+  Object.keys(FOODS).forEach(id=>{
+    const f=FOODS[id],n=save.inv[id]||0,sel=selCount(id);
+    h+='<button class="food '+(sel>0?"picked":"")+'" data-act="food" data-id="'+id+'" '+(save.traveling||n<=0?"disabled":"")+'><span class="fnum">'+(sel>0?sel+"/":"×")+n+'</span><span class="fico">'+f.ico+'</span><span class="fname">'+f.name+'</span></button>';
+  });
+  h+='</div>';
+  if(save.selected.length){h+='<div style="margin-top:6px;font-size:9px;color:var(--paper-dim)">Tap a packed provision to remove one.</div>';}
+  h+='<div class="section-label" style="margin-top:14px">Relic · Ward</div><div class="relic-row">';
+  h+='<button class="relic '+(!save.relic?"sel":"none")+'" data-act="relic" data-id="">None</button>';
+  Object.keys(RELICS).forEach(id=>{
+    if(!save.relics[id])return;
+    const r=RELICS[id];
+    h+='<button class="relic '+(save.relic===id?"sel":"")+'" data-act="relic" data-id="'+id+'" title="'+r.desc+'">'+r.ico+' '+r.name+'</button>';
+  });
+  h+='</div>';
+  h+='<div style="margin-top:12px;font-size:9px;color:var(--paper-dim);line-height:1.7">Higher fortune brings rarer photos and relics. Wards are reusable. Some roads hold encounters with choices that shape the ending.</div>';
+  el.innerHTML=h;
+  let luck=luckBonus()+(save.relic&&save.relics[save.relic]?RELICS[save.relic].luck:0);
+  save.selected.forEach(id=>luck+=FOODS[id].luck);
+  let est=regionById(save.dest).time;
+  save.selected.forEach(id=>est+=FOODS[id].time);
+  if(save.relic==="hourglass")est+=RELICS.hourglass.time;
+  const spd=save.settings.speed===2?.65:save.settings.speed===3?.4:1;
+  est=Math.round(clamp(est,8,90)*spd);
+  let f='<div class="travel-stats"><div class="ts"><small>Est. duration</small><b>'+est+'s</b></div><div class="ts"><small>Travel fortune</small><b>'+luck+'</b></div></div>';
+  f+='<button class="btn primary btn-go" data-act="go" '+(save.traveling||save.selected.length===0?"disabled":"")+'>'+(save.traveling?"Journey in progress…":"Set Out")+'</button>';
+  if(chapterOf()>=8){
+    f+='<button class="throne-btn" data-act="throne">⟡ Face the Empty Throne</button>';
+  }
+  foot.innerHTML=f;
+}
+function renderStage(){
+  const info=$("#stageInfo"),hud=$("#travelHud"),q=$("#stageQuote"),vis=$("#visitorSlot");
+  if(save.traveling){
+    const r=regionById(save.dest);
+    info.innerHTML='<div class="loc">'+r.name+'</div><div class="loc-sub">'+r.sub+' · ON THE ROAD</div>';
+    hud.classList.remove("hidden");
+    q.textContent='"'+r.desc+'"';
+    vis.innerHTML="";updateTravelHud();
+  }else{
+    info.innerHTML='<div class="loc">The Last Camp</div><div class="loc-sub">THE KINGDOM\'S LAST FIRE</div>';
+    hud.classList.add("hidden");
+    q.textContent=chapterOf()>=8?"\"The fire will die. The road will not.\"":"\"She turns every road into a letter.\"";
+    if(save.visitor){
+      const n=NPCS.find(n=>n.id===save.visitor);
+      vis.innerHTML='<div class="visitor"><div class="vname" data-act="talk">'+n.ico+' '+n.n+' · Tap to Talk</div><span class="vtag">HAS NEWS · BRINGS A GIFT</span></div>';
+    }else vis.innerHTML="";
+  }
+}
+function updateTravelHud(){
+  if(!save.traveling)return;
+  const hud=$("#travelHud");
+  const rem=(save.travelEnd-Date.now())/1000;
+  const p=clamp(1-rem/(save.travelDur/1000),0,1);
+  hud.innerHTML='<div class="th-t">ON THE ROAD · '+fmtTime(rem)+'</div><div class="bar"><i style="width:'+(p*100)+'%"></i></div><button class="hurry" data-act="hurry">⏩ Hurry (-5 ◈, -8s)</button>';
+}
+
+/* ---------- modals ---------- */
+let currentModal=null;
+function openModal(type){
+  currentModal=type;
+  const map={
+    album:["TRAVEL ALBUM","PHOTOS FROM THE ROAD"],
+    museum:["RELIC COLLECTION","WHAT THE WORLD LEFT BEHIND"],
+    chronicle:["CHRONICLE","THE FALLEN KINGDOM · YOUR JOURNEY"],
+    friends:["FRIENDS & VISITORS","THOSE WHO STILL REMEMBER"],
+    shop:["TRAVELING MERCHANT","SUPPLIES · RELICS · CAMP"],
+    settings:["SETTINGS","SOUND · PACE · SAVE"],
+    result:["JOURNEY'S END","THE ROAD GIVES AND TAKES"],
+    event:["AN ENCOUNTER","A CHOICE ON THE ROAD"],
+    throne:["THE EMPTY THRONE","THE FINAL AUDIENCE"],
+    ending:["EPILOGUE","THE STORY YOU WROTE"]
+  };
+  const m=map[type]||["—",""];
+  $("#modalTitle").textContent=m[0];$("#modalSub").textContent=m[1];
+  renderModal();
+  $("#modal").classList.add("on");
+  Sound.sfx("click");
+}
+function closeModal(){
+  const was=currentModal;
+  $("#modal").classList.remove("on");
+  currentModal=null;
+  Sound.sfx("click");
+  if(was==="result"){save.pending=null;persist();}
+  if(was==="event"&&save.pending){openResult();return;}
+  refreshUI();
+  if(tutorialPending&&!currentModal&&!save.tutorialDone){tutorialPending=false;setTimeout(startTutorial,350);}
+}
+function renderModal(){
+  const body=$("#modalBody"),foot=$("#modalFoot");let h="",f="";
+  if(currentModal==="album"){
+    h='<div class="grid-photos">';
+    PHOTOS.forEach(p=>{
+      const got=save.photos.includes(p.id);
+      h+='<div class="photo-card '+(got?"":"locked")+'" data-act="photo" data-id="'+p.id+'"><canvas data-photo="'+p.id+'"></canvas><div class="pc-n">'+(got?p.n:"Undiscovered Photo")+'</div><div class="pc-r">'+(got?regionById(p.r).name+" · "+["","Common","Rare","Legendary"][p.rare]:"????")+'</div></div>';
+    });
+    h+='</div>';
+    f='<div style="margin-right:auto;font-family:var(--mono);font-size:10px;color:var(--paper-dim)">Collected '+save.photos.length+' / '+PHOTOS.length+'</div><button class="btn" data-act="close-modal">Close Album</button>';
+  }else if(currentModal==="museum"){
+    h='<div class="grid-items">';
+    SOUVENIRS.forEach(s=>{
+      const got=save.souvenirs.includes(s.id);
+      h+='<div class="item-card '+(got?"":"locked")+'" data-act="item" data-id="'+s.id+'"><span class="iico">'+(got?s.ico:"❖")+'</span><div class="iname">'+(got?s.n:"Unknown Relic")+'</div><div class="irare rare-'+s.rare+'">'+(got?["","Common","Rare","Legendary"][s.rare]+" · "+regionById(s.r).name:"Undiscovered")+'</div></div>';
+    });
+    h+='</div>';
+    f='<div style="margin-right:auto;font-family:var(--mono);font-size:10px;color:var(--paper-dim)">Collected '+save.souvenirs.length+' / '+SOUVENIRS.length+'</div><button class="btn" data-act="close-modal">Back to Camp</button>';
+  }else if(currentModal==="chronicle"){
+    h="";
+    STORY.forEach((c,i)=>{
+      const open=save.chapters.includes(i+1);
+      h+='<div class="chapter '+(open?"open":"locked")+'"><div class="num">CHAPTER '+(i+1)+' · '+(open?"UNLOCKED":"NEEDS "+(i*3)+" MEMORY SHARDS")+'</div><h4>'+(open?c.t:"???")+'</h4><p>'+(open?c.x:"This memory is still scattered across the wilds.")+'</p></div>';
+    });
+    h+='<div class="section-label" style="margin-top:10px">Mercy &amp; Crown</div><div class="align-note" style="text-align:left;margin:0 0 6px">Mercy '+save.mercy+' · Crown '+save.crown+' — every choice is written into the final page.</div>';
+    h+='<div class="section-label" style="margin-top:16px">Endings discovered · '+save.endings.length+' / 4</div><div class="endings-grid">';
+    ENDING_ORDER.forEach(id=>{
+      const got=save.endings.includes(id);
+      h+='<div class="ending-card '+(got?"":"locked")+'" data-act="ending" data-id="'+id+'"><b>'+(got?ENDINGS[id].name:"???")+'</b><small>'+(got?ENDINGS[id].sub:"Not yet written")+'</small></div>';
+    });
+    h+='</div>';
+    h+='<div class="section-label" style="margin-top:16px">Traveler\'s Log</div>';
+    if(!save.log.length)h+='<div class="empty" style="padding:20px 0">No entries yet. The road is waiting.</div>';
+    save.log.slice(0,10).forEach(l=>{h+='<div class="log-item"><span class="ld">DAY '+l.d+'</span><span>'+l.t+'</span></div>';});
+    f='<button class="btn" data-act="close-modal">Close Chronicle</button>';
+  }else if(currentModal==="friends"){
+    h="";
+    NPCS.forEach(n=>{
+      const p=save.friends[n.id]||0,lv=clamp(Math.floor(p/2)+1,1,5);
+      let dots="";for(let i=0;i<5;i++)dots+='<i class="'+(i<lv?"on":"")+'"></i>';
+      h+='<div class="friend"><div class="fav">'+n.ico+'</div><div class="fcopy"><b>'+n.n+'</b><p>'+n.d+'</p><div class="fl"><div class="dots">'+dots+'</div><span class="lv">Bond '+lv+' · '+p+' pts</span></div></div></div>';
+    });
+    h+='<div style="font-size:10px;color:var(--paper-dim);line-height:1.8;margin-top:8px">Old friends may visit the camp after a journey. Tap a visitor to talk: friendship grows, and gifts get richer as the bond deepens.</div>';
+    f='<button class="btn" data-act="close-modal">Back to Camp</button>';
+  }else if(currentModal==="shop"){
+    h='<div class="section-label">Provisions</div><div class="shop-grid">';
+    Object.keys(FOODS).forEach(id=>{const x=FOODS[id];h+='<div class="shop-item"><span class="si">'+x.ico+'</span><div class="sn">'+x.name+'</div><div class="sd">'+x.desc+'</div><button class="sb" data-act="buyfood" data-id="'+id+'" '+(save.coins<x.price?"disabled":"")+'>'+x.price+' ◈ · Buy</button></div>';});
+    h+='</div><div class="section-label" style="margin-top:16px">Warding Relics</div><div class="shop-grid">';
+    Object.keys(RELICS).forEach(id=>{
+      if(id==="ward")return;
+      const x=RELICS[id];
+      h+='<div class="shop-item"><span class="si">'+x.ico+'</span><div class="sn">'+x.name+'</div><div class="sd">'+x.desc+'<br>Fortune +'+x.luck+(x.time?' · Time '+x.time+'s':'')+'</div><button class="sb" data-act="buyrelic" data-id="'+id+'" '+(save.relics[id]||save.coins<x.price?"disabled":"")+'>'+(save.relics[id]?"Owned":x.price+" ◈ · Buy")+'</button></div>';
+    });
+    h+='</div><div class="section-label" style="margin-top:16px">Camp</div>';
+    const ups=[
+      {k:"fire",ico:"🔥",n:"Campfire",d:"+6 Silver from every journey per level.",max:5},
+      {k:"tent",ico:"⛺",n:"Tent",d:"+1 provision slot per level.",max:4},
+      {k:"totem",ico:"🗿",n:"Totem",d:"+2 Travel Fortune per level.",max:5}
+    ];
+    ups.forEach(u=>{
+      const lv=save.camp[u.k],cost=30+lv*25,done=lv>=u.max;
+      h+='<div class="upgrade"><div class="utop"><span class="ui">'+u.ico+'</span><b>'+u.n+'</b><span class="ul">LV '+lv+' / '+u.max+'</span></div><p>'+u.d+'</p><button class="ub" data-act="upgrade" data-id="'+u.k+'" '+(done||save.coins<cost?"disabled":"")+'>'+(done?"MAX LEVEL":"Upgrade · "+cost+" ◈")+'</button></div>';
+    });
+    f='<div style="margin-right:auto;font-family:var(--mono);font-size:10px;color:var(--gold)">Holding '+save.coins+' ◈</div><button class="btn" data-act="close-modal">Leave Merchant</button>';
+  }else if(currentModal==="settings"){
+    h='<div class="set-row"><div class="sl"><b>Music &amp; Sound</b><small>Procedural melodies and feedback sounds</small></div><button class="toggle '+(save.settings.sound?"on":"")+'" data-act="toggle-sound"><i></i></button></div>';
+    h+='<div class="set-row"><div class="sl"><b>Journey Pace</b><small>Changes how long each journey takes</small></div><div class="seg"><button data-act="speed" data-v="1" class="'+(save.settings.speed===1?"on":"")+'">Normal</button><button data-act="speed" data-v="2" class="'+(save.settings.speed===2?"on":"")+'">Brisk</button><button data-act="speed" data-v="3" class="'+(save.settings.speed===3?"on":"")+'">Swift</button></div></div>';
+    h+='<div class="set-row"><div class="sl"><b>Progress</b><small>Saved automatically in this browser</small></div><span style="font-family:var(--mono);font-size:10px;color:var(--gold-dim)">Day '+save.day+' · Chapter '+chapterOf()+' · '+save.endings.length+'/4 endings</span></div>';
+    h+='<div class="set-row"><div class="sl"><b>Beginner Guide</b><small>A short tour of the camp and its controls</small></div><button class="btn" style="min-width:120px;padding:8px 14px;font-size:11px" data-act="tut-replay">Replay Guide</button></div>';
+    h+='<div style="margin-top:18px"><button class="danger-btn" data-act="reset">Erase save &amp; start over</button></div>';
+    f='<button class="btn" data-act="close-modal">Done</button>';
+  }else if(currentModal==="result"&&save.pending){
+    const p=save.pending,r=regionById(p.region);
+    h='<div class="result-hero"><div class="rh">'+r.name+' · Returned</div><div class="rs">DAY '+save.day+' · '+r.sub+'</div></div>';
+    if(p.photos.length){const ph=photoById(p.photos[0]);h+='<div class="result-photo"><canvas data-photo="'+ph.id+'"></canvas></div>';}
+    h+='<div class="loot-row"><div class="loot">◈ <b>+'+p.coins+'</b> Silver</div><div class="loot">✧ <b>+'+p.fragments+'</b> Memory '+(p.fragments===1?"Shard":"Shards")+'</div></div>';
+    if(p.photos.length){h+='<div class="section-label">Photographs taken</div><div class="loot-row">';p.photos.forEach(id=>{const ph=photoById(id);h+='<div class="loot rare-'+ph.rare+'">▣ '+ph.n+'</div>';});h+='</div>';}
+    if(p.souvenirs.length){h+='<div class="section-label">Relics recovered</div><div class="loot-row">';p.souvenirs.forEach(id=>{const s=souvenirById(id);h+='<div class="loot rare-'+s.rare+'">'+s.ico+' '+s.n+'</div>';});h+='</div>';}
+    if(p.newChapter){h+='<div style="margin-top:12px;text-align:center;font-size:11px;color:var(--gold-bright)">✦ A new chapter of the chronicle has opened.</div>';}
+    if(save.visitor){const n=NPCS.find(n=>n.id===save.visitor);h+='<div style="margin-top:14px;text-align:center;font-size:11px;color:var(--accent-2)">✦ '+n.n+' is waiting at the camp.</div>';}
+    if(chapterOf()>=8){h+='<div style="margin-top:8px;text-align:center;font-size:10px;color:var(--gold-dim)">The Empty Throne is ready. Return when you are.</div>';}
+    f='<button class="btn primary" data-act="close-modal">Accept &amp; Continue</button>';
+  }else if(currentModal==="event"&&save.pending){
+    const p=save.pending,ev=p.events&&eventById(p.events[p.eventIndex]);
+    if(ev){
+      h='<div class="event-head"><div class="event-kicker">ENCOUNTER · '+(p.eventIndex+1)+' / '+p.events.length+'</div><div class="event-title">'+ev.title+'</div></div>';
+      h+='<p class="event-text">'+ev.text+'</p>';
+      if(p.eventResult){
+        h+='<div class="event-result"><p>'+p.eventResult.text+'</p>';
+        if(p.eventResult.gains&&p.eventResult.gains.length){
+          h+='<div class="gain-row">';p.eventResult.gains.forEach(g=>h+='<div class="gain">'+g+'</div>');h+='</div>';
+        }
+        h+='</div>';
+        f='<button class="btn primary" data-act="event-next">'+(p.eventIndex+1<p.events.length?"Continue":"Continue to Camp")+'</button>';
+      }else{
+        h+='<div class="event-choices">';
+        ev.choices.forEach((ch,i)=>{
+          h+='<button class="choice" data-act="event-choice" data-i="'+i+'"><span class="cl">'+ch.label+'</span></button>';
+        });
+        h+='</div>';
+        f='<button class="btn" data-act="close-modal">Skip</button>';
+      }
+    }
+  }else if(currentModal==="throne"){
+    const complete=save.photos.length===PHOTOS.length&&save.souvenirs.length===SOUVENIRS.length;
+    h='<div class="event-head"><div class="event-kicker">THE FINAL AUDIENCE</div><div class="event-title">The Empty Throne</div></div>';
+    h+='<p class="event-text">Snow falls through the shattered dome onto the empty throne. The raven waits on the armrest. In your pack are the fragments of a kingdom, and everything you chose along the way.</p>';
+    h+='<div class="align-note">MERCY '+save.mercy+' · CROWN '+save.crown+' · PHOTOS '+save.photos.length+'/'+PHOTOS.length+' · RELICS '+save.souvenirs.length+'/'+SOUVENIRS.length+'</div>';
+    h+='<div class="event-choices" style="margin-top:16px">';
+    h+='<button class="choice" data-act="ending-choice" data-id="crown"><span class="cl">Rebuild the kingdom.</span><span class="cg">RESTORATION · A LONG TABLE, NOT A THRONE</span></button>';
+    h+='<button class="choice" data-act="ending-choice" data-id="pilgrim"><span class="cl">Let it rest. Walk on.</span><span class="cg">THE OPEN ROAD · A STORY CARRIED FORWARD</span></button>';
+    h+='<button class="choice" data-act="ending-choice" data-id="iron"><span class="cl">Claim it with fire.</span><span class="cg">THE BURNING THRONE · A QUIET, SAFE KINGDOM</span></button>';
+    h+='<button class="choice" data-act="ending-choice" data-id="dawn" '+(complete?"":"disabled")+'><span class="cl">Write a new story. ✦</span><span class="cg">'+(complete?"TRUE ENDING · ALL PHOTOS AND RELICS RECOVERED":"TRUE ENDING · REQUIRES ALL 30 PHOTOS AND 36 RELICS ("+save.photos.length+"/30 · "+save.souvenirs.length+"/36)")+'</span></button>';
+    h+='</div>';
+    f='<button class="btn" data-act="close-modal">Not yet</button>';
+  }else if(currentModal==="ending"&&currentEnding){
+    const e=ENDINGS[currentEnding];
+    h='<div class="ending-wrap"><canvas class="ending-canvas" id="endingCanvas"></canvas>';
+    h+='<div class="ending-name">'+e.name+'</div><div class="ending-sub">'+e.sub+'</div>';
+    h+='<p class="ending-text">'+e.text.replace(/\n/g,"<br>")+'</p>';
+    const tone=save.mercy>save.crown?"The people remember her mercy.":save.crown>save.mercy?"The people remember her resolve.":"The people remember her.";
+    h+='<div class="align-note" style="text-align:left;margin-top:14px;color:var(--gold)">'+tone+'</div>';
+    h+='<div class="ending-count">ENDINGS DISCOVERED '+save.endings.length+' / 4</div></div>';
+    f='<button class="btn primary" data-act="close-modal">Return to the Camp</button>';
+  }
+  body.innerHTML=h;foot.innerHTML=f;
+  body.querySelectorAll("canvas[data-photo]").forEach(c=>{
+    const p=photoById(c.dataset.photo);
+    if(save.photos.includes(p.id))drawPhotoScene(c,p,180,112);
+    else drawLockedPhoto(c,180,112);
+  });
+  const ec=$("#endingCanvas");
+  if(ec&&currentEnding)drawEndingScene(ec,currentEnding,520,260);
+}
+function drawLockedPhoto(c,w,h){
+  c.width=w;c.height=h;
+  const g=c.getContext("2d");
+  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#141020");gr.addColorStop(1,"#1e1830");
+  g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.strokeStyle="rgba(232,200,106,.16)";g.lineWidth=1;g.strokeRect(5.5,5.5,w-11,h-11);
+  g.fillStyle="rgba(232,200,106,.2)";g.font="30px Georgia";g.textAlign="center";g.textBaseline="middle";
+  g.fillText("?",w/2,h/2);
+}
+function showDetail(id,type){
+  if(type==="photo"){
+    const p=photoById(id);
+    if(!save.photos.includes(id)){showToast("Not yet discovered.");return;}
+    showToast('"'+p.n+'" — '+p.c,3200);Sound.sfx("click");
+  }else{
+    const s=souvenirById(id);
+    if(!save.souvenirs.includes(id)){showToast("Not yet discovered.");return;}
+    showToast('"'+s.n+'" — '+s.d,3200);Sound.sfx("click");
+  }
+}
+
+/* ---------- beginner guide ---------- */
+const TUT_STEPS=[
+  {sel:".stage",title:"YOUR REFUGE",text:"The Last Camp is home between journeys. The campfire is the kingdom's last obedient light, and the raven has followed her since the capital fell."},
+  {sel:"#prepBody .dest-list",title:"CHOOSE A ROAD",text:"Six regions await, each unlocked by the story. The line under a name shows the photos and relics still waiting there. Fully explored regions say COLLECTION COMPLETE."},
+  {sel:"#prepBody .food-list",title:"PACK PROVISIONS",text:"Tap a provision to pack it, tap again to remove one. Food is consumed on departure and changes both travel time and fortune."},
+  {sel:"#prepFoot",title:"SET OUT",text:"This action bar stays in view while you prepare. Higher fortune brings rarer photographs, better relics, and stranger encounters. Wards are reusable."},
+  {sel:".stage",title:"WHILE SHE TRAVELS",text:"A timer and progress bar appear over the scene. If you are impatient, Hurry spends 5 Silver to shorten the road."},
+  {sel:'[data-act="open-album"]',title:"TRAVEL ALBUM",text:"Every journey returns photographs. Undiscovered frames stay sealed. Completing a region's photos and relics grants a generous bonus."},
+  {sel:'[data-act="open-chronicle"]',title:"CHRONICLE",text:"Eight chapters retrace the kingdom's fall; each needs three memory shards. Mercy and Crown, unlocked endings, and your travel log all live here."},
+  {sel:'[data-act="open-shop"]',title:"THE MERCHANT",text:"Buy food and wards here. Upgrade the Campfire for more Silver, the Tent for more carrying slots, and the Totem for more fortune."},
+  {sel:'[data-act="open-friends"]',title:"OLD FRIENDS",text:"Friends may visit the camp after a journey. Tap them in the scene to talk; a deeper bond brings richer gifts."},
+  {sel:".topbar .icon-btn",title:"READY TO GO",text:"Sound, journey pace and Replay Guide are in Settings. Progress saves automatically. Pack some food and set out — may the raven guide you."}
+];
+let tutStep=0,tutorialPending=false;
+function tutorialActive(){return $("#tut").classList.contains("on");}
+function maybeStartTutorial(){
+  if(save.tutorialDone||tutorialActive()||screenMode!=="game")return;
+  if(currentModal){tutorialPending=true;return;}
+  tutorialPending=false;setTimeout(startTutorial,420);
+}
+function startTutorial(){
+  tutStep=0;
+  $("#toast").classList.remove("on");
+  $("#tut").classList.add("on");
+  renderTutorial();Sound.sfx("click");
+}
+function renderTutorial(){
+  const s=TUT_STEPS[tutStep];
+  const card=$("#tutCard"),spot=$("#tutSpot");
+  $("#tutStep").textContent="GUIDE · "+(tutStep+1)+" / "+TUT_STEPS.length;
+  $("#tutTitle").textContent=s.title;
+  $("#tutText").textContent=s.text;
+  $("#tutNext").textContent=tutStep===TUT_STEPS.length-1?"Begin":"Next";
+  let target=null;try{target=document.querySelector(s.sel);}catch(e){}
+  if(!target){
+    spot.style.opacity="0";
+    card.style.left=((innerWidth-card.offsetWidth)/2)+"px";
+    card.style.top=((innerHeight-card.offsetHeight)/2)+"px";
+    return;
+  }
+  try{target.scrollIntoView({block:"center",behavior:"instant"});}catch(e){try{target.scrollIntoView({block:"center"});}catch(e2){}}
+  const r=target.getBoundingClientRect(),pad=5;
+  spot.style.left=Math.max(pad,r.left-pad)+"px";
+  spot.style.top=Math.max(pad,r.top-pad)+"px";
+  spot.style.width=Math.max(20,Math.min(innerWidth-r.left+pad,r.width+pad*2))+"px";
+  spot.style.height=Math.max(20,Math.min(innerHeight-r.top+pad,r.height+pad*2))+"px";
+  spot.style.opacity="1";
+  card.style.visibility="hidden";card.style.left="0px";card.style.top="0px";
+  const cw=card.offsetWidth,ch=card.offsetHeight,m=12,gap=14;
+  let left=clamp(r.left,m,Math.max(m,innerWidth-cw-m));
+  let top=r.bottom+gap;
+  if(top+ch>innerHeight-m)top=r.top-ch-gap;
+  top=clamp(top,m,Math.max(m,innerHeight-ch-m));
+  card.style.left=left+"px";card.style.top=top+"px";card.style.visibility="visible";
+}
+function nextTutorial(){tutStep++;if(tutStep>=TUT_STEPS.length)endTutorial(false);else renderTutorial();}
+function endTutorial(skipped){
+  $("#tut").classList.remove("on");
+  save.tutorialDone=true;tutorialPending=false;persist();
+  Sound.sfx(skipped?"click":"level");
+}
+window.addEventListener("resize",()=>{if(tutorialActive())renderTutorial();});
+
+/* ---------- actions ---------- */
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-act]");if(!el)return;
+  const a=el.dataset.act,id=el.dataset.id;
+  Sound.init();Sound.resume();
+  if(a==="new"){
+    if(loadSaveAvailable&&!confirm("A new journey will overwrite your current save. Continue?"))return;
+    save=defaultState();persist();Sound.sfx("level");setScreen("game");showToast("The journey begins. May the raven guide you.",2600);
+    setTimeout(maybeStartTutorial,900);return;
+  }
+  if(a==="continue"){
+    loadSave();Sound.sfx("click");setScreen("game");showToast("Welcome back, princess.");
+    if(save.pending&&!save.traveling)setTimeout(openResult,350);
+    setTimeout(maybeStartTutorial,700);
+    return;
+  }
+  if(a==="dest"){
+    if(save.traveling){showToast("The princess is already on the road.");return;}
+    const r=regionById(id);
+    if(!unlocked(r)){showToast("Unlocks after Chapter "+r.unlock+".");Sound.sfx("error");return;}
+    save.dest=id;Sound.sfx("click");persist();refreshUI();return;
+  }
+  if(a==="food"){save.selected.includes(id)?removeFood(id):addFood(id);return;}
+  if(a==="relic"){if(save.traveling)return;save.relic=id||null;Sound.sfx("click");persist();refreshUI();return;}
+  if(a==="go"){startTravel();return;}
+  if(a==="hurry"){hurry();return;}
+  if(a==="talk"){talkVisitor();return;}
+  if(a==="buyfood"){buyFood(id);return;}
+  if(a==="buyrelic"){buyRelic(id);return;}
+  if(a==="upgrade"){
+    const cost=30+save.camp[id]*25;
+    if(save.coins>=cost&&save.camp[id]<5){save.coins-=cost;save.camp[id]++;Sound.sfx("level");persist();renderModal();refreshUI();showToast("Camp facility upgraded.");}
+    return;
+  }
+  if(a==="event-choice"){chooseEvent(+el.dataset.i);return;}
+  if(a==="event-next"){continueEvent();return;}
+  if(a==="throne"){openThrone();return;}
+  if(a==="ending-choice"){chooseEnding(id);return;}
+  if(a==="ending"){if(save.endings.includes(id)){currentEnding=id;openModal("ending");}return;}
+  if(a==="open-album"){openModal("album");return;}
+  if(a==="open-museum"){openModal("museum");return;}
+  if(a==="open-chronicle"){openModal("chronicle");return;}
+  if(a==="open-friends"){openModal("friends");return;}
+  if(a==="open-shop"){openModal("shop");return;}
+  if(a==="open-settings"){openModal("settings");return;}
+  if(a==="close-modal"){closeModal();return;}
+  if(a==="tut-next"){nextTutorial();return;}
+  if(a==="tut-skip"){endTutorial(true);return;}
+  if(a==="tut-replay"){closeModal();setTimeout(startTutorial,350);return;}
+  if(a==="photo"){showDetail(id,"photo");return;}
+  if(a==="item"){showDetail(id,"item");return;}
+  if(a==="toggle-sound"){save.settings.sound=!save.settings.sound;Sound.setEnabled(save.settings.sound);persist();renderModal();return;}
+  if(a==="speed"){save.settings.speed=+el.dataset.v;persist();renderModal();showToast("Journey pace changed.");return;}
+  if(a==="reset"){
+    if(confirm("Erase all progress and start over?")){
+      localStorage.removeItem(SAVE_KEY);try{window.name="";}catch(e){}save=defaultState();Sound.sfx("error");closeModal();setScreen("title");
+      loadSaveAvailable=false;$("#btnContinue").disabled=true;$("#btnContinue").textContent="No Save";showToast("Save erased.");
+    }
+    return;
+  }
+});
+
+/* ---------- main loop ---------- */
+let lastHud=0;
+function loop(now){
+  if(screenMode==="game"){
+    if(save.traveling&&Date.now()>=save.travelEnd)finishTravel();
+    if(save.traveling&&now-lastHud>250){updateTravelHud();lastHud=now;}
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- init ---------- */
+loadSaveAvailable=loadSave();
+Sound.init();Sound.setEnabled(save.settings.sound);Sound.setVolume(.7);
+resize();requestAnimationFrame(drawWorld);requestAnimationFrame(loop);
+setScreen("title");
+</script>
+</body>
+</html>
